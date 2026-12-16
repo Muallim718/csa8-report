@@ -1,4 +1,4 @@
-\newpage\noindent{\scshape Appendix A}\hfill{\small CSA8 \quad 1.1 V \quad 25$\,^{\circ}$C}\par\medskip\noindent{\Large Decimal samples at 4 GHz}\par\bigskip
+\newpage\noindent{\scshape Appendix A}\par\medskip\noindent{\Large Decimal samples at 4 GHz}\par\bigskip
 \noindent Table IV pairs each input with its registered sum. The read point follows capture by 249\,ps, placing it 1\,ps before the next rising edge. Cycle 1 starts at 1.1375\,ns.
 \par\bigskip\noindent\textbf{A1. Sampling times for Table IV (ns)}\par\medskip
 {\centering\small\renewcommand{\arraystretch}{1.45}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}\toprule Time & Cycle & Launch & $A$ & $B$ & Two-stage read & Five-stage read\\
@@ -37,7 +37,7 @@ Two-stage PEX & 1.6375 & 1.67418 & 1.8865\\
 Five-stage schematic & 2.3875 & 2.40344 & 2.6365\\
 Five-stage PEX & 2.3875 & 2.42546 & 2.6365\\
 \bottomrule\end{tabular*}\par}
-\smallskip\noindent{\footnotesize Crossing threshold 0.55\,V. Each first input pair is $51+131=182$.}\newpage\noindent{\scshape Appendix B}\hfill{\small CSA8 \quad 1.1 V \quad 25$\,^{\circ}$C}\par\medskip\noindent{\Large Clock, supply current and arithmetic checks}\par\bigskip
+\smallskip\noindent{\footnotesize Crossing threshold 0.55\,V. Each first input pair is $51+131=182$.}\newpage\noindent{\scshape Appendix B}\par\medskip\noindent{\Large Clock, supply current and arithmetic checks}\par\bigskip
 \noindent Tables I and V use the nominal FreePDK45 model. The 55\,ns transient uses 25\,ps edges, 5\,fF per output and a 1\,ps print step. Power integrates the first 50\,ns, including reset.
 \par\bigskip\noindent\textbf{B1. Supply measurements over 0--50 ns}\par\medskip
 {\centering\small\renewcommand{\arraystretch}{1.45}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Design & $I_{\rm supply}$ (mA) & $-1.1\,I_{\rm supply}$ (mW) & Trace integral (mW)\\
@@ -73,7 +73,7 @@ Five-stage PEX & 0.1375 & 49.8875 & --- & ---\\
 \midrule Wrong bits & 6 & 5 & 8 & 7 & 11 & 5 & 8 & 0 & 0 & 50\\
 \bottomrule\end{tabular*}\par}
 \par\bigskip\noindent\textbf{B5. Register counts and latency}\par\medskip
-\noindent Two stages use $17+17+9=43$ flip-flops. Five stages use $17+18+17+16+15+9=92$. At 250\,ps per cycle the corresponding latencies are 0.50 and 1.25\,ns. Both layouts use 12 adders and five selectors.\newpage\noindent{\scshape Appendix C}\hfill{\small CSA8 \quad 1.1 V \quad 25$\,^{\circ}$C}\par\medskip\noindent{\Large Maximum passing clock frequency}\par\bigskip
+\noindent Two stages use $17+17+9=43$ flip-flops. Five stages use $17+18+17+16+15+9=92$. At 250\,ps per cycle the corresponding latencies are 0.50 and 1.25\,ns. Both layouts use 12 adders and five selectors.\newpage\noindent{\scshape Appendix C}\par\medskip\noindent{\Large Maximum passing clock frequency}\par\bigskip
 \par\bigskip\noindent\textbf{C1. Operand periods and delays at 4 GHz (ns)}\par\medskip
 {\tstart\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}crrcrr@{}}\toprule
@@ -110,7 +110,7 @@ Five-stage PEX & 158 & 30.471586 & 58 & 131 & 189 & 253 & $S_6$\\
 \par\bigskip\noindent\textbf{C5. Clock waveform at the five-stage schematic limit}\par\medskip
 \noindent At 19.504\,GHz the period is 51.272\,ps. The 25\,ps rising and falling transitions leave approximately 0.636\,ps at each rail. The reported limits apply to the simulated pattern and clock waveform at this process corner.
 \par\bigskip\noindent\textbf{C6. Observed post-layout critical path}\par\medskip
-\noindent At the first failing frequency, we trace the incorrect bit back to the first register in its path that misses capture. The observed critical path runs from the preceding register's $Q$ to that register's $D$. One wrong output bit does not imply a unique internal failure. The period must cover clock-to-$Q$, logic, wiring, setup and clock skew.\newpage\noindent{\scshape Appendix D}\hfill{\small CSA8 \quad 1.1 V \quad 25$\,^{\circ}$C}\par\medskip\noindent{\Large Carry propagation at 4 GHz after extraction}\par\bigskip
+\noindent At the first failing frequency, we trace the incorrect bit back to the first register in its path that misses capture. The observed critical path runs from the preceding register's $Q$ to that register's $D$. One wrong output bit does not imply a unique internal failure. The period must cover clock-to-$Q$, logic, wiring, setup and clock skew.\newpage\noindent{\scshape Appendix D}\par\medskip\noindent{\Large Carry propagation at 4 GHz after extraction}\par\bigskip
 \noindent At 2.6375\,ns, $A$ remains 57 and $B$ changes from 43 to 42. Only $B_0$ falls. With $A_0=1$ and $\ci=0$, $C_1$ falls. Bit 1 propagates that change because $A_1=0$ and $B_1=1$. Both inputs to bit 2 are zero, so $S_2=C_2$. A stale high $C_2$ adds four to the expected sum.
 \medskip
 \pic[.815]{split}
@@ -121,7 +121,7 @@ Five-stage PEX & 158 & 30.471586 & 58 & 131 & 189 & 253 & $S_6$\\
 $B_0\to C_1$ & 2641.38 & 2695.28 & 2779.74 & 2891.23 & 84.46 & 111.49\\
 $C_1\to C_2$ & 2891.23 & 2943.85 & 3016.05 & 3141.21 & 72.19 & 125.16\\
 \bottomrule\end{tabular*}\par}
-\medskip\noindent Absolute times use 0.55\,V crossings in 5\,ns diagnostic runs. The two-stage layout produced 103 at 3.3865\,ns. The five-stage layout produced 99 at 4.1365\,ns.\newpage\noindent{\scshape Appendix E}\hfill{\small CSA8 \quad 1.1 V \quad 25$\,^{\circ}$C}\par\medskip\noindent{\Large Two-stage post-layout critical path}\par\bigskip
+\medskip\noindent Absolute times use 0.55\,V crossings in 5\,ns diagnostic runs. The two-stage layout produced 103 at 3.3865\,ns. The five-stage layout produced 99 at 4.1365\,ns.\newpage\noindent{\scshape Appendix E}\par\medskip\noindent{\Large Two-stage post-layout critical path}\par\bigskip
 
 \noindent\textbf{Cycle 99 \quad $63+129\ \to\ 189+128$ \quad $S_6$ must fall.}
 \par\medskip
@@ -135,7 +135,7 @@ $C_1\to C_2$ & 2891.23 & 2943.85 & 3016.05 & 3141.21 & 72.19 & 125.16\\
 3.076 & 33.66196 & 302.71 & 326.71 & 24.00 & 0.731 & 381\\
 \bottomrule\end{tabular*}\par}
 \medskip\noindent Times in ps are relative to the local launch clock. At 3.076\,GHz the output stays above 0.55\,V at 34.30929\,ns. Reading $S_6$ as one adds 64 to 317. At 3.075\,GHz, the output falls just 67\,mV below the decision threshold.\par\bigskip\noindent\textbf{E2. Delay from the middle register to the output register}\par\medskip
-\noindent At 3.076\,GHz, $C_2$ changes 44.37\,ps after launch. The two carry steps take 82.46 and 116.93\,ps. Selection and its wiring add 58.95\,ps. Together they take 258.34\,ps from $Q$ to $D$, exceeding the 250\,ps target even before clock-to-$Q$ and setup.\newpage\noindent{\scshape Appendix F}\hfill{\small CSA8 \quad 1.1 V \quad 25$\,^{\circ}$C}\par\medskip\noindent{\Large Five-stage post-layout critical path}\par\bigskip
+\noindent At 3.076\,GHz, $C_2$ changes 44.37\,ps after launch. The two carry steps take 82.46 and 116.93\,ps. Selection and its wiring add 58.95\,ps. Together they take 258.34\,ps from $Q$ to $D$, exceeding the 250\,ps target even before clock-to-$Q$ and setup.\newpage\noindent{\scshape Appendix F}\par\medskip\noindent{\Large Five-stage post-layout critical path}\par\bigskip
 \noindent\textbf{Cycle 158 \quad $58+147\ \to\ 58+131$ \quad $S_6$ must fall.}
 \par\medskip
 \noindent Only $B_4$ falls. The lower sum is $10+3=13$, so $C_4=0$. On the selected branch, $A_4=1$ makes $C_{5,0}$ fall with $B_4$. Bit 5 propagates the change to $C_{6,0}$. Since $A_6=B_6=0$, $S_{6,0}$ must follow $C_{6,0}$.
@@ -153,5 +153,5 @@ $C_1\to C_2$ & 2891.23 & 2943.85 & 3016.05 & 3141.21 & 72.19 & 125.16\\
 $R_2:\ C_{6,0}$ & 342.19 & 454.36 & 342.75 & 459.41\\
 $R_3:\ S_{6,0}$ & 526.70 & 647.62 & 532.22 & Held high\\
 \bottomrule\end{tabular*}\par}
-\medskip\noindent The input clock crosses 0.55\,V at 29.38682 and 29.38148\,ns, respectively. At 5.499\,GHz, $R_3$ retains a one through the next capture at $R_4$. The mux selects that value and the output reads 253 at 30.47159\,ns.\newpage\noindent{\scshape Appendix G}\hfill{\small CSA8 \quad 1.1 V \quad 25$\,^{\circ}$C}\par\medskip\noindent{\Large Physical layouts}\par\bigskip
+\medskip\noindent The input clock crosses 0.55\,V at 29.38682 and 29.38148\,ns, respectively. At 5.499\,GHz, $R_3$ retains a one through the next capture at $R_4$. The mux selects that value and the output reads 253 at 30.47159\,ns.\newpage\noindent{\scshape Appendix G}\par\medskip\noindent{\Large Physical layouts}\par\bigskip
 \input{layouts}
