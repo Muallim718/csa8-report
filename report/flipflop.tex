@@ -1,6 +1,23 @@
 \subsection{Flip-Flop}
-\cols{With 250\,ps per stage, we chose a true single-phase clock (TSPC) flip-flop to keep setup time and clock-to-$Q$ delay short (Appendix H). We kept the asynchronous reset and removed the set path from the CMOS circuit in~\cite[Fig.~2]{tspc}, leaving the 13 transistors shown in Fig.~\ref{fig:tspc}.}{
-Storing charge on internal nodes saves the transistors a feedback loop would require. Without feedback or a separate refresh circuit, leakage can erase the stored value if the clock stops. We accepted this tradeoff because our 4\,GHz clock runs continuously, with only 125\,ps per phase.}
-\medskip
-\pic[.86]{tspc}
-\figcap{With RST and CLK low, $Y=\overline D$ and $Z$ charges high. On the rising edge, $Z$ discharges only for $D=0$, so $Q$ takes the sampled value of $D$. Neither $Y$ nor $Z$ can recharge until CLK falls. Asserting RST pulls $Z$ low and clears $Q$ at either clock level.\label{fig:tspc}}
+\noindent\begin{minipage}[c]{.594\linewidth}
+\pic{tspc}
+\end{minipage}\hfill
+\begin{minipage}[c]{.382\linewidth}\setlength{\parindent}{1em}
+With 250\,ps per stage, we chose a true single-phase clock (TSPC) flip-flop to keep setup time and clock-to-$Q$ delay short (Appendix H). We removed the set path from~\cite[Fig.~2]{tspc} and kept the asynchronous reset (Fig.~\ref{fig:tspc}).
+
+Storing charge on internal nodes in place of feedback keeps the count at 13 transistors. Without a separate refresh circuit, leakage can erase the data if the clock stops. We accepted this tradeoff because our 4\,GHz clock runs continuously, with 125\,ps per phase.
+\end{minipage}\par\medskip
+\begingroup
+\small
+\newcommand{\heldinput}[2]{\makebox[5.15em][l]{$#1$}\makebox[4.8em][c]{$#2$}}
+\setlength{\tabcolsep}{0pt}\renewcommand{\arraystretch}{1.23}
+\noindent\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}
+\textbf{Sampling and reset} & $\mathrm{RST}=0,\ \mathrm{CLK}=0$ & $Y=\overline D$ & $Z=1$ & $\qb$ holds & $Q$ holds\\
+ & $\mathrm{RST}=0,\ \mathrm{CLK}\uparrow$ & $D=1\ \to\ Y=0$ & $Z=\overline Y=1$ & $\qb=\overline Z=0$ & $Q=\overline{\qb}=1$\\
+ & $\mathrm{RST}=0,\ \mathrm{CLK}\uparrow$ & $D=0\ \to\ Y=1$ & $Z=\overline Y=0$ & $\qb=\overline Z=1$ & $Q=\overline{\qb}=0$\\
+ & $\mathrm{RST}=1,\ \text{any CLK}$ & any $D$ & $Z=0$ & $\qb=1$ & $Q=0$\\[4pt]
+\textbf{After the hold time} & $\mathrm{RST}=0,\ \mathrm{CLK}=1$ & \heldinput{D:1\to0,}{\boldsymbol{Y=0}} & $Z=1$ & $\qb=0$ & $Q=1$\\
+ & $\mathrm{RST}=0,\ \mathrm{CLK}=1$ & \heldinput{D:0\to1,}{Y:1\to0} & $\boldsymbol{Z=0}$ & $\qb=1$ & $Q=0$
+\end{tabular*}\par
+\endgroup
+\figcap{While CLK is high, {\bfseries\boldmath $Y$ and $Z$ can discharge} but cannot recharge. $Q$ holds the sampled value of $D$ until the next rising edge or reset.\label{fig:tspc}}
