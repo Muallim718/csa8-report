@@ -10,6 +10,11 @@
 \newcommand{\twoErrorsPex}{[X]}
 % Critical path of the final schematic and estimated time for two carry steps.
 % Enter the launch register, intervening logic and capture register separately.
+\newcommand{\twoSchRequired}{[X]}
+\newcommand{\twoSchMargin}{[X]}
+\newcommand{\twoPexMargin}{[X]}
+\newcommand{\fiveSchMargin}{[X]}
+\newcommand{\fivePexMargin}{[X]}
 \newcommand{\schLaunch}{[X]}
 \newcommand{\schLogic}{[X]}
 \newcommand{\schCapture}{[X]}
@@ -17,11 +22,17 @@
 \newcommand{\twoCarry}{[X]} % Two times meanCarry (ps), estimate only
 \newcommand{\timeLeft}{[X]} % 250 ps less twoCarry
 \newcommand{\thresholdV}{[X]}
+\newcommand{\twoSchWrongBits}{[X]}
+\newcommand{\twoPexWrongBits}{[X]}
+\newcommand{\twoSchUnknown}{[X]}
+\newcommand{\twoPexUnknown}{[X]}
 \newcommand{\schWrongBits}{[X]}
 \newcommand{\schUnknown}{[X]}
 \newcommand{\schematicFirst}{[X]}
 \newcommand{\pexWrongBits}{[X]}
 \newcommand{\pexUnknown}{[X]}
+\newcommand{\twoSchResult}{[X]}
+\newcommand{\twoPexResult}{[X]}
 \newcommand{\schResult}{[X]}
 % Five-stage design. Frequency is the verified clock frequency in GHz.
 \newcommand{\frequencyGHz}{[X]}
@@ -33,23 +44,21 @@
 \newcommand{\schErrors}{[X]}
 \newcommand{\pexErrors}{[X]}
 \newcommand{\criticalPath}{[X]} % extracted launch register, limiting gates and capture register
-\newcommand{\drcResult}{[X]}
-\newcommand{\lvsResult}{[X]}
 \newcommand{\postLayoutResult}{[X]}
-% Input time, A, B, SUM at that mark, expected A+B, settled time of matching
-% five-stage result, ADE SUM for the input pair, PEX SUM for the same input pair.
+% Raw reading (time, A, B, visible five-stage ADE SUM), expected A+B,
+% then read time, schematic SUM, post-layout SUM for two and five stages, in that order.
 % Times in ns. Enter sums as unsigned decimal, with the carry as bit 8.
 \newcommand{\decimalRows}{%
- 5 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-11 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-16 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-19 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-23 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-28 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-33 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-36 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-42 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-49 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\}
+ 5 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+11 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+16 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+19 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+23 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+28 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+33 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+36 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+42 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+49 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\}
 % Same conditions for both pipelines. Delays and margins in ps.
 \newcommand{\vddV}{[X]}
 \newcommand{\tempC}{[X]}
@@ -57,23 +66,26 @@
 \newcommand{\meanCarry}{[X]}
 \newcommand{\twoRequired}{[X]} % longest interval in the two-stage design
 \newcommand{\fiveRequired}{[X]} % longest interval in the five-stage design
-% Pipeline, launch, capture, combinational logic, tCQ, logic, wire, setup,
-% clock penalty, total required period, slack. Use one limiting path per row.
+% Each interval has seven schematic and seven post-layout fields in ps.
+% Enter clock-to-Q, logic, wire, setup, signed clock penalty, total, margin.
+% For ideal schematic interconnect, enter 0 for the wire term only if applicable.
+% Use the worst observed path for each model. Avoid double counting wire delay.
 \newcommand{\pathRows}{%
-2 & $\ri$ & $\rmid$ & Two FAs & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-2 & $\rmid$ & $\ro$ & Two FAs and MUX & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+2 & $\ri$ & $\rmid$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+2 & $\rmid$ & $\ro$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
 \midrule
-5 & $\ri$ & $R_1$ & Bits 0 and 4 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-5 & $R_1$ & $R_2$ & Bits 1 and 5 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-5 & $R_2$ & $R_3$ & Bits 2 and 6 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-5 & $R_3$ & $R_4$ & Bits 3 and 7 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-5 & $R_4$ & $\ro$ & MUX & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\}
-% Cell and timing arc, delay for rising and falling transitions (ps).
+5 & $\ri$ & $R_1$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+5 & $R_1$ & $R_2$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+5 & $R_2$ & $R_3$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+5 & $R_3$ & $R_4$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+5 & $R_4$ & $\ro$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\}
+% Timing within the complete pipeline (ps). Use the loads seen by each design.
+% Each row has two-stage schematic and PEX, then five-stage schematic and PEX.
 \newcommand{\arcRows}{%
-TSPC clock to $Q$ & [X] & [X]\\
-TSPC setup at $D$ & [X] & [X]\\
-TSPC hold at $D$ & [X] & [X]\\
-FA input to sum & [X] & [X]\\
-FA carry-in to carry-out & [X] & [X]\\
-MUX data to output & [X] & [X]\\
-MUX select to output & [X] & [X]\\}
+Clock to $Q$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+Setup at $D$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+Hold at $D$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+Full adder input to sum & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+Carry-in to carry-out & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+Multiplexer data to output & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+Multiplexer select to output & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\}

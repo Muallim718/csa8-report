@@ -80,20 +80,25 @@ For example, if $A[7{:}4]+B[7{:}4]=15$, the upper results are $01111_2$ and $100
 In $S_{7,0}$ and $S_{7,1}$, the first subscript identifies bit 7 and the second gives the assumed $C_4$. The associated carries are $C_{8,0}$ and $C_{8,1}$.
 
 \medskip
-\tabcap{Pipeline organization at the 4\,GHz target\label{tab:org}}
-{\tstart\renewcommand{\arraystretch}{1.32}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
-\textbf{Parameter} & \textbf{Two stages} & \textbf{Five stages}\\\midrule
-Full adders &12&12\\
-One-bit selectors &5&5\\
-Register banks &3&6\\
-Flip-flops &43&92\\
-Latency (cycles) &2&5\\
-Latency at 4\,GHz (ns) &0.50&1.25\\
-Result interval (ps) &250&250\\\bottomrule
+\tabcap{Pipeline organization and timing at 4\,GHz\label{tab:org}}
+{\tstart\setlength{\tabcolsep}{1.5pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
+&\multicolumn{2}{c}{\textbf{Two stages}}&\multicolumn{2}{c}{\textbf{Five stages}}\\
+\cmidrule(lr){2-3}\cmidrule(l){4-5}
+Parameter & Schematic & Post-layout & Schematic & Post-layout\\\midrule
+Full adders &\multicolumn{2}{c}{12}&\multicolumn{2}{c}{12}\\
+1-bit selectors &\multicolumn{2}{c}{5}&\multicolumn{2}{c}{5}\\
+Register banks &\multicolumn{2}{c}{3}&\multicolumn{2}{c}{6}\\
+Flip-flops &\multicolumn{2}{c}{43}&\multicolumn{2}{c}{92}\\
+Latency (cycles) &\multicolumn{2}{c}{2}&\multicolumn{2}{c}{5}\\
+Latency (ns) &\multicolumn{2}{c}{0.50}&\multicolumn{2}{c}{1.25}\\
+\midrule
+Period needed (ps) &\twoSchRequired&\twoRequired&\schRequired&\fiveRequired\\
+Margin (ps) &\twoSchMargin&\twoPexMargin&\fiveSchMargin&\fivePexMargin\\
+\bottomrule
 \end{tabular*}\par}
-\medskip
-Figures~\ref{fig:two} and~\ref{fig:five} show the two register placements. Table~\ref{tab:org} counts one stage per interval between banks.
+\smallskip
+Figures~\ref{fig:two} and~\ref{fig:five} show the register placements. Table~\ref{tab:org} counts one stage per interval between banks. Both pipelines deliver one result per cycle after filling.
 \onecolumn
 \input{two}
 \newpage
