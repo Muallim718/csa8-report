@@ -2,7 +2,7 @@
 \cols{Splitting four carry steps across three stages would still leave two in one cycle. Four arithmetic stages limit each carry path to one full adder (Fig.~\ref{fig:five}).
 
 The first stage computes bit 0 and both versions of bit 4. Once $R_1$ stores their sums and carries, the original inputs at those positions are no longer needed. The next stages process bits 1 and 5, then 2 and 6, and finally 3 and 7 (Table~\ref{tab:five}).}{
-Combining selection with stage four would force the bit-3 adder to drive all five multiplexers in the same cycle. We stored $C_4$, $S[3{:}0]$ and both upper results in $R_4$ at $n+4$, giving the multiplexers a full cycle to select $S[7{:}4]$ and $\co$.
+Combining selection with stage four would force the bit-3 adder to drive all five multiplexers in the same cycle. At $n+4$, $R_4$ stores $C_4$, $S[3{:}0]$ and both upper results, giving the multiplexers a full cycle to select $S[7{:}4]$ and $\co$.
 
 With $\ro$ capturing all nine bits at $n+5$, latency increases from two cycles to five. At 4\,GHz, the first sum takes 1.25\,ns and each subsequent sum follows 250\,ps later.}
 \tabspace

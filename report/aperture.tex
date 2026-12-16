@@ -1,7 +1,7 @@
 \newpage\noindent{\scshape Appendix H}\par\medskip\noindent{\Large Setup and hold at the receiving flip-flops}\par\bigskip
-\noindent We measured the receiving flip-flops on the paths in Figs.~\ref{fig:two} and~\ref{fig:five}. They store $S_6$ in $\ro$ for two stages and $S_{6,0}$ in $R_3$ for five. In a copy of each circuit, we disconnected the upstream logic from the local $D$ input and drove it directly. The clock network and the load on $Q$ remained in place.
+\noindent The receiving flip-flops in Figs.~\ref{fig:two} and~\ref{fig:five} store $S_6$ in $\ro$ for the two-stage pipeline and $S_{6,0}$ in $R_3$ for the five-stage pipeline. In a copy of each circuit, a pulse source replaced the upstream logic at the local $D$ input. The clock network and the load on $Q$ remained in place.
 \par\bigskip\noindent\textbf{H1. Clock-to-$Q$ reference and timing limits (ps)}\par\medskip
-\noindent At 4\,GHz, 1.1\,V and 25$^\circ$C, we drove $D$ with a positive pulse (010) to capture a one and a negative pulse (101) to capture a zero. Both transitions took 25\,ps. In the reference run, the data crossed 0.55\,V 100\,ps before and after the source clock edge.
+\noindent The tests ran at 4\,GHz, 1.1\,V and 25$^\circ$C. A positive pulse (010) at $D$ presented a one at the sampling edge, and a negative pulse (101) presented a zero. Both transitions took 25\,ps. In the reference run, $D$ crossed 0.55\,V 100\,ps before and after the source clock edge.
 \par\medskip
 {\centering\small\renewcommand{\arraystretch}{1.34}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrr@{}}\toprule
@@ -15,14 +15,14 @@ Five-stage schematic & 101 & $16.61$ & $18.27$ & $11.00$ & $9.00$\\
 Five-stage PEX & 010 & $33.72$ & $37.09$ & $-3.20$ & $-15.77$\\
 Five-stage PEX & 101 & $53.68$ & $59.05$ & $29.80$ & $15.18$\\
 \bottomrule\end{tabular*}\par}
-\medskip\noindent We required $Q$ to change to the sampled value and stay on the correct side of 0.55\,V from 575 to 610\,ps. We set the clock-to-$Q$ limit at 110\% of the reference delay for that transition. H1 gives the closest passing offset for each test.
+\medskip\noindent For a test to pass, $Q$ had to settle on the correct side of 0.55\,V and remain there from 575 to 610\,ps. The clock-to-$Q$ limit was 110\% of the reference delay for that transition. H1 gives the closest passing offset for each test.
 \par\bigskip\noindent\textbf{H2. Timing relative to the local rising edge}\par\medskip
-\noindent After reset, the first clock edge established the opposite value at $Q$, which we checked at 330\,ps. The second clock edge crossed 0.55\,V at 387.5\,ps at the source and slightly later in the extracted registers. Using the local 0.55\,V crossings, we calculated
+\noindent The first clock edge after reset set $Q$ to the opposite of the test value. A check at 330\,ps confirmed this initial state. The second rising edge crossed 0.55\,V at 387.5\,ps at the source and slightly later at the extracted registers. The local 0.55\,V crossings define the setup and hold intervals.
 \[
  t_{\rm setup}=t_{\rm CLK}-t_{D,\mathrm{in}},\qquad
  t_{\rm hold}=t_{D,\mathrm{return}}-t_{\rm CLK}.
 \]
-\noindent We moved one transition at a time, keeping the other at its reference position. A negative hold time means the returning $D$ signal crossed 0.55\,V before the local clock did. Since we swept each edge independently, the two limits cannot be combined into a minimum pulse width.
+\noindent The setup sweep varied the leading edge of the data pulse, and the hold sweep varied the trailing edge. The other edge stayed at its reference position in each test. A negative hold time means the return transition at $D$ crossed 0.55\,V before the local clock did. Because the sweeps varied one edge at a time, the two limits cannot establish a minimum pulse width.
 \par\bigskip\noindent\textbf{H3. Adjacent rejected and accepted offsets (ps)}\par\medskip
 \noindent Each entry pairs the data offset with the resulting clock-to-$Q$ delay. A dash marks a failed logic check. The source offsets differ by 1\,ps. Small changes in local clock arrival account for rounding differences.
 \par\medskip

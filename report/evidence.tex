@@ -1,6 +1,6 @@
 \newpage\noindent{\scshape Appendix A}\par\medskip\noindent{\Large Output timing and incorrect sums at 4 GHz}\par\bigskip
 \noindent\textbf{A1. Matching each input pair to its output}\par\medskip
-\noindent The first rising edge after reset occurred at 1.1375\,ns. Counting that edge as cycle 1 places the inputs in Fig.~\ref{fig:wave5} at cycle 16, or 4.8875\,ns. At 5\,ns, the two-stage output still held 229 and the five-stage output held 212. To read the sum of 56 and 144, we allowed two or five clock periods for the addition, then 249\,ps for the output to settle.
+\noindent The first rising edge after reset occurred at 1.1375\,ns. Counting that edge as cycle 1 places the inputs in Fig.~\ref{fig:wave5} at cycle 16, or 4.8875\,ns. At 5\,ns, the two-stage output still held 229 and the five-stage output held 212. The sum of 56 and 144 reached the output register two or five cycles after the input edge. Adding 249\,ps for the output to settle gives the following read times.
 \[
 \begin{aligned}
 \text{Two stages}\qquad &4.8875+2(0.250)+0.249=5.6365\,\mathrm{ns} &&\qquad \mathrm{SUM}=200\\
@@ -32,7 +32,7 @@ Five-stage schematic & 2.3875 & 2.40344 & 2.6365\\
 Five-stage PEX & 2.3875 & 2.42546 & 2.6365\\
 \bottomrule\end{tabular*}\par}
 \smallskip\noindent{\footnotesize For $51+131=182$, the last bit crossing is the final output transition through 0.55\,V before the read time.}\newpage\noindent{\scshape Appendix B}\par\medskip\noindent{\Large Clock, supply current and arithmetic checks}\par\bigskip
-\noindent We measured the current through the 1.1\,V supply at 4\,GHz. To check the HSPICE average, we integrated the saved current trace over ten consecutive 5\,ns intervals. Both calculations include the first 1\,ns of reset.\par\bigskip\noindent\textbf{B1. Supply measurements over 0--50 ns}\par\medskip
+\noindent Integrating the 1.1\,V supply current over ten consecutive 5\,ns intervals provides an independent check on the HSPICE power measurement at 4\,GHz. Both calculations include the first 1\,ns of reset.\par\bigskip\noindent\textbf{B1. Supply measurements over 0--50 ns}\par\medskip
 {\centering\small\renewcommand{\arraystretch}{1.45}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Design & $I_{\rm supply}$ (mA) & $-1.1\,I_{\rm supply}$ (mW) & Trace integral (mW)\\
 \midrule Two-stage schematic & -0.783691 & 0.862060 & 0.862059\\
 Two-stage PEX & -1.940676 & 2.134743 & 2.134744\\
@@ -81,14 +81,14 @@ $A_2$&6&5&$B_2$&14&30\\
 $A_1$&3&0&$B_1$&9&0\\
 $A_0$&4&1&$B_0$&1&0\\\bottomrule
 \end{tabular*}\par}\par\medskip
-\noindent At each frequency, we multiplied the periods and delays above and the 1\,ns reset duration by the ratio of 4\,GHz to the test frequency. We checked the sampled operands against the 4\,GHz sequence. Rise and fall times remained at 25\,ps, the supply at 1.1\,V, the temperature at 25$^\circ$C and each output load at 5\,fF.\par\bigskip\noindent\textbf{C2. Adjacent sweep points}\par\medskip
+\noindent At each test frequency, the periods and delays in C1 and the 1\,ns reset duration scaled by the ratio of 4\,GHz to the test frequency. The sampled operands matched the 4\,GHz sequence at every clock edge. Rise and fall times remained at 25\,ps, the supply at 1.1\,V, the temperature at 25$^\circ$C and each output load at 5\,fF.\par\bigskip\noindent\textbf{C2. Adjacent sweep points}\par\medskip
 {\centering\small\renewcommand{\arraystretch}{1.45}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}\toprule Design & Pass (GHz) & Period (ps) & Correct & Fail (GHz) & Errors\\
 \midrule Two-stage schematic & 12.343 & 81.018 & 196 & 12.344 & 1\\
 Two-stage PEX & 3.075 & 325.203 & 196 & 3.076 & 1\\
 Five-stage schematic & 19.504 & 51.272 & 196 & 19.505 & 1\\
 Five-stage PEX & 5.498 & 181.884 & 196 & 5.499 & 1\\
 \bottomrule\end{tabular*}\par}
-\medskip\noindent Table~\ref{tab:verify} uses the original HSPICE sweep with a 1\,ps print step and automatic internal time steps. The 1\,MHz spacing describes the test grid. Some borderline results changed with a smaller time step, so we report estimates for this sequence.\par\bigskip\noindent\textbf{C3. First incorrect addition at the higher frequency}\par\medskip
+\medskip\noindent HSPICE used a 1\,ps print step and chose its internal time steps automatically. The 1\,MHz spacing in C2 is the frequency increment. Because smaller time steps changed some borderline results, the limits in Table~\ref{tab:verify} are estimates for this sequence.\par\bigskip\noindent\textbf{C3. First incorrect addition at the higher frequency}\par\medskip
 {\centering\small\renewcommand{\arraystretch}{1.45}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule Design & Cycle & Read (ns) & $A$ & $B$ & Pass SUM & Fail SUM & Bit\\
 \midrule Two-stage schematic & 147 & 12.446693 & 125 & 178 & 303 & 319 & $S_4$\\
 Two-stage PEX & 99 & 34.309286 & 189 & 128 & 317 & 381 & $S_6$\\
@@ -96,9 +96,9 @@ Five-stage schematic & 97 & 5.471638 & 63 & 145 & 208 & 192 & $S_4$\\
 Five-stage PEX & 158 & 30.471586 & 58 & 131 & 189 & 253 & $S_6$\\
 \bottomrule\end{tabular*}\par}
 \par\bigskip\noindent\textbf{C4. Output sampling}\par\medskip
-\noindent For a pair launched at edge $n$, we read all nine output bits 1\,ps before edge $n+3$ or $n+6$, using 0.55\,V as the threshold. A single incorrect bit fails the run.\par\bigskip\noindent\textbf{C5. Clock at the five-stage schematic limit}\par\medskip
+\noindent For inputs sampled at edge $n$, the output check occurs 1\,ps before edge $n+3$ in the two-stage pipeline and edge $n+6$ in the five-stage pipeline. All nine bits must match the sum at a threshold of 0.55\,V. A single incorrect bit fails the run.\par\bigskip\noindent\textbf{C5. Clock at the five-stage schematic limit}\par\medskip
 \noindent At 19.504\,GHz the period is 51.272\,ps. The 25\,ps rising and falling transitions leave just $(51.272-50)/2=0.636$\,ps at each rail.\par\bigskip\noindent\textbf{C6. Observed post-layout critical path}\par\medskip
-\noindent We followed the first incorrect bit back to the earliest register that missed its intended value. The path starts at the preceding register and ends at that capture register. The local clock interval must cover clock-to-$Q$, logic, wiring and setup. Other input sequences can expose different paths.\newpage\noindent{\scshape Appendix D}\par\medskip\noindent{\Large Carry propagation at 4 GHz after extraction}\par\bigskip
+\noindent Tracing the first incorrect output bit back through the pipeline identifies the earliest register that captured the wrong value. The observed critical path starts at the preceding register and ends at that capture register. The local clock interval must cover clock-to-$Q$, logic, wiring and setup. Other input sequences can expose different paths.\newpage\noindent{\scshape Appendix D}\par\medskip\noindent{\Large Carry propagation at 4 GHz after extraction}\par\bigskip
 \noindent At 2.6375\,ns, $A$ stays at 57 while $B$ drops from 43 to 42. The change in $B_0$ removes the carry from bit 0. Bit 1 propagates that change, so $C_2$ must fall as well. Since $A_2=B_2=0$, the sum bit $S_2$ equals $C_2$. Capturing the old one adds four to the result.
 \medskip
 \pic[.815]{split}

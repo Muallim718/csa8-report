@@ -1,22 +1,22 @@
 \section{Simulation Results}
 \renewcommand{\tabspace}{\par\vspace{2pt plus 1fill}}
-\cols{We simulated both pipelines in HSPICE at 4\,GHz before and after parasitic extraction (PEX). We used the same conditions for each schematic and its extracted layout, with a 1.1\,V supply, a temperature of 25$^\circ$C and a 5\,fF load on each output.}{
-We drove $A$ and $B$ with the pattern in Appendix C, held $\ci$ low and asserted reset for the first 1\,ns. The clock and data signals had 25\,ps rise and fall times. We used a threshold of 0.55\,V to convert each signal to a logic level.}
+\cols{HSPICE simulations compared the two pipelines before and after parasitic extraction (PEX). All four runs used a 4\,GHz clock, a 1.1\,V supply, a temperature of 25$^\circ$C and a 5\,fF load on each output.}{
+The input pattern in Appendix C drove $A$ and $B$ while $\ci$ remained low throughout the run. Reset was high for the first 1\,ns. Clock and data signals had 25\,ps rise and fall times. A 0.55\,V threshold defined the logic levels.}
 \tabspace
-\noindent We displayed the schematic waveforms in Cadence ViVA and the post-layout waveforms in Synopsys Custom WaveView. Both show $A$, $B$ and SUM as unsigned decimal values, with $\co$ as the most significant bit of SUM and $S_0$ as the least significant. The orange marks in Figs.~\ref{fig:wave5}--\ref{fig:wave49} pair each input sample with the corresponding output reading.
+\noindent Figures~\ref{fig:wave5}--\ref{fig:wave49} pair the schematic waveforms in Cadence ViVA with the post-layout waveforms in Synopsys Custom WaveView. Both display $A$, $B$ and SUM as unsigned decimal values. In the nine-bit sum, $\co$ is the most significant bit and $S_0$ is the least significant.
 
 \tabspace
-\noindent The input register sampled the operands on the last rising edge before each specified time. The output register captured their sum two or five cycles later. To allow the same settling time in both designs, we read SUM 1\,ps before the next rising edge, 249\,ps after capture.
+\noindent The orange marks identify the operands sampled on the last rising edge before each specified time and the corresponding sum. The output register captures that sum two or five cycles later. In both designs, the read time falls 1\,ps before the next rising edge, allowing 249\,ps for the output to settle.
 \input{windows}
 \tabspace
 \noindent Both schematics and the five-stage layout produced the correct sum for every input pair after reset. The two-stage layout missed two of the ten pairs shown in Figs.~\ref{fig:wave5}--\ref{fig:wave49}. For the inputs at \textbf{28\,ns} and \textbf{33\,ns}, $S_5$ was high when it should have been low. Over the full 50\,ns input sequence, the two-stage layout produced 38 incorrect sums (Appendix A).
 \tabspace
-\cols{The last pair entered at 49.8875\,ns. We extended the simulation to 55\,ns to capture the remaining sums and measured average power over the first 50\,ns, including reset. HSPICE defines positive current as flowing into the supply's positive terminal. At a constant 1.1\,V, the average power drawn by the adder is
+\cols{The last input pair arrived at 49.8875\,ns, so the simulation continued to 55\,ns to capture the remaining sums. The power measurement covers only the first 50\,ns, including reset. HSPICE defines positive current as flowing into the supply's positive terminal. At a constant 1.1\,V, the average power drawn by the adder is
 \begin{equation}
  P_{\rm avg}=-\frac{1.1\,\mathrm{V}}{50\,\mathrm{ns}}\int_0^{50\,\mathrm{ns}} i_{\rm supply}(t)\,dt.
 \end{equation}
 }{
-For the frequency sweep, we scaled the operand periods, input delays and reset duration with the clock period so that each rising edge sampled the same pair at every frequency. We estimated $f_{\max}$ as the highest tested frequency at which every sum was correct. Table~\ref{tab:verify} gives the results to 0.01\,GHz. Appendix B gives the power measurements, and Appendix C identifies the first incorrect addition above each frequency limit.}
+Scaling the operand periods, input delays and reset duration with the clock period preserved the input sequence throughout the frequency sweep. Table~\ref{tab:verify} reports $f_{\max}$ to 0.01\,GHz, using the highest tested frequency at which every sum was correct. Appendix B gives the power measurements. Appendix C pairs each passing frequency with the first incorrect addition at the next test frequency.}
 \newpage
 \tabcap{Performance at 4\,GHz and estimated frequency limits\label{tab:verify}}
 {\centering\normalsize\renewcommand{\arraystretch}{1.40}

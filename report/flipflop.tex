@@ -3,9 +3,9 @@
 \pic{tspc}
 \end{minipage}\hfill
 \begin{minipage}[c]{.382\linewidth}\setlength{\parindent}{1em}
-With 250\,ps per stage, we chose a true single-phase clock (TSPC) flip-flop to keep setup time and clock-to-$Q$ delay short (Appendix H). We removed the set path from~\cite[Fig.~2]{tspc} and kept the asynchronous reset (Fig.~\ref{fig:tspc}).
+With 250\,ps per stage, both pipelines use a true single-phase clock (TSPC) flip-flop to keep setup and clock-to-$Q$ times short (Appendix~H). The circuit in Fig.~\ref{fig:tspc} adapts~\cite[Fig.~2]{tspc} by omitting the set path and retaining asynchronous reset.
 
-Storing charge on internal nodes in place of feedback keeps the count at 13 transistors. Without a separate refresh circuit, leakage can erase the data if the clock stops. We accepted this tradeoff because our 4\,GHz clock runs continuously, with 125\,ps per phase.
+Storing charge on internal nodes in place of feedback keeps the count at 13 transistors. Without refresh, leakage can erase the data if the clock stops. A continuous 4\,GHz clock makes this tradeoff practical because each phase lasts only 125\,ps.
 \end{minipage}\par\medskip
 \begingroup
 \small
