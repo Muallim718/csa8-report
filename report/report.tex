@@ -44,7 +44,9 @@ Carry-select adder, pipelining, transmission gates, true single-phase clocking.
 \section{Introduction}
 An 8-bit ripple-carry adder can require eight successive carry evaluations. Carry lookahead shortens this path by computing group carries in parallel, at the cost of additional gates and wiring. Carry select duplicates the upper adder so that the lower carry selects between two upper results~\cite{bedrij}.
 
-The design objective is minimum average power at 4\,GHz~\cite{brief}. Adding registers shortens the carry path but increases the clock load. We compare two register placements using the same full adder, multiplexer and flip-flop. The first divides the four carry steps evenly between two cycles. The second assigns one cycle to each step and a fifth to selection.
+Alioto and Palumbo found that the relative delay and power of transmission-gate adders depend on the length of the chain~\cite{alioto}. Here, register placement limits the chain to one or two cells.
+
+We sought the lowest average power at 4\,GHz~\cite{brief}. Adding registers shortens the carry path but increases the clock load. We compare two register placements using the same full adder, multiplexer and flip-flop.
 
 \section{Carry Select Adder Design}
 \subsection{Block Level Architecture}

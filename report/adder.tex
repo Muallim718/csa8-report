@@ -1,11 +1,16 @@
 \subsection{1-Bit Adder}
-\cols{In the transmission-gate (TG) full adder~\cite[Fig.~1]{tg}, $P$ and $\overline P$ control both output paths. When $P=0$, the cell passes $A$ to $\co$ and $\ci$ to $S$. When $P=1$, it passes $\ci$ to $\co$ and $\overline{\ci}$ to $S$.}{
+\cols{Figure~\ref{fig:tg} uses transmission gates (TGs) to select the sum and carry~\cite[Fig.~1]{tg}. $P$ and $\overline P$ control both output paths. When $P=0$, the cell passes $A$ to $\co$ and $\ci$ to $S$. When $P=1$, it passes $\ci$ to $\co$ and $\overline{\ci}$ to $S$.}{
 With $P=1$, the carry path runs from $\ci$ through its input inverter, one transmission gate and the carry output inverter. This path bypasses the XOR and XNOR networks.}
 \tabspace
+\noindent With propagate $P=A\oplus B$ and generate $G=AB$, the two output inverters give
+\begin{equation}
+ S=\overline{P\ci+\overline{P}\,\overline{\ci}}=P\oplus\ci,\qquad
+ \co=\overline{\overline{P}\,\overline{A}+P\,\overline{\ci}}=G+P\ci.
+\end{equation}
 \pic{tg}
 \figcap{Transmission-gate full adder.\label{fig:tg}}
 \tabspace
-\cols{The 34-transistor cell uses 240\,nm PMOS and 120\,nm NMOS devices with 50\,nm channel lengths. The $A$ and $B$ input inverters and the $S$ and $\co$ output inverters each use two parallel pairs of devices.}{
+\cols{Figure~\ref{fig:tg} shows each driver once and leaves the $A$, $B$ and $\ci$ input inverters implicit. The 34-transistor cell uses 240\,nm PMOS and 120\,nm NMOS devices with 50\,nm channel lengths. The $A$ and $B$ input inverters and the $S$ and $\co$ output inverters each use two parallel pairs of devices.}{
 The upper branches start with $C_{4,0}=0$ and $C_{4,1}=1$. For $i=4,\ldots,7$ and $b\in\{0,1\}$,
 \begin{equation}
  \{C_{i+1,b},S_{i,b}\}=A_i+B_i+C_{i,b}.
@@ -14,7 +19,7 @@ The upper branches start with $C_{4,0}=0$ and $C_{4,1}=1$. For $i=4,\ldots,7$ an
 \subsection{2-to-1 Multiplexor}
 \cols{\noindent\pic[.90]{mux}
 \figcap{Transmission-gate multiplexer with local select inversion.\label{fig:mux}}}{
-Four multiplexers select the upper sum bits and a fifth selects the carry. For $i=4,\ldots,7$,
+Four multiplexers select the upper sum bits and a fifth selects the carry (Fig.~\ref{fig:mux}). For $i=4,\ldots,7$,
 \begin{align}
  S_i &= \overline{C_4}\,S_{i,0}+C_4 S_{i,1},\\
  \co &= \overline{C_4}\,C_{8,0}+C_4 C_{8,1}.

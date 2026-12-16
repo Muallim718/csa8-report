@@ -16,6 +16,12 @@ The report compares two- and five-stage implementations of the same 8-bit carry-
 
 [Measurement values](report/measurements.tex) and [appendix tables](report/evidence.tex) correspond to 196 additions. The power window is 0–50 ns. Frequency limits use a 0.55 V decision threshold, 25 ps input transitions and 5 fF per output. Each reported boundary is specific to the tested sequence and models.
 
+## Reproduce the arithmetic checks
+
+Run **python checks/verify.py** with Python 3.10 or later. The script checks the 12 run identities, 196 operand pairs per run, pipeline read times, wrong words, wrong bits and first failing cycles against the reported results. The [cycle records](checks/cycles.csv) contain sampled data. Repeating the analog simulations or integrating supply current requires the original simulator files.
+
+[Original waveform exports](report/waves) use s for schematic, p for post-layout, then stage count and assignment time in ns.
+
 ## Publish changes
 
 Each push to `main` rebuilds the diagrams and PDF and publishes the result to the same Pages address. The [build history](https://github.com/Muallim718/csa8-report/actions) shows whether the change went live. A contributor without write access can submit a pull request.

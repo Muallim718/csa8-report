@@ -29,7 +29,7 @@
 78 & 40 & 139 & 243 & 135 & 41 & 20 & 189 & 195 & 61 & 148 & 465\\
 80 & 160 & 138 & 314 & 138 & 44 & 13 & 121 &  &  &  & \\
 \bottomrule\end{tabular*}\par}
-\medskip\noindent The two schematic runs and the five-stage post-layout run returned all 196 sums correctly.
+\medskip\noindent The \href{https://github.com/Muallim718/csa8-report/tree/main/checks}{\underline{cycle records and verification script}} reproduce the sum and bit error counts in Tables IV and V and Appendix C.
 \par\bigskip\noindent\textbf{A3. First result after reset}\par\medskip
 {\centering\small\renewcommand{\arraystretch}{1.45}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Design & Capture (ns) & Last bit crossing (ns) & Read (ns)\\
 \midrule Two-stage schematic & 1.6375 & 1.65343 & 1.8865\\
@@ -97,7 +97,7 @@ Two-stage PEX & 3.075 & 325.203 & 196 & 3.076 & 1\\
 Five-stage schematic & 19.504 & 51.272 & 196 & 19.505 & 1\\
 Five-stage PEX & 5.498 & 181.884 & 196 & 5.499 & 1\\
 \bottomrule\end{tabular*}\par}
-\medskip\noindent Each pass is the highest tested frequency with all 196 sums correct. The next point is 1\,MHz higher. The period is the reciprocal of the passing frequency. Errors count incorrect nine-bit sums.
+\medskip\noindent Each pass is the highest tested frequency with all 196 sums correct. The 1\,MHz spacing specifies the sweep grid. The netlists requested a 1\,ps print interval and left internal step control and tolerances to HSPICE. Numerical convergence at 1\,MHz resolution was not tested.
 \par\bigskip\noindent\textbf{C3. First incorrect addition at the higher frequency}\par\medskip
 {\centering\small\renewcommand{\arraystretch}{1.45}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule Design & Cycle & Read (ns) & $A$ & $B$ & Pass SUM & Fail SUM & Bit\\
 \midrule Two-stage schematic & 147 & 12.446693 & 125 & 178 & 303 & 319 & $S_4$\\
@@ -125,7 +125,7 @@ $C_1\to C_2$ & 2891.23 & 2943.85 & 3016.05 & 3141.21 & 72.19 & 125.16\\
 
 \noindent\textbf{Cycle 99 \quad $63+129\ \to\ 189+128$ \quad $S_6$ must fall.}
 \par\medskip
-\noindent The lower two bits change from $3+1$ to $1+0$, so $C_2$ falls. Bits 2 and 3 both have $A_i=1$ and $B_i=0$, which propagates the falling carry to $C_4$. The mux inputs are already stable at $S_{6,0}=0$ and $S_{6,1}=1$. Only the select transition can switch the output.
+\noindent The lower two bits change from $3+1$ to $1+0$, so $C_2$ falls. Bits 2 and 3 both have $A_i=1$ and $B_i=0$, which propagates the falling carry to $C_4$. The mux inputs are already stable at $S_{6,0}=0$ and $S_{6,1}=1$. At 3.076\,GHz, cycle 99 returns 381 instead of 317 ($S_6$). At 4\,GHz the same pair returns 333 ($S_4$, Appendix A). The failing bit changes with frequency.
 \bigskip
 \pic[.88]{timing2}
 \figcap{$C_2$ to $S_6$ at 3.076\,GHz (red). Gray shows $S_6$ at 3.075\,GHz. Threshold 0.55\,V.}

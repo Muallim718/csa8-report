@@ -1,10 +1,11 @@
 \section{Simulation Results}
 \renewcommand{\tabspace}{\par\vspace{2pt plus 1fill}}
-\noindent At 4\,GHz, both schematics and the five-stage layout passed all 196 additions. The two-stage layout failed 38. Figures~\ref{fig:wave5}--\ref{fig:wave49} show the ten input pairs in Table~\ref{tab:check}. We sampled $A$ and $B$ on the last rising edge before each assigned time. At 4\,GHz, the output register captures the sum 0.50\,ns later for two stages and 1.25\,ns later for five. We read each sum 1\,ps before the following rising edge.
+\cols{At 1.1\,V and 25$^\circ$C, the nominal FreePDK45 simulations use a 4\,GHz clock, 25\,ps transitions and 5\,fF per output~\cite{brief}. Reset is active for 1\,ns and $\ci=0$. The operand pattern is given in Appendix C.}{Orange ticks indicate the sampling positions on the \href{https://github.com/Muallim718/csa8-report/tree/main/report/waves}{\underline{original waveforms}}. We added the ticks and shortened the signal labels for print.}
+\medskip\noindent At 4\,GHz, both schematics and the five-stage layout passed all 196 additions. The two-stage layout failed 38. Figures~\ref{fig:wave5}--\ref{fig:wave49} show the ten input pairs in Table~\ref{tab:check}. We sampled $A$ and $B$ on the last rising edge before each assigned time. At 4\,GHz, the output register captures the sum 0.50\,ns later for two stages and 1.25\,ns later for five. We read each sum 1\,ps before the following rising edge.
 
 \input{windows}
 \newpage
-\cols{At 1.1\,V and 25$^\circ$C, the nominal FreePDK45 simulations use a 4\,GHz clock, 25\,ps transitions and 5\,fF per output~\cite{brief}. Reset is active for 1\,ns and $\ci=0$. The operand pattern is given in Appendix C.}{
+\cols{The first 50\,ns contain 200 clock periods. Reset occupies four periods. We followed all 196 remaining input pairs through the pipeline, allowing an additional 5\,ns for the last outputs.}{
 Average power covers the first 50\,ns of the 55\,ns transient. Current is positive into the supply terminal.
 \begin{equation}
  P_{\rm avg}=-\frac{1.1\,\mathrm{V}}{50\,\mathrm{ns}}\int_0^{50\,\mathrm{ns}} i_{\rm supply}(t)\,dt.

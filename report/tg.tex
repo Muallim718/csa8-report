@@ -29,7 +29,6 @@
 \newcommand{\roweq}[2]{\node[anchor=base west] at (1456,#1) {$\displaystyle {}= #2$};}
 \begin{document}
 \begin{tikzpicture}[x=.34pt,y=-.34pt,line cap=round,line join=round,line width=1.0pt,every node/.style={inner sep=0pt}]
-\node[anchor=base,scale=1.10] at (1034,83) {$P=A\oplus B\qquad\qquad G=A\cdot B$};
 \foreach \y in {310,735}{
 \draw (162,\y)--(254,\y);
 \node[scale=1.06] at (140,\y) {$\ba$};
@@ -37,8 +36,8 @@
 \begin{scope}[shift={(1250,\y)}]
 \draw (0,-36)--(67,0)--(0,36)--cycle;
 \draw (77,0) circle[radius=9];
-\draw (86,0)--(658,0);
-\draw (658,-29)--(740,-29)--(764,0)--(740,29)--(658,29)--cycle;
+\draw (86,0)--(290,0);
+\draw (290,-29)--(372,-29)--(396,0)--(372,29)--(290,29)--cycle;
 \end{scope}}
 \pair{254}{310}{B}{\bb}{A}
 \pair{254}{735}{\bb}{B}{A}
@@ -50,23 +49,7 @@
 \node at (534,776) {$\bp=\overline{A\oplus B}$};
 \node at (1081,276) {$\overline S=P\cdot\ci+\bp\cdot\bc$};
 \node at (1081,701) {$\overline{\co}=\bp\cdot\ba+P\cdot\bc$};
-\node[anchor=base east] at (1450,175) {$S$};
-\roweq{175}{\overline{P\cdot\ci+\bp\cdot\bc}}
-\roweq{228}{\overline{P\cdot\ci}\cdot\overline{\bp\cdot\bc}}
-\roweq{281}{(\bp+\bc)\cdot(P+\ci)}
-\roweq{362}{\bp\cdot\ci+P\cdot\bc}
-\roweq{408}{(A\oplus B)\oplus\ci}
-\node[anchor=base east] at (1450,454) {$S$};
-\roweq{454}{P\oplus\ci}
-\node at (1953,310) {$S$};
-\node[anchor=base east] at (1450,600) {$\co$};
-\roweq{600}{\overline{\bp\cdot\ba+P\cdot\bc}}
-\roweq{653}{\overline{\bp\cdot\ba}\cdot\overline{P\cdot\bc}}
-\roweq{706}{(P+A)\cdot(\bp+\ci)}
-\roweq{787}{\bp\cdot A+P\cdot\ci}
-\roweq{833}{A\cdot B+P\cdot\ci}
-\node[anchor=base east] at (1450,879) {$\co$};
-\roweq{879}{G+P\cdot\ci}
-\node at (1953,735) {$\co$};
+\node at (1598,310) {$S$};
+\node at (1598,735) {$\co$};
 \end{tikzpicture}
 \end{document}
