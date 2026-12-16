@@ -1,34 +1,30 @@
-\newpage\noindent{\scshape Appendix A}\par\medskip\noindent{\Large Decimal samples at 4 GHz}\par\bigskip
-\noindent The first pair after reset enters at 1.1375\,ns. Each row in A1 follows one pair through both pipelines. We read the outputs 249\,ps after the respective capture edges, so the two read times differ by three cycles.\par\bigskip\noindent\textbf{A1. Sampling times for Table~\ref{tab:check} (ns)}\par\medskip
-{\centering\small\renewcommand{\arraystretch}{1.45}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}\toprule Time & Cycle & Launch & $A$ & $B$ & Two-stage read & Five-stage read\\
-\midrule 5 & 16 & 4.8875 & 56 & 144 & 5.6365 & 6.3865\\
-11 & 40 & 10.8875 & 161 & 2 & 11.6365 & 12.3865\\
-16 & 60 & 15.8875 & 178 & 0 & 16.6365 & 17.3865\\
-19 & 72 & 18.8875 & 231 & 34 & 19.6365 & 20.3865\\
-23 & 88 & 22.8875 & 105 & 32 & 23.6365 & 24.3865\\
-28 & 108 & 27.8875 & 122 & 34 & 28.6365 & 29.3865\\
-33 & 128 & 32.8875 & 104 & 172 & 33.6365 & 34.3865\\
-36 & 140 & 35.8875 & 164 & 12 & 36.6365 & 37.3865\\
-42 & 164 & 41.8875 & 53 & 152 & 42.6365 & 43.3865\\
-49 & 192 & 48.8875 & 246 & 166 & 49.6365 & 50.3865\\
-\bottomrule\end{tabular*}\par}
+\newpage\noindent{\scshape Appendix A}\par\medskip\noindent{\Large Output timing and incorrect sums at 4 GHz}\par\bigskip
+\noindent\textbf{A1. Matching each input pair to its output}\par\medskip
+\noindent The first rising edge after reset occurred at 1.1375\,ns. Counting that edge as cycle 1 places the inputs in Fig.~\ref{fig:wave5} at cycle 16, or 4.8875\,ns. At 5\,ns, the two-stage output still held 229 and the five-stage output held 212. To read the sum of 56 and 144, we allowed two or five clock periods for the addition, then 249\,ps for the output to settle.
+\[
+\begin{aligned}
+\text{Two stages}\qquad &4.8875+2(0.250)+0.249=5.6365\,\mathrm{ns} &&\qquad \mathrm{SUM}=200\\
+\text{Five stages}\qquad &4.8875+5(0.250)+0.249=6.3865\,\mathrm{ns} &&\qquad \mathrm{SUM}=200
+\end{aligned}
+\]
+\noindent For the inputs at \textbf{28\,ns} and \textbf{33\,ns}, the corresponding launch edges were 27.8875\,ns and 32.8875\,ns. The two-stage layout returned \textbf{188} at 28.6365\,ns and \textbf{308} at 33.6365\,ns. Those two additions appear in bold below.
 \par\bigskip\noindent\textbf{A2. All incorrect two-stage post-layout sums}\par\medskip
-{\centering\small\renewcommand{\arraystretch}{1.45}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{\quad}rrrr@{\quad}rrrr@{}}\toprule Cycle & $A$ & $B$ & SUM & Cycle & $A$ & $B$ & SUM & Cycle & $A$ & $B$ & SUM\\
+{\centering\small\renewcommand{\arraystretch}{1.65}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrr@{\hspace{3.5em}}rrrr@{\hspace{3.5em}}rrrr@{}}\toprule Cycle & $A$ & $B$ & SUM & Cycle & $A$ & $B$ & SUM & Cycle & $A$ & $B$ & SUM\\
 \midrule 7 & 57 & 42 & 103 & 90 & 228 & 41 & 285 & 145 & 127 & 179 & 178\\
 20 & 181 & 136 & 381 & 95 & 62 & 144 & 462 & 147 & 125 & 178 & 319\\
 21 & 167 & 9 & 160 & 97 & 63 & 145 & 192 & 148 & 125 & 162 & 319\\
 23 & 167 & 16 & 187 & 99 & 189 & 128 & 333 & 151 & 241 & 42 & 287\\
 30 & 160 & 169 & 345 & 107 & 122 & 50 & 188 & 155 & 58 & 18 & 204\\
-39 & 169 & 2 & 175 & 108 & 122 & 34 & 188 & 158 & 58 & 131 & 253\\
+39 & 169 & 2 & 175 & \textbf{108} & 122 & 34 & \textbf{188} & 158 & 58 & 131 & 253\\
 55 & 57 & 24 & 209 & 113 & 245 & 187 & 416 & 167 & 111 & 48 & 163\\
 59 & 186 & 0 & 250 & 115 & 61 & 154 & 475 & 168 & 111 & 32 & 191\\
 65 & 125 & 185 & 54 & 118 & 47 & 15 & 126 & 175 & 40 & 156 & 452\\
-69 & 239 & 43 & 314 & 128 & 104 & 172 & 308 & 178 & 43 & 143 & 250\\
+69 & 239 & 43 & 314 & \textbf{128} & 104 & 172 & \textbf{308} & 178 & 43 & 143 & 250\\
 75 & 44 & 18 & 190 & 131 & 227 & 164 & 395 & 183 & 161 & 22 & 187\\
 78 & 40 & 139 & 243 & 135 & 41 & 20 & 189 & 195 & 61 & 148 & 465\\
 80 & 160 & 138 & 314 & 138 & 44 & 13 & 121 &  &  &  & \\
 \bottomrule\end{tabular*}\par}
-\medskip\noindent The \href{https://github.com/Muallim718/csa8-report/tree/main/checks}{\underline{cycle records}} give each sampled input pair, its launch and read times and the sum at the output register.\par\bigskip\noindent\textbf{A3. First result after reset}\par\medskip
+\medskip\noindent The \href{https://github.com/Muallim718/csa8-report/blob/main/checks/cycles.csv}{\underline{cycle records}} list each input pair and sum. The \href{https://github.com/Muallim718/csa8-report/tree/main/report/waves}{\underline{original waveform exports}} retain the full signal labels.\par\bigskip\noindent\textbf{A3. First result after reset}\par\medskip
 {\centering\small\renewcommand{\arraystretch}{1.45}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}\toprule Design & Capture (ns) & Last bit crossing (ns) & Read (ns)\\
 \midrule Two-stage schematic & 1.6375 & 1.65343 & 1.8865\\
 Two-stage PEX & 1.6375 & 1.67418 & 1.8865\\

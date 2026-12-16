@@ -1,31 +1,35 @@
 \section{Simulation Results}
 \renewcommand{\tabspace}{\par\vspace{2pt plus 1fill}}
-\cols{We ran each schematic and its layout after parasitic extraction (PEX) in HSPICE at 1.1\,V and 25$^\circ$C. The 4\,GHz test used the assigned inputs (Appendix C), 25\,ps rise and fall times and a 5\,fF load on each output. We held $\ci$ low and asserted reset for the first 1\,ns.}{
-Of the 200 rising edges in 50\,ns, 196 occurred after reset. Both schematics and the five-stage layout returned all 196 sums correctly. The two-stage layout missed 38 sums, including two of the ten in Table~\ref{tab:check}.}
-\medskip\noindent In Figs.~\ref{fig:wave5}--\ref{fig:wave49}, the orange ticks mark the operands on the last rising edge before each assigned time and the corresponding sum. The output register captures that sum two or five cycles later. We read it 1\,ps before the next rising edge, allowing the same 249\,ps for the outputs to settle in both designs.
+\cols{We simulated both pipelines in HSPICE at 4\,GHz before and after parasitic extraction (PEX). We used the same conditions for each schematic and its extracted layout, with a 1.1\,V supply, a temperature of 25$^\circ$C and a 5\,fF load on each output.}{
+We drove $A$ and $B$ with the pattern in Appendix C, held $\ci$ low and asserted reset for the first 1\,ns. The clock and data signals had 25\,ps rise and fall times. We used a threshold of 0.55\,V to convert each signal to a logic level.}
+\tabspace
+\noindent We displayed the schematic waveforms in Cadence ViVA and the post-layout waveforms in Synopsys Custom WaveView. Both show $A$, $B$ and SUM as unsigned decimal values, with $\co$ as the most significant bit of SUM and $S_0$ as the least significant. The orange marks in Figs.~\ref{fig:wave5}--\ref{fig:wave49} pair each input sample with the corresponding output reading.
 
+\tabspace
+\noindent The input register sampled the operands on the last rising edge before each specified time. The output register captured their sum two or five cycles later. To allow the same settling time in both designs, we read SUM 1\,ps before the next rising edge, 249\,ps after capture.
 \input{windows}
-\newpage
-\cols{The last input pair entered at 49.8875\,ns. We extended the transient to 55\,ns so that both pipelines could finish, but averaged power over the assigned 0--50\,ns interval, including reset.}{
-With current defined into the positive terminal of the supply, the power drawn by the adder is
+\tabspace
+\noindent Both schematics and the five-stage layout produced the correct sum for every input pair after reset. The two-stage layout missed two of the ten pairs shown in Figs.~\ref{fig:wave5}--\ref{fig:wave49}. For the inputs at \textbf{28\,ns} and \textbf{33\,ns}, $S_5$ was high when it should have been low. Over the full 50\,ns input sequence, the two-stage layout produced 38 incorrect sums (Appendix A).
+\tabspace
+\cols{The last pair entered at 49.8875\,ns. We extended the simulation to 55\,ns to capture the remaining sums and measured average power over the first 50\,ns, including reset. HSPICE defines positive current as flowing into the supply's positive terminal. At a constant 1.1\,V, the average power drawn by the adder is
 \begin{equation}
  P_{\rm avg}=-\frac{1.1\,\mathrm{V}}{50\,\mathrm{ns}}\int_0^{50\,\mathrm{ns}} i_{\rm supply}(t)\,dt.
 \end{equation}
-}
-\tabspace
-\noindent For the frequency sweep, we scaled the input periods, delays and reset duration with the clock to preserve the same 196 additions. Table~\ref{tab:verify} rounds the highest passing frequencies to 0.01\,GHz. Appendix C gives the exact test points. The power and error counts are from the 4\,GHz runs.
-\tabspace
-\tabcap{Estimated frequency limits and measured performance at 4\,GHz (Appendices B and C)\label{tab:verify}}
-{\tstart\renewcommand{\arraystretch}{1.22}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+}{
+For the frequency sweep, we scaled the operand periods, input delays and reset duration with the clock period so that each rising edge sampled the same pair at every frequency. We estimated $f_{\max}$ as the highest tested frequency at which every sum was correct. Table~\ref{tab:verify} gives the results to 0.01\,GHz. Appendix B gives the power measurements, and Appendix C identifies the first incorrect addition above each frequency limit.}
+\newpage
+\tabcap{Performance at 4\,GHz and estimated frequency limits\label{tab:verify}}
+{\centering\normalsize\renewcommand{\arraystretch}{1.40}
+\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{\linewidth}{@{}p{.32\linewidth}*{4}{>{\centering\arraybackslash}p{.17\linewidth}}@{}}\toprule
 &\multicolumn{2}{c}{\textbf{Two stages}}&\multicolumn{2}{c}{\textbf{Five stages}}\\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
 Metric & Schematic & Post-layout & Schematic & Post-layout\\\midrule
-Estimated $f_{\max}$ (GHz) & 12.34 & 3.08 & 19.50 & 5.50\\
-Shortest passing period (ps) & 81.02 & 325.20 & 51.27 & 181.88\\
 Average power at 4\,GHz (mW) &\twoPowerSch&\twoPowerPex&\powerMW&\pexMW\\
-Additions checked &\twoCountSch&\twoCountPex&\schCount&\pexCount\\
-Incorrect sums &\twoErrorsSch&\twoErrorsPex&\schErrors&\pexErrors\\
-Incorrect output bits &\twoSchWrongBits&\twoPexWrongBits&\schWrongBits&\pexWrongBits\\
-Functional result at 4\,GHz &\twoSchResult&\twoPexResult&\schResult&\postLayoutResult\\\bottomrule
+Incorrect sums at 4\,GHz &\twoErrorsSch&\twoErrorsPex&\schErrors&\pexErrors\\
+Incorrect bits at 4\,GHz &\twoSchWrongBits&\twoPexWrongBits&\schWrongBits&\pexWrongBits\\
+Estimated $f_{\max}$ (GHz) & 12.34 & 3.08 & 19.50 & 5.50\\
+Shortest passing period (ps) & 81.02 & 325.20 & 51.27 & 181.88\\\bottomrule
 \end{tabular*}\par}
+\par\vspace{6pt}
+\noindent Only the five-stage layout met the 4\,GHz requirement. It delivered one correct sum every 250\,ps at an average power of \pexMW\,mW. Its shortest passing period was 181.88\,ps, compared with 325.20\,ps for the two-stage layout.
