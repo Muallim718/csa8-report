@@ -1,6 +1,6 @@
 \subsection{1-Bit Adder}
-\cols{Figure~\ref{fig:tg} uses transmission gates (TGs) to select the sum and carry~\cite[Fig.~1]{tg}. $P$ and $\overline P$ control both output paths. When $P=0$, the cell passes $A$ to $\co$ and $\ci$ to $S$. When $P=1$, it passes $\ci$ to $\co$ and $\overline{\ci}$ to $S$.}{
-With $P=1$, the carry path runs from $\ci$ through its input inverter, one transmission gate and the carry output inverter. This path bypasses the XOR and XNOR networks.}
+\cols{The transmission-gate full adder in Fig.~\ref{fig:tg} compares $A$ and $B$ once to select both outputs~\cite[Fig.~1]{tg}. When the inputs agree, the carry equals $A$ and the sum equals $\ci$. When they differ, the carry equals $\ci$ and the sum equals $\overline{\ci}$.}{
+When $A$ and $B$ differ, the carry bypasses the XOR and XNOR networks. Once the gates are set, $\ci$ reaches $\co$ through its input inverter, one transmission gate and the final inverter.}
 \tabspace
 \noindent With propagate $P=A\oplus B$ and generate $G=AB$, the two output inverters give
 \begin{equation}
@@ -10,8 +10,8 @@ With $P=1$, the carry path runs from $\ci$ through its input inverter, one trans
 \pic{tg}
 \figcap{Transmission-gate full adder.\label{fig:tg}}
 \tabspace
-\cols{Figure~\ref{fig:tg} shows each driver once and leaves the $A$, $B$ and $\ci$ input inverters implicit. The 34-transistor cell uses 240\,nm PMOS and 120\,nm NMOS devices with 50\,nm channel lengths. The $A$ and $B$ input inverters and the $S$ and $\co$ output inverters each use two parallel pairs of devices.}{
-The upper branches start with $C_{4,0}=0$ and $C_{4,1}=1$. For $i=4,\ldots,7$ and $b\in\{0,1\}$,
+\cols{The 34-transistor cell uses 240\,nm PMOS and 120\,nm NMOS devices with 50\,nm channels. The schematic in Fig.~\ref{fig:tg} omits the three input inverters and represents parallel pairs with a single symbol. The $A$ and $B$ input inverters and both output inverters use two parallel pairs each.}{
+In each upper branch, the carry feeds the next bit. Starting with $C_{4,0}=0$ and $C_{4,1}=1$, each bit $i=4,\ldots,7$ in branch $b\in\{0,1\}$ gives
 \begin{equation}
  \{C_{i+1,b},S_{i,b}\}=A_i+B_i+C_{i,b}.
 \end{equation}}
@@ -19,9 +19,9 @@ The upper branches start with $C_{4,0}=0$ and $C_{4,1}=1$. For $i=4,\ldots,7$ an
 \subsection{2-to-1 Multiplexor}
 \cols{\noindent\pic[.90]{mux}
 \figcap{Transmission-gate multiplexer with local select inversion.\label{fig:mux}}}{
-Four multiplexers select the upper sum bits and a fifth selects the carry (Fig.~\ref{fig:mux}). For $i=4,\ldots,7$,
+Each selector in Fig.~\ref{fig:mux} passes $I_0$ when $C_4=0$ and $I_1$ when $C_4=1$. Applying this choice to bits 4 through 7 and the carry gives
 \begin{align}
  S_i &= \overline{C_4}\,S_{i,0}+C_4 S_{i,1},\\
  \co &= \overline{C_4}\,C_{8,0}+C_4 C_{8,1}.
 \end{align}
-Each data bit drives one transmission gate. The shared $C_4$ drives all five local inverters and the directly controlled transistors in each multiplexer.}
+Each candidate drives one transmission gate, whereas $C_4$ drives all five selectors. Registering $C_4$ moves that load from the final lower adder to $R_4$.}

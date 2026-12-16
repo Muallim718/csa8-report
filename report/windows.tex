@@ -32,7 +32,7 @@
 \def\stage{2}\panelpair{Two stages}{5.6365}{200}{200}{2-5}\hfill%
 \def\stage{5}\panelpair{Five stages}{6.3865}{200}{200}{5-5}\par\finishwave\end{minipage}\par
 
-\tabspace\noindent We imported schematic HSPICE traces into Cadence ViVA through OCEAN and post-layout transitions into Synopsys Custom WaveView through VCD files. Both use unsigned decimal buses and a 0.55\,V threshold with $\co$ as the most significant bit and $S_0$ as the least significant bit.
+\tabspace\noindent We used Cadence ViVA to display the schematic traces and Synopsys Custom WaveView for the extracted layouts. Both show unsigned decimal values at a 0.55\,V threshold, with $\co$ as the most significant bit of SUM and $S_0$ as the least significant. The \href{https://github.com/Muallim718/csa8-report/tree/main/report/waves}{\underline{original traces}} retain the full signal labels.
 \tabspace
 \tabcap{Unsigned decimal inputs and corresponding nine-bit sums at 4\,GHz (Appendix A)\label{tab:check}}
 {\tstart\renewcommand{\arraystretch}{1.42}
@@ -44,7 +44,7 @@ Time (ns)&$A$&$B$&Schematic&Post-layout&Schematic&Post-layout\\\midrule
 \bottomrule
 \end{tabular*}\par}
 \tabspace
-\noindent Bold entries mark incorrect sums. For example, the 5\,ns input pair was sampled at 4.8875\,ns. The two-stage and five-stage read points were 5.6365 and 6.3865\,ns, respectively. Both show $56+144=200$.
+\noindent At 5\,ns, the two pipelines both give $56+144=200$. The two bold entries at 28 and 33\,ns each exceed the correct sum by 32. In both cases the two-stage layout returned a one at $S_5$ when that bit should have been zero.
 \newpage\samplepair{11}{161}{2}{10.8875}
 \def\stage{2}\panelpair{Two stages}{11.6365}{163}{163}{2-11}\hfill%
 \def\stage{5}\panelpair{Five stages}{12.3865}{163}{163}{5-11}\par\finishwave\end{minipage}\par

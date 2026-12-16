@@ -1,6 +1,8 @@
 \subsection{Flip-Flop}
-\cols{Figure~\ref{fig:tspc} shows the 13-transistor true single-phase clock (TSPC) flip-flop used in each bank. We retained the asynchronous reset transistors from~\cite[Fig.~2]{tspc} and omitted the set path.}{
-With reset inactive and the clock low, $Z$ precharges high. This disables the pull-up at $\qb$ while the clock disables the pull-down. The stored charge at $\qb$ holds the previous output.}
+\cols{Both pipelines use the rising-edge flip-flop in Fig.~\ref{fig:tspc}. We adapted the CMOS true single-phase clock (TSPC) circuit in~\cite[Fig.~2]{tspc} by keeping the asynchronous reset and removing the set path.}{
+With reset inactive and the clock low, $Y$ follows $\overline D$ and $Z$ charges high. At the rising edge, $Y$ determines whether $Z$ discharges. The output inverter restores the sampled value of $D$. Reset pulls $Z$ low, clearing $Q$ independently of the clock.}
 \bigskip
 \pic{tspc}
-\figcap{Rising-edge TSPC flip-flop with active-high asynchronous reset.\label{fig:tspc}}
+\figcap{The 13-transistor TSPC flip-flop during sampling, reset and subsequent changes at $D$.\label{fig:tspc}}
+\medskip
+\noindent Figure~\ref{fig:tspc} shows why a change at $D$ after the hold interval leaves $Q$ unchanged. If the flip-flop captured a one, $Y$ cannot recharge while the clock is high. If it captured a zero, $Z$ has already discharged and cannot recharge until the clock falls. Appendix H gives the measured timing limits for both transitions.

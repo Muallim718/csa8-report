@@ -1,9 +1,9 @@
 \subtopic{1) Two-stage pipeline}
-\cols{The first stage computes bits 0 and 1 and both candidates for bits 4 and 5. At edge $n+1$, $\rmid$ stores six sum bits, three carries and the eight operand bits for positions 2, 3, 6 and 7.}{
-In the second stage, FA$_3$ generates $C_4$ while the upper branches compute bits 6 and 7. The five multiplexers select the upper result before $\ro$ captures it at $n+2$.}
+\cols{In the first cycle, the lower adder computes bits 0 and 1 while the upper adders compute both candidates for bits 4 and 5. At edge $n+1$, $\rmid$ stores the six sums and three carries alongside the operand bits still needed for positions 2, 3, 6 and 7.}{
+During the second cycle, the three adders finish the remaining bits. Even when the upper sums are ready, the selectors must wait for $C_4$ from the lower adder. A late change in $C_2$ can therefore affect an upper sum bit, as the path to $S_6$ in Fig.~\ref{fig:two} illustrates.}
 \tabspace
 \pic[.985]{pipe2}
-\figcap{Two-stage pipeline. Post-layout critical path in red (Appendix E).\label{fig:two}}
+\figcap{Two stages. The red path runs from $C_2$ through the bit-2 and bit-3 adders to the $S_6$ selector (Appendix E).\label{fig:two}}
 \tabspace
 \tabcap{Two-stage register contents for one input pair\label{tab:two}}
 {\def\shortpipe{1}\input{registers}\par}

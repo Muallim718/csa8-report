@@ -1,9 +1,9 @@
 \subtopic{2) Five-stage pipeline}
-\cols{Each of the first four stages computes one lower bit and both candidates for one upper bit. The bit pairs are $(0,4)$, $(1,5)$, $(2,6)$ and $(3,7)$. Each carry crosses one full adder per cycle.}{
-At $n+4$, $R_4$ stores $S[3{:}0]$, $C_4$ and both five-bit upper results. The fifth stage uses the registered $C_4$ to select $S[7{:}4]$ and $\co$. The lower four sum bits pass directly to $\ro$ at $n+5$.}
+\cols{The first four stages process one lower and one upper bit position per cycle, in the order $(0,4)$, $(1,5)$, $(2,6)$ and $(3,7)$. Each register bank stores the completed sums and carries alongside the unused operand bits (Table~\ref{tab:five}).}{
+By edge $n+4$, $R_4$ holds $S[3{:}0]$, $C_4$ and both upper results for the same input pair. During the fifth cycle, $C_4$ selects $S[7{:}4]$ and $\co$ together. At $n+5$, $\ro$ captures all nine bits.}
 \tabspace
-\pic[.975]{pipe5}
-\figcap{Five-stage pipeline. Post-layout critical path in red (Appendix F).\label{fig:five}}
+\pic[.955]{pipe5}
+\figcap{Five stages. The red path carries $C_{6,0}$ from $R_2$ through the bit-6 adder to $S_{6,0}$ in $R_3$ (Appendix F).\label{fig:five}}
 \tabspace
 \tabcap{Five-stage register contents for one input pair\label{tab:five}}
 {\input{registers}\par}

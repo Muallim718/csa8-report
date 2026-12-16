@@ -35,39 +35,35 @@ ESE 555 --- Advanced VLSI Systems Design, Fall 2026}}
 \thispagestyle{plain}
 \raggedbottom
 \begin{abstract}
-We compared two pipeline depths for an 8-bit carry-select adder in FreePDK45 at 1.1\,V with 5\,fF per output. Both schematics passed 196 additions at 4\,GHz. The two-stage schematic drew the least power at \twoPowerSch\,mW. Its extracted layout missed 38 sums. The optimized five-stage layout passed all 196 additions at 4\,GHz with an average power of \pexMW\,mW. Its highest passing frequency for this sequence was 5.498\,GHz.
+We compared two ways to pipeline an 8-bit synchronous carry-select adder in FreePDK45. At 4\,GHz and 1.1\,V, the two-stage schematic averaged \twoPowerSch\,mW and produced all 196 sums correctly. After layout, it missed 38 sums. To shorten the carry path, we assigned one cycle to each of four carry steps and a fifth to selection. The five-stage layout passed all 196 additions at 4\,GHz, averaged \pexMW\,mW over 50\,ns and had an estimated frequency limit of 5.50\,GHz.
 \end{abstract}
 \begin{IEEEkeywords}
 Carry-select adder, pipelining, transmission gates, true single-phase clocking.
 \end{IEEEkeywords}
 
 \section{Introduction}
-An 8-bit ripple-carry adder can require eight successive carry evaluations. Carry lookahead shortens this path by computing group carries in parallel, at the cost of additional gates and wiring. Carry select duplicates the upper adder so that the lower carry selects between two upper results~\cite{bedrij}.
+In a ripple-carry adder, a change at the least significant bit can affect every carry up to the most significant bit. Carry lookahead reduces the wait by computing group carries in parallel. Carry select uses a second upper adder to compute both possible upper sums while the lower adder determines which one to use~\cite{bedrij}.
 
-Alioto and Palumbo found that the relative delay and power of transmission-gate adders depend on the length of the chain~\cite{alioto}. Here, register placement limits the chain to one or two cells.
-
-We sought the lowest average power at 4\,GHz~\cite{brief}. Adding registers shortens the carry path but increases the clock load. We compare two register placements using the same full adder, multiplexer and flip-flop.
+For our 8-bit adder, that choice cuts the longest carry chain from eight bits to four. How many of those four steps fit in one cycle depends on the delay through the full adders and their loads~\cite{alioto}. More registers shorten the carry path but draw power on every clock cycle. We compared two register placements to find which could deliver a correct sum every 250\,ps at lower power~\cite{brief}.
 
 \section{Carry Select Adder Design}
 \subsection{Block Level Architecture}
-The input register samples $A[7{:}0]$, $B[7{:}0]$ and $\ci$ on the rising edge. All registers share an asynchronous reset. The output register stores the nine-bit sum
+On each rising clock edge, $\ri$ samples $A[7{:}0]$, $B[7{:}0]$ and $\ci$. The output register $\ro$ captures the corresponding nine-bit sum after two or five cycles,
 \begin{equation}
  \{\co,S[7{:}0]\}=A[7{:}0]+B[7{:}0]+\ci.
 \end{equation}
-The two 4-bit blocks in Fig.~\ref{fig:block} use three ripple-carry adders (RCAs). One adds bits 3 through 0. The other two add bits 7 through 4 with the carry into bit 4 fixed at zero and one, respectively.
+Both pipelines use the three 4-bit ripple-carry adders in Fig.~\ref{fig:block}. The lower adder produces $S[3{:}0]$ and $C_4$. In parallel, the two upper adders evaluate bits 7 through 4 for $C_4=0$ and $C_4=1$.
 
-In the two-stage design, $C_4$ drives five select inputs directly. In the five-stage design, a register separates this load from the adder. Both designs accept one input pair per cycle.
-
-In the two-stage layout, $C_2$ propagates through two full adders and the $S_6$ selector. At 3.076\,GHz, logic and wiring took 258.34\,ps, exceeding the 250\,ps target. Four arithmetic stages separate the four successive carry evaluations. A fifth isolates selection. The limiting five-stage path runs from $C_{6,0}$ in $R_2$ through the bit-6 full adder to $S_{6,0}$ in $R_3$ (Appendices D--F).
+In the two-stage pipeline, a change in $C_2$ can pass through two full adders and a selector in one cycle (Fig.~\ref{fig:two}). The five-stage design registers each carry and gives selection a separate cycle (Fig.~\ref{fig:five}). Above 4\,GHz, the five-stage layout first failed on the bit-6 path from $R_2$ to $R_3$. Appendices E and F trace both paths.
 \newpage
 \noindent\input{overview}\par
-\figcap{Linear carry-select adder before register placement.\label{fig:block}}
+\figcap{The lower carry selects one of two precomputed five-bit results.\label{fig:block}}
 \medskip
-The four lower sum bits bypass the multiplexer.
+The lower adder computes
 \begin{equation}
  \{C_4,S[3{:}0]\}=A[3{:}0]+B[3{:}0]+\ci.
 \end{equation}
-In both pipelines, $C_4$ selects the upper sum and its carry as a single five-bit result.
+The carry $C_4$ selects all five upper outputs together.
 {\small
 \begin{equation}
 \{\co,S[7{:}4]\}=\begin{cases}
@@ -75,10 +71,10 @@ A[7{:}4]+B[7{:}4], & C_4=0,\\
 A[7{:}4]+B[7{:}4]+1, & C_4=1.
 \end{cases}
 \end{equation}}
-In $S_{i,0}$ and $S_{i,1}$, the second subscript denotes the assumed $C_4$. The corresponding carry outputs are $C_{8,0}$ and $C_{8,1}$.
+In the circuit diagrams, the second subscript in $S_{i,0}$ and $S_{i,1}$ identifies the assumed $C_4$. Each branch produces its own carry, $C_{8,0}$ or $C_{8,1}$. Either carry can be zero or one. The value of $C_4$ determines which carry becomes $\co$.
 
 \medskip
-\tabcap{Pipeline organization and passing periods (Appendices B and C)\label{tab:org}}
+\tabcap{Register placement and shortest passing periods\label{tab:org}}
 {\tstart\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1.39}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
 &\multicolumn{2}{c}{\textbf{Two stages}}&\multicolumn{2}{c}{\textbf{Five stages}}\\
@@ -89,13 +85,13 @@ Full adders &\multicolumn{2}{c}{12}&\multicolumn{2}{c}{12}\\
 Register banks &\multicolumn{2}{c}{3}&\multicolumn{2}{c}{6}\\
 Flip-flops &\multicolumn{2}{c}{43}&\multicolumn{2}{c}{92}\\
 Latency (cycles) &\multicolumn{2}{c}{2}&\multicolumn{2}{c}{5}\\
-Latency (ns) &\multicolumn{2}{c}{0.50}&\multicolumn{2}{c}{1.25}\\
+Latency at 4\,GHz (ns) &\multicolumn{2}{c}{0.50}&\multicolumn{2}{c}{1.25}\\
 \midrule
-Shortest passing period (ps) & 81.018 & 325.203 & 51.272 & 181.884\\
+Shortest passing period (ps) & 81.02 & 325.20 & 51.27 & 181.88\\
 \bottomrule
 \end{tabular*}\par}
 \medskip
-\noindent Figures~\ref{fig:two} and~\ref{fig:five} show the register placements compared in Table~\ref{tab:org}. At 4\,GHz, the additional registers delay the first sum by 750\,ps. Once the pipeline fills, successive sums arrive 250\,ps apart.
+\noindent At 4\,GHz, the extra stages delay the first sum by 750\,ps while preserving the 250\,ps interval between input pairs. Table~\ref{tab:org} gives the shortest periods that passed the full sequence in the frequency sweep (Appendix C).
 \onecolumn
 \input{two}
 \newpage
@@ -108,4 +104,5 @@ Shortest passing period (ps) & 81.018 & 325.203 & 51.272 & 181.884\\
 \input{results}
 \input{timing}
 \input{evidence}
+\input{aperture}
 \end{document}

@@ -1,0 +1,41 @@
+\newpage\noindent{\scshape Appendix H}\par\medskip\noindent{\Large Setup and hold at the receiving flip-flops}\par\bigskip
+\noindent We measured the receiving flip-flops on the paths in Figs.~\ref{fig:two} and~\ref{fig:five}. They store $S_6$ in $\ro$ for two stages and $S_{6,0}$ in $R_3$ for five. In a copy of each circuit, we disconnected the upstream logic from the local $D$ input and drove it directly. The clock network and the load on $Q$ remained in place.
+\par\bigskip\noindent\textbf{H1. Clock-to-$Q$ reference and timing limits (ps)}\par\medskip
+\noindent At 4\,GHz, 1.1\,V and 25$^\circ$C, we drove $D$ with a positive pulse (010) to capture a one and a negative pulse (101) to capture a zero. Both transitions took 25\,ps. In the reference run, the data crossed 0.55\,V 100\,ps before and after the source clock edge.
+\par\medskip
+{\centering\small\renewcommand{\arraystretch}{1.34}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcrrrr@{}}\toprule
+Receiver & Pulse & Reference $t_{\rm CQ}$ & $1.10\,t_{\rm CQ}$ & Setup & Hold\\\midrule
+Two-stage schematic & 010 & $15.95$ & $17.54$ & $0.00$ & $-4.00$\\
+Two-stage schematic & 101 & $20.21$ & $22.23$ & $11.00$ & $9.00$\\
+Two-stage PEX & 010 & $32.61$ & $35.87$ & $-2.51$ & $-19.47$\\
+Two-stage PEX & 101 & $49.68$ & $54.65$ & $32.51$ & $14.46$\\
+Five-stage schematic & 010 & $12.55$ & $13.81$ & $0.00$ & $-4.00$\\
+Five-stage schematic & 101 & $16.61$ & $18.27$ & $11.00$ & $9.00$\\
+Five-stage PEX & 010 & $33.72$ & $37.09$ & $-3.20$ & $-15.77$\\
+Five-stage PEX & 101 & $53.68$ & $59.05$ & $29.80$ & $15.18$\\
+\bottomrule\end{tabular*}\par}
+\medskip\noindent We required $Q$ to change to the sampled value and stay on the correct side of 0.55\,V from 575 to 610\,ps. We set the clock-to-$Q$ limit at 110\% of the reference delay for that transition. H1 gives the closest passing offset for each test.
+\par\bigskip\noindent\textbf{H2. Timing relative to the local rising edge}\par\medskip
+\noindent After reset, the first clock edge established the opposite value at $Q$, which we checked at 330\,ps. The second clock edge crossed 0.55\,V at 387.5\,ps at the source and slightly later in the extracted registers. Using the local 0.55\,V crossings, we calculated
+\[
+ t_{\rm setup}=t_{\rm CLK}-t_{D,\mathrm{in}},\qquad
+ t_{\rm hold}=t_{D,\mathrm{return}}-t_{\rm CLK}.
+\]
+\noindent We moved one transition at a time, keeping the other at its reference position. A negative hold time means the returning $D$ signal crossed 0.55\,V before the local clock did. Since we swept each edge independently, the two limits cannot be combined into a minimum pulse width.
+\par\bigskip\noindent\textbf{H3. Adjacent rejected and accepted offsets (ps)}\par\medskip
+\noindent Each entry pairs the data offset with the resulting clock-to-$Q$ delay. A dash marks a failed logic check. The source offsets differ by 1\,ps. Small changes in local clock arrival account for rounding differences.
+\par\medskip
+{\centering\small\renewcommand{\arraystretch}{1.34}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lccccc@{}}\toprule
+Receiver & Pulse & Setup fail & Setup pass & Hold fail & Hold pass\\\midrule
+Two-stage schematic & 010 & $-1.00$ / $19.40$ & $0.00$ / $17.48$ & $-5.00$ / --- & $-4.00$ / $15.94$\\
+Two-stage schematic & 101 & $10.00$ / $22.65$ & $11.00$ / $21.00$ & $8.00$ / $22.34$ & $9.00$ / $21.17$\\
+Two-stage PEX & 010 & $-3.51$ / $36.14$ & $-2.51$ / $35.33$ & $-20.47$ / --- & $-19.47$ / $32.72$\\
+Two-stage PEX & 101 & $31.51$ / $55.79$ & $32.51$ / $53.87$ & $13.46$ / $54.69$ & $14.46$ / $53.12$\\
+Five-stage schematic & 010 & $-1.00$ / $14.94$ & $0.00$ / $13.62$ & $-5.00$ / --- & $-4.00$ / $12.55$\\
+Five-stage schematic & 101 & $10.00$ / $19.04$ & $11.00$ / $17.43$ & $8.00$ / $18.41$ & $9.00$ / $17.45$\\
+Five-stage PEX & 010 & $-4.20$ / $37.79$ & $-3.20$ / $36.51$ & $-16.78$ / --- & $-15.77$ / $33.67$\\
+Five-stage PEX & 101 & $28.80$ / $60.65$ & $29.80$ / $58.57$ & $14.18$ / $60.50$ & $15.18$ / $58.51$\\
+\bottomrule\end{tabular*}\par}
+\medskip\noindent For example, the two-stage extracted register captured a zero with a 32.51\,ps setup interval. At 31.51\,ps it still captured zero, but the delay rose to 55.79\,ps, above the 54.65\,ps limit. The \href{https://github.com/Muallim718/csa8-report/blob/main/checks/timing.csv}{\underline{120 measurements}} use a fixed input slew. The adders in Appendices E and F drive $D$ with different transition times. Their measured lead times therefore cannot be compared directly with these setup limits.

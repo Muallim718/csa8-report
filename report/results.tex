@@ -1,26 +1,27 @@
 \section{Simulation Results}
 \renewcommand{\tabspace}{\par\vspace{2pt plus 1fill}}
-\cols{At 1.1\,V and 25$^\circ$C, the nominal FreePDK45 simulations use a 4\,GHz clock, 25\,ps transitions and 5\,fF per output~\cite{brief}. Reset is active for 1\,ns and $\ci=0$. The operand pattern is given in Appendix C.}{Orange ticks indicate the sampling positions on the \href{https://github.com/Muallim718/csa8-report/tree/main/report/waves}{\underline{original waveforms}}. We added the ticks and shortened the signal labels for print.}
-\medskip\noindent At 4\,GHz, both schematics and the five-stage layout passed all 196 additions. The two-stage layout failed 38. Figures~\ref{fig:wave5}--\ref{fig:wave49} show the ten input pairs in Table~\ref{tab:check}. We sampled $A$ and $B$ on the last rising edge before each assigned time. At 4\,GHz, the output register captures the sum 0.50\,ns later for two stages and 1.25\,ns later for five. We read each sum 1\,ps before the following rising edge.
+\cols{We ran each schematic and its layout after parasitic extraction (PEX) in HSPICE at 1.1\,V and 25$^\circ$C. The 4\,GHz test used the assigned inputs (Appendix C), 25\,ps rise and fall times and a 5\,fF load on each output~\cite{brief}. We held $\ci$ low and asserted reset for the first 1\,ns.}{
+Of the 200 rising edges in 50\,ns, 196 occurred after reset. Both schematics and the five-stage layout returned all 196 sums correctly. The two-stage layout missed 38 sums, including two of the ten in Table~\ref{tab:check}.}
+\medskip\noindent In Figs.~\ref{fig:wave5}--\ref{fig:wave49}, the orange ticks mark the operands on the last rising edge before each assigned time and the corresponding sum. The output register captures that sum two or five cycles later. We read it 1\,ps before the next rising edge, allowing the same 249\,ps for the outputs to settle in both designs.
 
 \input{windows}
 \newpage
-\cols{The first 50\,ns contain 200 clock periods. Reset occupies four periods. We followed all 196 remaining input pairs through the pipeline, allowing an additional 5\,ns for the last outputs.}{
-Average power covers the first 50\,ns of the 55\,ns transient. Current is positive into the supply terminal.
+\cols{The last input pair entered at 49.8875\,ns. We extended the transient to 55\,ns so that both pipelines could finish, but averaged power over the assigned 0--50\,ns interval, including reset.}{
+With current defined into the positive terminal of the supply, the power drawn by the adder is
 \begin{equation}
  P_{\rm avg}=-\frac{1.1\,\mathrm{V}}{50\,\mathrm{ns}}\int_0^{50\,\mathrm{ns}} i_{\rm supply}(t)\,dt.
 \end{equation}
 }
 \tabspace
-\noindent For the frequency sweep, we scaled the input periods, delays and reset duration with the clock to preserve the same 196 additions. Table~\ref{tab:verify} reports the highest tested frequency with no incorrect sums. The power and error counts use the original 4\,GHz stimulus.
+\noindent For the frequency sweep, we scaled the input periods, delays and reset duration with the clock to preserve the same 196 additions. Table~\ref{tab:verify} rounds the highest passing frequencies to 0.01\,GHz. Appendix C gives the exact test points. The power and error counts are from the 4\,GHz runs.
 \tabspace
-\tabcap{Frequency sweep and 4\,GHz checks (Appendices B and C)\label{tab:verify}}
+\tabcap{Estimated frequency limits and measured performance at 4\,GHz (Appendices B and C)\label{tab:verify}}
 {\tstart\renewcommand{\arraystretch}{1.22}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
 &\multicolumn{2}{c}{\textbf{Two stages}}&\multicolumn{2}{c}{\textbf{Five stages}}\\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
 Metric & Schematic & Post-layout & Schematic & Post-layout\\\midrule
-Highest passing frequency (GHz) & 12.343 & 3.075 & 19.504 & 5.498\\
+Estimated $f_{\max}$ (GHz) & 12.34 & 3.08 & 19.50 & 5.50\\
 Average power at 4\,GHz (mW) &\twoPowerSch&\twoPowerPex&\powerMW&\pexMW\\
 Additions checked &\twoCountSch&\twoCountPex&\schCount&\pexCount\\
 Incorrect sums &\twoErrorsSch&\twoErrorsPex&\schErrors&\pexErrors\\

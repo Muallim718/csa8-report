@@ -1,26 +1,22 @@
 \tabspace
 \cols{
 \section{Discussion}
-The ten assigned samples revealed two of the 38 incorrect sums in the two-stage layout. At 28 and 33\,ns, $S_5$ read high when it should have been low. Both sums exceeded the correct value by 32. The first register to miss capture may still differ.
+At 4\,GHz, the two-stage schematic drew about half the power of the five-stage schematic, but the two-stage layout failed on the seventh addition. With $A$ fixed at 57, a change in $B$ from 43 to 42 produced 103 instead of 99. We traced the error to $C_2$, which fell just 9.83\,ps before the middle register clocked. The register retained the old carry, adding four to the sum (Appendix D).
 
-For $57+42$, the two-stage output was 103 instead of 99. Tracing the four-count error back to $C_2$ showed that the carry crossed 0.55\,V only 9.83\,ps before the local capture edge. Splitting the path at $C_1$ increased the lead to 111.49 and 125.16\,ps on successive cycles (Appendix D). These intervals still have to accommodate setup time.
+The second stage had to complete both carry propagation and selection in 250\,ps. Even with both upper sums ready, a change in $C_2$ had to propagate through bits 2 and 3 before $C_4$ could select the result. In the transition traced in Appendix E, the two carry steps took 82.46 and 116.93\,ps. Selection and wiring added 58.95\,ps, bringing the total to 258.34\,ps before allowing for clock-to-$Q$ or setup.
 
-In the two-stage design, $C_4$ drove five selectors. At 3.076\,GHz, the two carry steps took 82.46 and 116.93\,ps. Selection and wiring added 58.95\,ps (Appendix E). The resulting 258.34\,ps exceeded the entire 250\,ps budget before clock-to-$Q$ and setup. An average adder delay would have hidden the slower second step.
+Dividing four carry steps among three stages would still leave two steps in one cycle. We gave each step its own cycle and placed the selectors after $R_4$. For the same $57+42$ transition, the carries into bits 1 and 2 now arrived 111.49 and 125.16\,ps before their respective clock edges.
 
-Three stages would still pair two of the four carry steps. We used four arithmetic stages and registered $C_4$ before selection. This kept both upper results aligned with the lower sum while giving the multiplexer a full cycle.
-
-The five-stage limit occurred in stage 3. Between 5.498 and 5.499\,GHz, clock-to-$Q$ increased by 5.10\,ps while the logic and wiring delay increased by only 0.48\,ps (Appendix F). The larger change occurred in the launch register.
+The first failure in the five-stage sweep occurred at bit 6 in stage 3. Between the passing and failing runs, the launch register took 5.1\,ps longer to switch while the adder and wiring delay changed by only 0.48\,ps (Appendix F). Measuring the full adder alone would have missed most of the change in arrival time.
 }{
-The five-stage pipeline accepted a new pair every 250\,ps. Three additional register boundaries increased latency from 0.50 to 1.25\,ns without changing the interval between results.
+To shorten those paths, we more than doubled the number of flip-flops on the clock network, from 43 to 92. At 4\,GHz, average power rose from \twoPowerPex\,mW in the two-stage layout to \pexMW\,mW in the five-stage layout. Area moved in the opposite direction. We optimized the placement and routing of the five-stage design separately, fitting the larger circuit into 50.68\% less area (Appendix G).
 
-Despite 49 extra flip-flops, the five-stage layout occupied 50.68\% less area (Appendix G). We optimized its placement and routing separately. Both the area and frequency comparisons consequently reflect physical implementation as well as pipeline depth.
-
-The highest passing frequencies describe the assigned sequence at the nominal corner. At 3.075\,GHz, the two-stage $S_6$ output reached only 0.483\,V at the read point, 67\,mV below the decision threshold. A tighter time-step sweep and receiver-level checks across process, supply and temperature would establish how much margin remains.
+Both layouts ran substantially slower than their schematics predicted. The schematic models included device loads but omitted the resistance and capacitance of routed wires. After extraction, those loads slowed data transitions and changed when the clock reached each register. At the five-stage schematic limit, the clock itself spends 50\,ps of each 51.27\,ps cycle rising or falling, leaving less than 1\,ps at either rail.
 
 \section{Conclusion}
-At 4\,GHz the two-stage schematic used the least power, \twoPowerSch\,mW, compared with \powerMW\,mW for five stages. Both passed all 196 additions. After extraction, only the five-stage design met the target. It delivered one sum per cycle and averaged \pexMW\,mW over 50\,ns.
+The schematic limits of 12.34 and 19.50\,GHz were impractical operating targets. Including the interconnect reduced the estimates to 3.08 and 5.50\,GHz, changing which design we could use at 4\,GHz. Only the five-stage layout met that requirement. After a 1.25\,ns latency, it delivered one correct sum every 250\,ps at an average power of \pexMW\,mW.
 
-The next power experiment would combine selection with the final arithmetic stage and remove $R_4$, saving 15 flip-flops. The decisive test is whether the last carry and both upper candidates reach the output register through the selectors within 250\,ps, including register delays and clock skew. A matched layout comparison at 4\,GHz would then quantify any power saving.
+The five-stage design has room to trade some of its speed for lower power. At 4\,GHz, reducing $V_{\rm DD}$ would lower switching energy roughly in proportion to $V_{\rm DD}^2$. Because the gates also slow down, the savings depend on how far the supply can fall while the adder still produces every sum on time.
 }
 \tabspace
 \input{refs}
