@@ -1,36 +1,65 @@
-\section{Simulation Results}
-\noindent\input{stages}\par
-\figcap{Carry paths for one addition. Shaded banks mark the clock edges. Each arrow between full adders carries the preceding bit's carry. In both pipelines the lower branch supplies $C_4$ and the two upper branches supply $U_0$ and $U_1$. The same five-bit selector chooses the upper word.\label{fig:partition}}
-\vfill
-\cols{
-\runin{Two stages.}At 4\,GHz, each interval in Fig.~\ref{fig:partition} lasts 250\,ps. Let $t_c$ be the mean carry propagation delay of one full adder, \meanCarry\,ps. Two comparable carry delays leave roughly $250\,\mathrm{ps}-2t_c$ for clock-to-$Q$, wiring, selection and setup in the second interval. The slower of the select and data paths determines when the upper word is valid.
+\subsection{Post-Layout Verification}
+\renewcommand{\tabspace}{\par\vspace{1pt plus 1fill}}
+\cols{Calibre checks the layout against the design rules (DRC) and compares its connectivity with the schematic (LVS). Parasitic extraction (PEX) adds the wire resistance and capacitance to the HSPICE model.
+
+The post-layout test repeats the same 4\,GHz sequence and compares every valid nine-bit result. Table~\ref{tab:check} lists the ten required samples.
 }{
-\runin{Five stages.}Separating the mux alone would leave two full adders in series. Using one cycle per bit pair would still place the mux after the last full adder in cycle four. We therefore added a fifth cycle for selection. The first four stages each contain one full adder per branch. The fifth contains just the mux on each upper path.
+\tabcap{Five-stage layout verification\label{tab:layout}}
+{\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}\toprule
+\textbf{Calibre and HSPICE checks} & \textbf{Result}\\\midrule
+DRC violations & \drcResult\\
+LVS comparison & \lvsResult\\
+Incorrect output bits & \pexWrongBits\\
+Unresolved output bits & \pexUnknown\\
+Post-layout functional test & \postLayoutResult\\\bottomrule
+\end{tabular*}\par}
 }
-\vfill
-\noindent For each bank pair, the longest register-to-register path sets the required period. With a positive clock penalty for an early capture edge,
-\begin{equation}
- T_{\rm req}=t_{\rm CQ}+t_{\rm logic}+t_{\rm wire}+t_{\rm setup}+\Delta t_{\rm clk},
- \qquad \mathrm{slack}=250\,\mathrm{ps}-T_{\rm req}.
-\end{equation}
-\tabcap{Extracted timing by pipeline depth and register interval at 4\,GHz. All times in ps\label{tab:timing}}
-{\tstart\renewcommand{\arraystretch}{1.35}
+\tabspace
+\cols{Each path includes clock-to-$Q$ delay, logic, wiring and setup time. If the clock reaches the receiving flip-flop early, the required period increases by that difference.}{
+Table~\ref{tab:timing} lists the longest path observed in each stage. The margin is 250\,ps minus the required period, including clock skew. A negative margin indicates a missed setup deadline.}
+\tabspace
+\tabcap{Post-layout delay of the longest observed path in each stage (ps)\label{tab:timing}}
+{\tstart\renewcommand{\arraystretch}{1.16}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccclrrrrrrr@{}}\toprule
-Stages & From & To & Logic & $t_{\rm CQ}$ & $t_{\rm logic}$ & $t_{\rm wire}$ & $t_{\rm setup}$ & $\Delta t_{\rm clk}$ & $T_{\rm req}$ & Slack\\\midrule
+\multicolumn{4}{c}{\textbf{Register interval}} &\multicolumn{5}{c}{\textbf{Contribution to the clock period}}&\multicolumn{2}{c}{\textbf{Timing}}\\
+\cmidrule(r){1-4}\cmidrule(lr){5-9}\cmidrule(l){10-11}
+Stages & From & To & Logic & Clock to $Q$ & Gates & Wires & Setup & Skew & Required & Margin\\\midrule
 \pathRows
 \bottomrule
 \end{tabular*}\par}
-\vfill
+\tabspace
 \cols{
-\tabcap{Extracted cell timing at the applied load\label{tab:delays}}
+\tabcap{Extracted cell delays and timing constraints\label{tab:delays}}
 {\tstart
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
-Timing arc & Rise (ps) & Fall (ps)\\\midrule
+\textbf{Transition} & \textbf{Rise (ps)} & \textbf{Fall (ps)}\\\midrule
 \arcRows
 \bottomrule
 \end{tabular*}\par}
+\smallskip
+Delay uses the output's rising or falling 50\% crossing. Setup and hold refer to transitions at $D$.
 }{
-\runin{Measurement conditions.}The extracted runs use a supply of \vddV\,V, a temperature of \tempC\,$^{\circ}$C and process corner \cornerName. Propagation delays use the 50\% voltage crossings. Rise and fall refer to the output transition for propagation delay and to the data transition for setup and hold.
-
-\runin{Limiting path.}Table~\ref{tab:timing} uses the delays from the same sensitized path in each row. Wire delay is counted once. Negative slack indicates a missed setup deadline. The limiting path in the five-stage design is \criticalPath. Hold time is checked separately at the same clock edge.
+\tabcap{Post-layout simulation results\label{tab:pex}}
+{\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+\textbf{Metric} & \textbf{Two stages} & \textbf{Five stages}\\\midrule
+Frequency (GHz) & \twoFreqPex & \pexGHz\\
+Average power at 4\,GHz (mW) & \twoPowerPex & \pexMW\\
+Additions checked & \twoCountPex & \pexCount\\
+Incorrect sums & \twoErrorsPex & \pexErrors\\
+Required period (ps) & \twoRequired & \fiveRequired\\\bottomrule
+\end{tabular*}\par}
+\smallskip
+The five-stage critical path after extraction is \criticalPath. Hold time is checked separately at the same clock edge.
 }
+\tabspace
+\cols{
+\section{Discussion}
+Separating the multiplexers alone leaves two full adders in series. Splitting each pair reduces this to one adder per cycle at the cost of 49 additional flip-flops and three cycles of latency. At 4\,GHz the five-stage design draws \powerMW\,mW before extraction and \pexMW\,mW after extraction over the same 50\,ns interval.
+}{
+\section{Conclusion}
+Four stages compute the sums. The fifth selects $S[7{:}4]$ and $\co$, giving one result per cycle after five cycles. Smaller drivers on lightly loaded registers could reduce power. Any change must preserve timing and all nine output bits over the full input sequence.
+}
+\tabspace
+\input{refs}

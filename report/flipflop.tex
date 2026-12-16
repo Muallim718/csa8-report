@@ -1,12 +1,10 @@
 \subsection{Flip-Flop}
-\cols{
-The positive-edge true single-phase clock (TSPC) flip-flop uses one clock and an active-high asynchronous reset~\cite{tspc}. Its 13-transistor topology stores intermediate values on dynamic nodes. Fig.~\ref{fig:tspc} follows the input from $D$ through $Y$, $Z$ and $\qb$ to the output inverter. The clock falling edge prepares the next capture while the output holds.
-}{
-With reset inactive and CLK low, $Y$ tracks $\overline D$ and $Z$ precharges high. The clocked NMOS cuts off the discharge path at $\qb$. As CLK rises, $Y$ determines whether $Z$ discharges. Asserting reset bypasses this decision by pulling $Z$ low and clearing $Q$.
-}
-\vfill
-\pic[.99]{tspc}
-\figcap{The 13-transistor TSPC cell. With reset inactive and the clock low, $Z$ precharges and $\qb$ retains charge because neither supply rail drives it. The output inverter drives $Q$ from $\qb$. The listed logic levels apply after settling.\label{fig:tspc}}
-\vfill
-\noindent\makebox[\linewidth]{\includegraphics[width=.469\linewidth]{hold1.pdf}\hfill\includegraphics[width=.469\linewidth]{hold0.pdf}}
-\figcap{Two changes after the hold interval, with CLK high and reset inactive. Left, $D$ falls but $Y$ cannot recharge. Right, $D$ rises and discharges $Y$, but $Z$ cannot recharge. In each case $Q$ retains the bit captured at the rising edge.\label{fig:held}}
+\cols{Each register bit uses a 13-transistor true single-phase clock (TSPC) flip-flop. Figure~\ref{fig:tspc} adapts the circuit in~\cite[Fig.~2]{tspc} by retaining the asynchronous reset path and omitting the set path. Figure~\ref{fig:held} shows the two possible input transitions after capture.}{
+With reset inactive and the clock low, $Y$ tracks $\overline D$ and $Z$ precharges high. The clocked NMOS isolates $Q_{\rm B}$ from ground while the high level at $Z$ disables its pull-up. Charge stored at $Q_{\rm B}$ maintains the previous output through the inverter.}
+\tabspace
+\pic[.985]{tspc}
+\figcap{Positive-edge TSPC flip-flop. A rising clock edge samples $D$. Asserting reset pulls $Z$ low and clears $Q$ independently of the clock.\label{fig:tspc}}
+\tabspace
+\noindent\makebox[\linewidth]{\includegraphics[width=.485\linewidth]{hold1.pdf}\hfill\includegraphics[width=.485\linewidth]{hold0.pdf}}\par
+\noindent\makebox[\linewidth]{\makebox[.485\linewidth]{\small (a) $D\colon 1\to0$}\hfill\makebox[.485\linewidth]{\small (b) $D\colon 0\to1$}}\par
+\figcap{Input transitions after the hold interval with the clock high. In (a), $Y$ remains low. In (b), $Y$ falls but $Z$ remains low. Both cases preserve the captured value of $Q$.\label{fig:held}}

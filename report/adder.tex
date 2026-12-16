@@ -1,44 +1,26 @@
 \subsection{1-Bit Adder}
-\cols{
-Both designs use a transmission-gate (TG) full adder. Complementary switches select either $B$ or $\overline B$ according to $A$, producing $P=A\oplus B$. A second pair produces $\overline P$. Both signals control the sum and carry networks~\cite[Fig.~1]{tg}.
-}{
-If $P=0$, the inputs agree. The carry equals $A$ and the sum equals $\ci$. If $P=1$, the inputs differ. The carry equals $\ci$ and the sum equals $\overline{\ci}$. The two networks form complementary outputs, which the final inverters restore.
-}
-\vfill
+\cols{The transmission-gate (TG) full adder in Fig.~\ref{fig:tg} uses complementary propagate signals to select the sum and carry~\cite[Fig.~1]{tg}. Two pairs of transmission gates produce $P=A\oplus B$ and $\overline P$. Two more pairs select the inputs to the sum and carry inverters.}{
+When $A=B$, the carry equals $A$ and the sum equals $\ci$. When the inputs differ, the carry equals $\ci$ and the sum equals $\overline{\ci}$. The two output inverters restore the logic levels and drive the following register or full adder.}
+\tabspace
 \pic{tg}
-\figcap{Transmission-gate full adder with intermediate Boolean expressions. The top path computes the sum and the bottom path computes the carry. An overbar denotes a complemented input or node. One inverter symbol represents each output driver.\label{fig:tg}}
-\vfill
-\cols{
-\runin{Carry generation.}The two carry paths can be written as a single selection. With $G=AB$,
-\begin{align}
-\co &= \overline{P}\,A+P\ci \nonumber\\
-&= (AB+\overline A\,\overline B)A+P\ci \nonumber\\
-&= G+P\ci.
-\end{align}
-The product $\overline A\,\overline B A$ vanishes. Thus a pair of ones generates a carry, and unequal inputs propagate the incoming carry.
+\figcap{Transmission-gate full adder. The upper network forms the complemented sum and the lower network forms the complemented carry. Each inverter symbol represents a parallel pair of inverters.\label{fig:tg}}
+\tabspace
+\cols{The cell uses 240\,nm PMOS and 120\,nm NMOS unit widths with 50\,nm channel lengths. Parallel devices increase the drive strength of the $A$ and $B$ input inverters and both output inverters. The complete cell contains 34 transistors.
 
-\runin{Drive strength.}The cell uses 240\,nm PMOS and 120\,nm NMOS unit widths with 50\,nm channels. Parallel devices strengthen the $A$ and $B$ input inverters and both output inverters. The schematic has 34 transistor instances, including eight transmission gates.
-\medskip
-\runin{Signal path.}An operand change can alter both $P$ and $\overline P$ before the second TG pair selects the next sum. A change in $\ci$ alone leaves these controls unchanged. This difference makes the input that switches relevant when measuring the worst delay.
-\medskip
-\runin{Upper branches.}The same cell computes both candidates. Only the initial carry input differs. For $b=0,1$ and $4\leq i\leq 7$,
+The path from either operand includes generation of $P$ and $\overline P$. A carry transition with stable operands bypasses this logic. Timing characterization therefore distinguishes operand-to-sum delay from carry propagation delay.}{
+For bit 4, the two adders receive the same $A_4$ and $B_4$. The first adds zero and the second adds one,
 \begin{align}
-C_{4,b}&=b,\qquad P_i=A_i\oplus B_i,\\
-S_{i,b}&=P_i\oplus C_{i,b},\\
-C_{i+1,b}&=A_i B_i +P_i C_{i,b}.
+ \{C_{5,0}, S_{4,0}\} &= A_4+B_4+0,\\
+ \{C_{5,1}, S_{4,1}\} &= A_4+B_4+1.
 \end{align}
-Each new carry stays in its own branch through bit 7.
-}{
+At bit 5, the two adders use $C_{5,0}$ and $C_{5,1}$, respectively. Each carry continues in its own branch through bit 7, producing $C_{8,0}$ and $C_{8,1}$.}
+\tabspace
 \subsection{2-to-1 Multiplexor}
-A CMOS inverter generates the complement of the select input. When SEL is low, the top TG connects $I_0$ to $Y$. When SEL is high, the bottom TG connects $I_1$ to $Y$. Each gate pairs an NMOS and a PMOS to pass both logic levels.
-\medskip
-\pic[.92]{mux}
-\figcap{One selector. The common control wire drives the top NMOS and bottom PMOS. The outer wire carries SEL to the other two devices.\label{fig:mux}}
-\medskip
-For the upper sum bits and carry, the five selectors implement
+\cols{\noindent\pic[.90]{mux}
+\figcap{One of the five parallel selectors. The upper transmission gate passes $I_0$ for $C_4=0$. The lower gate passes $I_1$ for $C_4=1$.\label{fig:mux}}}{
+The inverter in Fig.~\ref{fig:mux} produces $\overline{C_4}$. At either value of $C_4$, one gate conducts and the other is off. The selector for $S_7$ and the selector for $\co$ implement
 \begin{align}
- S_i &= \overline C_4 S_{i,0}+C_4 S_{i,1},\quad 4\le i\le7,\\
- \co &= \overline C_4 C_{8,0}+C_4 C_{8,1}.
+ S_7 &= \overline{C_4}\,S_{7,0}+C_4 S_{7,1},\\
+ \co &= \overline{C_4}\,C_{8,0}+C_4 C_{8,1}.
 \end{align}
-All five selectors share $C_4$ in both pipelines. FA$_3$ drives the select net in the two-stage design. In the five-stage design, $R_4$ drives the same net. Each output passes through one selector.
-}
+The same connection selects $S_4$, $S_5$ and $S_6$. In the two-stage design, FA$_3$ drives all five select inputs. In the five-stage design, $R_4$ supplies the registered value of $C_4$.}

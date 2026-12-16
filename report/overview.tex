@@ -1,18 +1,19 @@
 \resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[x=1pt,y=-1pt,>=Latex,font=\small,every node/.style={inner sep=1pt},box/.style={draw,minimum width=72pt,minimum height=29pt,align=center},w/.style={-Latex,line width=.6pt}]
+\begin{tikzpicture}[x=1pt,y=-1pt,>=Latex,font=\small,every node/.style={inner sep=1pt},box/.style={draw,line width=.60pt,minimum width=72pt,minimum height=29pt,align=center},w/.style={-Latex,line width=.6pt}]
 \foreach \y/\cin in {21/0,67/1}{
-  \node[box] (u\cin) at (126,\y) {Upper ripple\\[-1pt]$C_4=\cin$};
+  \node[box] (u\cin) at (126,\y) {4-bit RCA\\[-1pt]Carry in $\cin$};
   \node[anchor=east] at (72,\y) {$A[7{:}4],\, B[7{:}4]$};
   \draw[w] (74,\y)--(u\cin.west);
   \draw[w] (u\cin.east)--(213,\y);
-  \node at (187,\y-8) {$U_\cin$};
+  \draw[line width=.55pt] (183,\y+3)--(189,\y-3);
+  \node at (186,\y-9) {$5$};
   \node at (221,\y) {$\cin$};
 }
-\draw (213,6)--(251,18)--(251,70)--(213,82)--cycle;
+\draw[line width=.60pt] (213,6)--(251,18)--(251,70)--(213,82)--cycle;
 \node at (232,44) {MUX};
 \draw[w] (251,44)--(272,44);
 \node[anchor=west,align=left] at (274,44) {$C_{\rm out}$\\$S[7{:}4]$};
-\node[box] (l) at (126,117) {Lower ripple\\[-1pt]$C_{\rm in}$};
+\node[box] (l) at (126,117) {4-bit RCA\\[-1pt]$C_{\rm in}$};
 \node[anchor=east] at (72,117) {$A[3{:}0],\, B[3{:}0]$};
 \draw[w] (74,117)--(l.west);
 \draw[w] (162,110)--(232,110)--(232,76);

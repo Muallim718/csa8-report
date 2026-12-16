@@ -1,15 +1,12 @@
-\pic{pipe2}
-\figcap{Two-stage schematic. Each row has three ripple pairs. The lower pair on the left generates the actual carry. The center and right pairs evaluate the upper bits for assumed carries 0 and 1. In the second row, FA$_3$ drives the common select input.\label{fig:two}}
-\vfill
-\tabcap{Register contents for a single addition through the two-stage pipeline\label{tab:two}}
+\subtopic{1) Two-stage pipeline}
+\cols{The input bank $\ri$ samples $A$, $B$ and $\ci$ at edge $n$. During the first cycle, each branch ripples through two full adders. The lower branch produces $S_0$, $S_1$ and $C_2$. The upper branches independently compute both candidates for bits 4 and 5.}{
+At $n+1$, $\rmid$ stores six sums, three carries and eight unprocessed operand bits (Table~\ref{tab:two}). In the second cycle, FA$_3$ produces $C_4$ while the upper adders finish bits 6 and 7. At $n+2$, $\ro$ captures $S[7{:}0]$ and $\co$.}
+\tabspace
+\pic[.985]{pipe2}
+\figcap{Two-stage datapath. Each row contains a pair of full adders per branch. The lower branch on the left drives all five select inputs in the second cycle.\label{fig:two}}
+\tabspace
+\tabcap{Two-stage register contents for one input pair\label{tab:two}}
 {\def\shortpipe{1}\input{registers}\par}
-\vfill
-\cols{
-\runin{Two-stage partition.}The input register stores 17 bits. In the first cycle, each pair passes the first full adder's carry directly to the second. The notation $S_{i,b}$ denotes the sum at bit $i$ computed under the assumption $C_4=b$. Both candidates, $b=0$ and $b=1$, occupy the middle bank. The same convention applies to $C_{i,b}$.
-
-The middle register stores six partial sums, three carries and eight unused operand bits. Forwarding the unused pairs keeps the second half of each ripple aligned with its first half. In the second cycle, the lower ripple produces $C_4$ as the upper branches finish $U_0$ and $U_1$. All five selectors operate in parallel.
-}{
-\runin{Why the second cycle is demanding.}The select path starts at registered $C_2$, traverses FA$_2$ and FA$_3$, and drives the selector through $C_4$. The data path starts with a registered upper operand or $C_{6,b}$ and can traverse both FA$_{6,b}$ and FA$_{7,b}$ before the selector. The later of these paths determines the upper output's arrival.
-
-Each 250\,ps period must also accommodate the launching register's clock-to-$Q$ delay and the receiving register's setup time. Moving the selector into a separate stage removes its delay from the ripple path. Splitting each ripple pair then limits any arithmetic stage to one full adder.
-}
+\tabspace
+\cols{The carry $C_2$ passes through FA$_2$ and FA$_3$ to the mux select input. Each upper carry passes through the adders for bits 6 and 7. The output must wait for both the select input and the selected data.}{
+At a mean carry delay of \meanCarry\,ps per full adder, two carry steps take approximately \twoCarry\,ps. The remaining \timeLeft\,ps must accommodate clock-to-$Q$, wiring, selection, setup and any difference in clock arrival times.}

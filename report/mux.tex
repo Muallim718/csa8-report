@@ -1,19 +1,40 @@
-\documentclass[border=4pt]{standalone}
-\usepackage{circuitikz}
-\begin{document}
-\begin{circuitikz}[font=\small,line width=.5pt]\ctikzset{transistors/scale=.62}
-\node[pmos] (P) at (0,.9) {};\node[nmos] (N) at (0,-.9) {};
-\draw(P.S)--(0,1.65) node[above]{VCC};\draw(N.S)--(0,-1.65) node[below]{VSS};\draw(P.D)--(N.D);
-\draw(-1.85,0) node[left]{SEL}--(-1,0) node[circ]{};\draw(-1,0)|-(P.G);\draw(-1,0)|-(N.G);
-\foreach \y/\k in {1.42/0,-1.42/1}{
-\node[pmos,rotate=-90] (p\k) at (4,\y+.5) {};
-\node[nmos,rotate=90] (n\k) at (4,\y-.5) {};
-\draw(2.2,\y) node[left]{$I_{\k}$}--(3,\y) node[circ]{};
-\draw(3,\y)|-(p\k.D);\draw(3,\y)|-(n\k.D);
-\draw(5,\y)|-(p\k.S);\draw(5,\y)|-(n\k.S);}
-\draw(5,1.42)--(5,-1.42);\draw(5,0) to[short,*-] (5.9,0) node[right]{$Y$};
-\draw(0,0) to[short,*-] (4,0);\node[above] at (2,0){$\overline{SEL}$};\draw(n0.G)--(p1.G);\node[circ] at (4,0){};
-\draw(-1.52,0) node[circ]{} |- (4,2.95)--(p0.G);
-\draw(-1.52,0) |- (4,-2.95)--(n1.G);
+\documentclass[tikz,border=5pt]{standalone}
+\usepackage{amsmath}
 
-\end{circuitikz}\end{document}
+% Port outline and transmission-gate proportions match the full-adder drawing.
+\newcommand{\port}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+    \draw (0,-8)--(21,-8)--(28,0)--(21,8)--(0,8)--cycle;
+    \node at (11.5,0) {$#3$};
+  \end{scope}}
+\newcommand{\tg}[1]{%
+  \begin{scope}[shift={(130,#1)}]
+    \draw (-8,-6.25)--(8,6.25)--(8,-6.25)--(-8,6.25)--cycle;
+    % The active-low terminal lies on the control axis, tangent to both diagonals.
+    \draw[fill=white] (0,{2*sqrt(1+(25/32)^2)}) circle[radius=2pt];
+  \end{scope}}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=1pt,line width=.72pt,line join=round,line cap=round,
+  every node/.style={inner sep=0pt}]
+  \port{0}{0}{C_4}
+  \port{56}{28}{I_0}
+  \port{56}{-28}{I_1}
+  \port{196}{0}{Y}
+
+  % The direct select drives the upper PMOS and lower NMOS.
+  \draw (28,0)--(58,0);
+  \draw (130,28)--(130,53)--(41,53)--(41,-53)--(130,-53)--(130,-28);
+  % The inverter drives the upper NMOS and lower PMOS.
+  \draw (58,-10)--(77,0)--(58,10)--cycle;
+  \draw (79.5,0) circle[radius=2.5pt];
+  \draw (82,0)--(130,0) (130,28)--(130,-28);
+  \node at (106,8) {$\overline{C_4}$};
+
+  \foreach \dy in {28,-28}{
+    \draw (84,\dy)--(122,\dy) (138,\dy)--(166,\dy);
+    \tg{\dy}
+  }
+  \draw (166,28)--(166,-28) (166,0)--(196,0);
+  \foreach \x in {41,130,166} \fill (\x,0) circle[radius=1.35pt];
+\end{tikzpicture}
+\end{document}

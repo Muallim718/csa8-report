@@ -2,7 +2,7 @@
 \usepackage[T1]{fontenc}
 \usepackage{lmodern,bm}
 \DeclareMathSizes{17}{17}{13}{11}
-\DeclareMathSizes{15}{15}{11.5}{10}
+\DeclareMathSizes{23}{23}{17}{13}
 \begin{document}
 \definecolor{sym}{HTML}{000000}
 \definecolor{net}{HTML}{000000}
@@ -11,7 +11,7 @@
 \definecolor{name}{HTML}{000000}
 \definecolor{grid}{HTML}{FFFFFF}
 \pagecolor{bg}
-\begin{tikzpicture}[x=1pt,y=-1pt,line cap=rect,line join=miter,every node/.style={inner sep=0pt},pin/.style={font=\sffamily\fontsize{19}{21}\selectfont},tiny/.style={font=\sffamily\fontsize{15}{16}\selectfont},cell/.style={font=\sffamily\fontsize{21}{23}\selectfont},ident/.style={font=\sffamily\bfseries\fontsize{26}{28}\selectfont},wire/.style={draw=net,line width=1.8pt},outline/.style={draw=sym,line width=2.65pt}]
+\begin{tikzpicture}[x=1pt,y=-1pt,line cap=rect,line join=miter,every node/.style={inner sep=0pt},pin/.style={font=\sffamily\fontsize{21}{23}\selectfont},tiny/.style={font=\sffamily\fontsize{17}{19}\selectfont},cell/.style={font=\sffamily\fontsize{23}{25}\selectfont},ident/.style={font=\sffamily\bfseries\fontsize{26}{28}\selectfont},wire/.style={draw=net,line width=1.8pt},outline/.style={draw=sym,line width=2.65pt}]
 \path[use as bounding box] (0,0) rectangle (1980,1600);
 \draw[wire](190,29)--(190,69);
 \fill[contact] (187.5,26.5) rectangle (192.5,31.5);
@@ -338,7 +338,7 @@
 \draw[outline] (656,1306) rectangle (1450,1405);
 \draw[outline] (1540,1306) rectangle (1732,1405);
 \node[text=sym,ident,anchor=center] at (1053,1356) {mux4\_sum};
-\node[text=sym,cell,anchor=center] at (1636,1356) {mux2\_tg};
+\node[text=sym,ident,anchor=center] at (1636,1356) {mux2\_tg};
 \draw[wire](722,1257)--(722,1306);
 \fill[contact] (719.5,1303.5) rectangle (724.5,1308.5);
 \node[text=sym,pin,anchor=center] at (722,1320) {$\mathsf{S_{4,0}}$};

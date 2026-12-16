@@ -1,11 +1,9 @@
-\pic[.988]{pipe5}
-\figcap{Five-stage schematic. Each of the first four rows computes one lower bit and both candidates for its upper partner. Registered $C_4$ controls the same five selectors as in Fig.~\ref{fig:two}. The lower four sum bits pass directly to the output register.\label{fig:five}}
-\vfill
-\tabcap{Register contents for a single addition through the five-stage pipeline\label{tab:five}}
+\subtopic{2) Five-stage pipeline}
+\cols{Each arithmetic stage now computes one lower bit and both candidates for one upper bit. The four bit pairs are $(0,4)$, $(1,5)$, $(2,6)$ and $(3,7)$. Table~\ref{tab:five} tracks the completed sums, the three carries and the unused operand pairs at each edge.}{
+Giving the mux its own cycle still leaves two adders in series. Splitting each pair limits the carry path to one adder per cycle. At $n+4$, $R_4$ stores both upper results, $S[3{:}0]$ and $C_4$. At $n+5$, $\ro$ captures $S[7{:}0]$ and $\co$.}
+\tabspace
+\pic[.975]{pipe5}
+\figcap{Five-stage datapath. Bank $R_4$ supplies both upper candidates and the common select signal $C_4$ to the five parallel selectors.\label{fig:five}}
+\tabspace
+\tabcap{Five-stage register contents for one input pair\label{tab:five}}
 {\input{registers}\par}
-\vfill
-\cols{
-\runin{Arithmetic stages.}At $n+1$, $R_1$ replaces the operands for bits 0 and 4 with their sums and carries. Only unused operands move forward. The next stages process $(1,5)$, $(2,6)$ and $(3,7)$. The six banks store 17, 18, 17, 16, 15 and 9 bits.
-}{
-\runin{Selection stage.}At $n+4$, $R_4$ holds the four lower sums, $C_4$ and two complete five-bit upper words. During the next cycle, $C_4$ selects $S_{4,b}$ through $S_{7,b}$ and $C_{8,b}$. At $n+5$, $\ro$ captures all nine bits together. Table~\ref{tab:timing} identifies the limiting interval by its smallest slack.
-}

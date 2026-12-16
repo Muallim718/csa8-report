@@ -8,7 +8,22 @@
 \newcommand{\twoCountPex}{[X]}
 \newcommand{\twoErrorsSch}{[X]}
 \newcommand{\twoErrorsPex}{[X]}
-% Five-stage design
+% Critical path of the final schematic and estimated time for two carry steps.
+% Enter the launch register, intervening logic and capture register separately.
+\newcommand{\schLaunch}{[X]}
+\newcommand{\schLogic}{[X]}
+\newcommand{\schCapture}{[X]}
+\newcommand{\schRequired}{[X]}
+\newcommand{\twoCarry}{[X]} % Two times meanCarry (ps), estimate only
+\newcommand{\timeLeft}{[X]} % 250 ps less twoCarry
+\newcommand{\thresholdV}{[X]}
+\newcommand{\schWrongBits}{[X]}
+\newcommand{\schUnknown}{[X]}
+\newcommand{\schematicFirst}{[X]}
+\newcommand{\pexWrongBits}{[X]}
+\newcommand{\pexUnknown}{[X]}
+\newcommand{\schResult}{[X]}
+% Five-stage design. Frequency is the verified clock frequency in GHz.
 \newcommand{\frequencyGHz}{[X]}
 \newcommand{\powerMW}{[X]}
 \newcommand{\pexGHz}{[X]}
@@ -17,22 +32,24 @@
 \newcommand{\pexCount}{[X]}
 \newcommand{\schErrors}{[X]}
 \newcommand{\pexErrors}{[X]}
-\newcommand{\criticalPath}{[X]} % launch bank, limiting nodes, capture bank
+\newcommand{\criticalPath}{[X]} % extracted launch register, limiting gates and capture register
 \newcommand{\drcResult}{[X]}
 \newcommand{\lvsResult}{[X]}
 \newcommand{\postLayoutResult}{[X]}
-% Time (ns), A, B, A+B, schematic Result, extracted Result. All values unsigned decimal.
+% Input time, A, B, SUM at that mark, expected A+B, settled time of matching
+% five-stage result, ADE SUM for the input pair, PEX SUM for the same input pair.
+% Times in ns. Enter sums as unsigned decimal, with the carry as bit 8.
 \newcommand{\decimalRows}{%
- 5 & [X] & [X] & [X] & [X] & [X]\\
-11 & [X] & [X] & [X] & [X] & [X]\\
-16 & [X] & [X] & [X] & [X] & [X]\\
-19 & [X] & [X] & [X] & [X] & [X]\\
-23 & [X] & [X] & [X] & [X] & [X]\\
-28 & [X] & [X] & [X] & [X] & [X]\\
-33 & [X] & [X] & [X] & [X] & [X]\\
-36 & [X] & [X] & [X] & [X] & [X]\\
-42 & [X] & [X] & [X] & [X] & [X]\\
-49 & [X] & [X] & [X] & [X] & [X]\\}
+ 5 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+11 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+16 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+19 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+23 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+28 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+33 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+36 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+42 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+49 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\}
 % Same conditions for both pipelines. Delays and margins in ps.
 \newcommand{\vddV}{[X]}
 \newcommand{\tempC}{[X]}
