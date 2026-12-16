@@ -7,7 +7,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 ROOT = Path(__file__).resolve().parent
 WIDTH = 512
-INK, TRACE = "#101010", "#000000"
+INK, TRACE = "#101010", "#B4101C"
 BANK = 23
 
 
