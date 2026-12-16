@@ -33,7 +33,7 @@ rect(0,-23,W,H+23,bg,bg,.1)
 def bank(y,v):
     rect(94,y,1792,94)
     lab(990,y+46,v,30,bold=True)
-    for j,l,r in [(24,'CLK','VCC'),(70,'RST','VSS')]:
+    for j,l,r in [(32,'CLK','VCC'),(58,'RST','VSS')]:
         line(23,y+j,94,y+j);dot(94,y+j);lab(103,y+j,l,17,align=-1)
         line(1886,y+j,1957,y+j);dot(1886,y+j);lab(1877,y+j,r,17,align=1)
 def bp(x,y,v,top=False):
@@ -86,7 +86,7 @@ for s,(bt,fy) in enumerate(((161,267),(628,739))):
             else:
                 line(xp,y,xp,1148,788,1148)
 # Four wires per operand pair bypass the first pair of adders. Named buses keep each group clear.
-for xp,label in [(663,'A_3:2'),(706,'B_3:2'),(1243,'A_7:6'),(1286,'B_7:6')]:
+for xp,label in [(650,'A_3:2'),(709,'B_3:2'),(1229,'A_7:6'),(1288,'B_7:6')]:
     bp(xp,161,label);bp(xp,534,label,True);line(xp,161,xp,534)
     line(xp-9,350,xp+9,332);lab(xp+7,316,'2',16,wire)
 
@@ -109,11 +109,11 @@ line(1545,1065,1545,1148,1620,1148);dot(1620,1148);lab(1629,1147,'Sel',17,align=
 routes=[]
 for j in [0,1]:
     for i in range(4):
-        xp=846+j*356+i*73
+        xp=846+j*339+i*78
         v=key('S',i+4,str(j))
         bp(xp,1092,v,True)
         if i<2:
-            src=1218+i*60+j*580
+            src=(1209+i*48) if j==0 else (1798+i*52)
             bp(src,628,v)
         else:src=dict((name,x) for x,name in uout)[v]
         routes.append((src,628 if i<2 else 869,[1014,992,968,946][i]-j*11,xp))

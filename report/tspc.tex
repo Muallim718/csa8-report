@@ -75,7 +75,7 @@
   \node[anchor=base] at (507,#1) {$#5$};
   \node[anchor=base] at (625,#1) {$#6$};}
 \newcommand{\groupcaption}[2]{\node[anchor=base west,font=\bfseries\boldmath\fontsize{14.4}{17}\selectfont] at (8,#1) {#2};}
-\groupcaption{301}{$\rst=0$: capture $D$ on $\ck\uparrow$. \enspace $\rst=1$: clear $Q$ at either clock level.}
+\groupcaption{301}{$\ck\uparrow$ captures $D$ when $\rst=0$. \enspace $\rst=1$ clears $Q$ at either clock level.}
 \state{326}{\rst=0,\ \ck=0}{Y=\overline D}{Z=1}{\qb\ \text{holds}}{Q\ \text{holds}}
 \state{350}{\rst=0,\ \ck\uparrow}{D=1\;\to\;Y=0}{Z=\overline Y=1}{\qb=\overline Z=0}{Q=\overline{\qb}=1}
 \state{374}{\rst=0,\ \ck\uparrow}{D=0\;\to\;Y=1}{Z=\overline Y=0}{\qb=\overline Z=1}{Q=\overline{\qb}=0}
