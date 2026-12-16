@@ -10,41 +10,41 @@
  \par\noindent{\large\itshape #1}\hfill Cycle #2\qquad $#3$\par\medskip}
 \apphead{paths}{Post-layout critical paths}
 \casehead{1) Two-stage pipeline}{99}{63+129\ \longrightarrow\ 189+128}
-\cols{The observed critical path is the register-to-register path that first fails as the clock frequency increases. In the two-stage layout, it runs from $\rmid$ through two full adders and the bit-6 selector to $\ro$ (Fig.~\ref{fig:two}).}{
-The lowest two bits change from $3+1$ to $1+0$, so $C_2$ falls. Bits 2 and 3 propagate the change to $C_4$. The multiplexer must switch from $S_{6,1}=1$ to $S_{6,0}=0$ before $\ro$ captures the sum.}
+\cols{In both post-layout sweeps, the first error was in $S_6$. For the tested inputs, the critical path ends at the first register whose output changed too late.}{
+The lowest two bits change from $3+1$ to $1+0$, clearing $C_2$. Bits 2 and 3 propagate the change to $C_4$, switching the multiplexer from $S_{6,1}=1$ to $S_{6,0}=0$.}
 \tabspace
 \routemap{2}
 \tabspace
 \nativewindow{2}{3075}{3.075}{245}{478}{708}{0}
 \par\medskip
 \nativewindow{2}{3076}{3.076}{237}{471}{700}{1}
-\figcap{Custom WaveView shows the post-layout HSPICE traces digitized at 0.55\,V. At \capturelink{3075}{3.075}, $S_6$ falls before the read at 34.3204\,ns. At \capturelink{3076}{3.076}, it falls after the read at 34.3093\,ns. The diagram gives the delays for the second run.\label{fig:limit2}}
+\figcap{At \capturelink{3075}{3.075}, $S_6$ falls 87.1\,ps before the read. At \capturelink{3076}{3.076}, it falls \textbf{50.3\,ps late}. Block delays are for 3.076\,GHz. Custom WaveView displays the HSPICE data digitized at 0.55\,V.\label{fig:limit2}}
 \tabspace
 \delaytable{Two-stage timing at $\ro$ for $189+128$}
 {3.075 & 44.31 & 258.31 & 302.62 & 326.82 & 24.20 & 0 & 317}
 {3.076 & 44.37 & 258.34 & 302.71 & 326.71 & 24.00 & \textbf{1} & \textbf{381}}
 \tabspace
-\cols{Timing starts at the local launch clock. The data lead is the time from the 0.55\,V crossing at $D$ to the rising capture edge. At 3.076\,GHz, the two adders and selector take 258.34\,ps. Including clock-to-$Q$, the data arrives after 302.71\,ps.}{
-At 3.075\,GHz, $S_6$ falls to 0.483\,V by the read time, just below the 0.55\,V threshold. At 3.076\,GHz it is still at 0.731\,V. Only bit 6 is incorrect, increasing the result by $2^6=64$, from 317 to \textbf{381}.}
+\noindent At 3.076\,GHz, $S_6$ reaches the input of $\ro$ just 24.00\,ps before capture. Its output is still high at the read, so bit 6 increases the sum by $2^6$, from 317 to \textbf{381}.
+
 \newpage
 \noindent\centerline{\scshape Appendix A \normalfont\textit{(continued)}}\vspace{3pt}
 \centerline{\scshape Post-layout critical paths}\par\medskip
 \casehead{2) Five-stage pipeline}{158}{58+147\ \longrightarrow\ 58+131}
-\cols{Only $B_4$ changes. The lower four bits still give $10+3=13$, so $C_4$ stays low. In the selected upper branch, $A_4=1$ makes $C_{5,0}$ fall with $B_4$. Bit 5 propagates the change to $C_{6,0}$.}{
-The critical path runs from $R_2$ through the bit-6 adder to $R_3$ (Fig.~\ref{fig:five}). Since $A_6=B_6=0$, the sum $S_{6,0}$ follows $C_{6,0}$. The output of $R_3$ must fall before $R_4$ samples it.}
+\cols{Only $B_4$ changes, from 1 to 0. With $C_4=0$, this clears $C_{5,0}$, and bit 5 propagates the change to $C_{6,0}$.}{
+With $A_6=B_6=0$, $S_{6,0}$ follows $C_{6,0}$ through the bit-6 adder. The output of $R_3$ must fall before the next rising edge at $R_4$.}
 \tabspace
 \routemap{5}
 \tabspace
 \nativewindow{5}{5498}{5.498}{261}{466}{671}{0}
 \par\medskip
 \nativewindow{5}{5499}{5.499}{255}{460}{665}{1}
-\figcap{Custom WaveView shows the post-layout HSPICE traces at \capturelink{5498}{5.498} and \capturelink{5499}{5.499}, digitized at 0.55\,V. In the second run, $R_4$ samples a one at 30.1118\,ns. The output of $R_3$ falls 46.3\,ps later, at 30.1581\,ns. The diagram gives the delays for the second run.\label{fig:limit5}}
+\figcap{At \capturelink{5498}{5.498}, the output of $R_3$ falls 82.8\,ps before $R_4$ samples it. At \capturelink{5499}{5.499}, it falls \textbf{46.3\,ps late}. Block delays are for 5.499\,GHz. Custom WaveView displays the HSPICE data digitized at 0.55\,V.\label{fig:limit5}}
 \tabspace
 \delaytable{Five-stage timing at $R_3$ for $58+131$}
 {5.498 & 87.79 & 72.34 & 160.13 & 181.83 & 21.70 & 0 & 189}
 {5.499 & 92.90 & 72.82 & 165.71 & 181.81 & 16.10 & \textbf{1} & \textbf{253}}
 \tabspace
-\cols{The clock-to-$Q$ delay of $R_2$ increases by about 5.1\,ps between runs. The adder and wiring account for only 0.48\,ps of additional delay. The data lead at $R_3$ shrinks from 21.70 to 16.10\,ps.}{
-At 5.498\,GHz, the output of $R_3$ is at 0.082\,V when $R_4$ samples it. At 5.499\,GHz it is still high at 1.142\,V. With $C_4=0$, the selector passes that one to $S_6$, increasing the sum from 189 to \textbf{253}.}
+\noindent At 5.499\,GHz, the extra 5.1\,ps of clock-to-$Q$ delay at $R_2$ leaves just 16.10\,ps for setup at $R_3$. By the time $R_3$ switches, $R_4$ has already captured a 1 in bit 6, raising the sum from 189 to \textbf{253}.
+
 \apphead{layouts}{Physical layouts}
 \input{layouts}
