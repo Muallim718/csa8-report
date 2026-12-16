@@ -10,7 +10,7 @@ with Path(__file__).with_name("cycles.csv").open() as stream:
 
 if not __debug__:
     raise RuntimeError("Run without -O so checks are enabled.")
-# Tables IV, V and C2-C3. Each tuple gives wrong words, wrong bits, first error.
+# Tables III, IV and C2-C3. Each tuple gives wrong words, wrong bits, first error.
 passing = (0, 0, None)
 targets = {
     (2, "schematic", 4000): passing, (5, "schematic", 4000): passing,

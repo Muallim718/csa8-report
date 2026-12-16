@@ -14,7 +14,7 @@ The report compares two- and five-stage implementations of the same 8-bit carry-
 
 ## Measurements
 
-[Measurement values](report/measurements.tex) and [appendix tables](report/evidence.tex) correspond to 196 additions. The power window is 0–50 ns. Frequency limits use a 0.55 V decision threshold, 25 ps input transitions and 5 fF per output. Table V rounds the highest passing frequencies in Appendix C to 0.01 GHz. The 3.08 and 5.50 GHz estimates correspond to passing trials at 3.075 and 5.498 GHz. The original sweep used a 1 ps print step and automatic internal steps.
+[Measurement values](report/measurements.tex) and [appendix tables](report/evidence.tex) correspond to 196 additions. The power window is 0–50 ns. Frequency limits use a 0.55 V decision threshold, 25 ps input transitions and 5 fF per output. Table IV rounds the highest passing frequencies in Appendix C to 0.01 GHz. The 3.08 and 5.50 GHz estimates correspond to passing trials at 3.075 and 5.498 GHz. The original sweep used a 1 ps print step and automatic internal steps.
 
 [Time-step checks](checks/step-check.csv) contain the completed repeats of the original adjacent points with a 0.25 ps print step and a 1 ps DELMAX setting. The two-stage schematic at 12.344 GHz and two-stage extracted circuit at 3.076 GHz passed on repeat. The five-stage schematic at 19.504 GHz failed on cycle 97. These checks demonstrate sensitivity near the limits. No complete pair of five-stage extracted repeats was available.
 

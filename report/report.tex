@@ -65,26 +65,9 @@ A[7{:}4]+B[7{:}4], & C_4=0,\\
 A[7{:}4]+B[7{:}4]+1, & C_4=1.
 \end{cases}
 \end{equation}}
-The second subscript in $S_{i,0}$ and $S_{i,1}$ identifies the assumed value of $C_4$. The same notation applies to the two possible carry-outs, $C_{8,0}$ and $C_{8,1}$. Either can be zero or one, depending on the upper operand bits.
+In $S_{i,0}$ and $S_{i,1}$, the first subscript identifies the bit position and the second gives the assumed carry into bit~4. The corresponding carry-outs are $C_{8,0}$ and $C_{8,1}$. For a given pair of operands, the two upper results differ by exactly one. Changing $C_4$ therefore always changes $S_4$, the least significant bit of the upper sum. It changes $\co$ only when $A[7{:}4]+B[7{:}4]=15$, since adding one then raises the upper sum from 15 to 16.
 
-On rising edge $n$, the input register $\ri$ samples both operands and $\ci$. Each intermediate register keeps the partial sums and carries with the remaining operand bits as $\ri$ accepts the next pair.
-
-At 4\,GHz, the last two carry steps and selection share a single 250\,ps cycle in the two-stage design. With five stages, each of these operations has its own cycle (Table~\ref{tab:org}).
-
-\medskip
-\tabcap{Carry propagation and selection by clock cycle\label{tab:org}}
-{\centering\normalsize\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1.15}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc@{}}\toprule
-\textbf{Cycle} & \textbf{2 stages} & \textbf{3 stages}$^{*}$ & \textbf{4 stages}$^{*}$ & \textbf{5 stages}\\\midrule
-1 & $C_1{\to}C_2$ & $C_1{\to}C_2$ & $C_1$ & $C_1$\\
-2 & $C_3{\to}C_4{\to}\text{MUX}$ & $C_3$ & $C_2$ & $C_2$\\
-3 & --- & $C_4{\to}\text{MUX}$ & $C_3$ & $C_3$\\
-4 & --- & --- & $C_4{\to}\text{MUX}$ & $C_4$\\
-5 & --- & --- & --- & MUX\\
-\bottomrule
-\end{tabular*}\par}
-\smallskip
-{\small\noindent $^{*}$Alternative register placements shown for comparison.\par}
+Both pipelines must keep $C_4$ aligned with the two upper results from the same addition. On rising edge $n$, the input register $\ri$ samples both operands and $\ci$. At $n+1$, the next register captures the partial sums, carries and remaining operand bits for that addition while $\ri$ accepts a new pair. Where we place the registers determines how far a carry must travel in the 250\,ps between rising edges at 4\,GHz. In the two-stage design, the carry must propagate through bits 2 and 3 before the multiplexers can select the upper result, all within one cycle. In the five-stage design, these three operations take place in successive cycles.
 \onecolumn
 \input{two}
 \newpage
