@@ -1,0 +1,11 @@
+\pic[.988]{pipe5}
+\figcap{Five-stage schematic. Each row computes one lower bit and two candidates for the corresponding upper bit. The final row selects the upper sum and carry in parallel. The lower four sum bits pass directly to the output register.\label{fig:five}}
+\vfill
+\tabcap{Register contents for a single addition through the five-stage pipeline\label{tab:five}}
+{\input{registers}\par}
+\vfill
+\cols{
+\runin{Arithmetic stages.}At $n+1$, $R_1$ replaces the operands for bits 0 and 4 with their sums and carries. Only unused operands move forward. The next stages process $(1,5)$, $(2,6)$ and $(3,7)$. The six banks store 17, 18, 17, 16, 15 and 9 bits.
+}{
+\runin{Selection stage.}At $n+4$, $R_4$ holds the four lower sums, $C_4$ and two complete five-bit upper words. During the next cycle, $C_4$ selects $S_{4,b}$ through $S_{7,b}$ and $C_{8,b}$. At $n+5$, $\ro$ captures all nine bits together. No carry needs to ripple in this last stage.
+}

@@ -1,0 +1,72 @@
+\documentclass[tikz,border=10pt]{standalone}
+\usepackage{amsmath}
+\newcommand{\ci}{C_{\mathrm{in}}}
+\newcommand{\co}{C_{\mathrm{out}}}
+\newcommand{\ba}{\overline{A}}
+\newcommand{\bb}{\overline{B}}
+\newcommand{\bc}{\overline{\ci}}
+\newcommand{\bp}{\overline{P}}
+\newcommand{\sw}[1]{%
+\begin{scope}[shift={(0,#1)}]
+\draw (-128,0)--(-32,0) (32,0)--(102,0);
+\draw (-32,-25)--(32,25)--(32,-25)--(-32,25)--cycle;
+% Center the active-low bubble on the control axis, tangent to both diagonals.
+\pgfmathsetmacro{\bubbleY}{-8*sqrt(1+(25/32)^2)}
+\draw (0,-42)--(0,\bubbleY) (0,0)--(0,28);
+\draw[fill=white] (0,\bubbleY) circle[radius=8];
+\end{scope}}
+\newcommand{\pair}[5]{%
+\begin{scope}[shift={(#1,#2)}]
+\sw{-78}\sw{78}
+\draw (102,-78)--(102,78) (0,-50)--(0,36)
+(-44,-139)--(0,-139)--(0,-120) (0,106)--(0,139)--(-44,139);
+\fill (0,0) circle[radius=4.6] (102,0) circle[radius=4.6];
+\node[scale=1.17] at (-165,-78) {$#3$};
+\node[scale=1.17] at (-165,78) {$#4$};
+\node at (-66,-139) {$#5$};
+\node at (-66,139) {$#5$};
+\end{scope}}
+\newcommand{\roweq}[2]{\node[anchor=base west] at (1456,#1) {$\displaystyle {}= #2$};}
+\begin{document}
+\begin{tikzpicture}[x=.34pt,y=-.34pt,line cap=round,line join=round,line width=1.0pt,every node/.style={inner sep=0pt}]
+\node[anchor=base,scale=1.10] at (1034,83) {$P=A\oplus B\qquad\qquad G=A\cdot B$};
+\foreach \y in {310,735}{
+\draw (162,\y)--(254,\y);
+\node[scale=1.06] at (140,\y) {$\ba$};
+\draw (356,\y)--(821,\y) (923,\y)--(1250,\y);
+\begin{scope}[shift={(1250,\y)}]
+\draw (0,-36)--(67,0)--(0,36)--cycle;
+\draw (77,0) circle[radius=9];
+\draw (86,0)--(658,0);
+\draw (658,-29)--(740,-29)--(764,0)--(740,29)--(658,29)--cycle;
+\end{scope}}
+\pair{254}{310}{B}{\bb}{A}
+\pair{254}{735}{\bb}{B}{A}
+\pair{821}{310}{\ci}{\bc}{\bp}
+\pair{821}{735}{\ba}{\bc}{P}
+\node at (534,276) {$P=\ba\cdot B+A\cdot\bb$};
+\node at (534,351) {$P=A\oplus B$};
+\node at (534,701) {$\bp=\ba\cdot\bb+A\cdot B$};
+\node at (534,776) {$\bp=\overline{A\oplus B}$};
+\node at (1081,276) {$\overline S=P\cdot\ci+\bp\cdot\bc$};
+\node at (1081,701) {$\overline{\co}=\bp\cdot\ba+P\cdot\bc$};
+\node[anchor=base east] at (1450,175) {$S$};
+\roweq{175}{\overline{P\cdot\ci+\bp\cdot\bc}}
+\roweq{228}{\overline{P\cdot\ci}\cdot\overline{\bp\cdot\bc}}
+\roweq{281}{(\bp+\bc)\cdot(P+\ci)}
+\roweq{362}{\bp\cdot\ci+P\cdot\bc}
+\roweq{408}{(A\oplus B)\oplus\ci}
+\node[anchor=base east] at (1450,454) {$S$};
+\roweq{454}{P\oplus\ci}
+\node at (1953,310) {$S$};
+\node[anchor=base east] at (1450,600) {$\co$};
+\roweq{600}{\overline{\bp\cdot\ba+P\cdot\bc}}
+\roweq{653}{\overline{\bp\cdot\ba}\cdot\overline{P\cdot\bc}}
+\roweq{706}{(P+A)\cdot(\bp+\ci)}
+\roweq{787}{\bp\cdot A+P\cdot\ci}
+\roweq{833}{A\cdot B+P\cdot\ci}
+\node[anchor=base east] at (1450,879) {$\co$};
+\roweq{879}{G+P\cdot\ci}
+\node at (1953,735) {$\co$};
+\end{tikzpicture}
+\end{document}

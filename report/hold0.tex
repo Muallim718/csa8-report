@@ -1,0 +1,79 @@
+\documentclass[tikz,border=4pt]{standalone}
+\usepackage{amsmath}
+\newcommand{\ck}{\mathrm{CLK}}
+\newcommand{\rst}{\mathrm{RST}}
+\newcommand{\qb}{Q_{\mathrm B}}
+\newcommand{\vcc}{V_{\mathrm{CC}}}
+\newcommand{\dotat}[2]{\fill (#1,#2) circle[radius=1.65pt];}
+\newcommand{\mos}[3]{%
+  \begin{scope}[shift={(#1,#2)}]
+  \draw (0,-15)--(0,-9)--(-8,-9)--(-8,9)--(0,9)--(0,15);
+  \draw[line width=1.15pt] (-11,-9)--(-11,9);
+  \ifnum#3=1
+    \draw (-14.35,0) circle[radius=3.35pt];
+    \draw (-17.7,0)--(-26,0);
+  \else
+    \draw (-11,0)--(-26,0);
+  \fi
+  \end{scope}}
+\newcommand{\gate}[3]{\node[anchor=east] at ({#1-30},#2) {$#3$};}
+\newcommand{\numtag}[3]{\draw[fill=white,line width=.85pt] (#1,#2) circle[radius=9pt];
+  \node[font=\bfseries\fontsize{12}{14}\selectfont] at (#1,#2) {#3};}
+\newcommand{\status}[3]{\node[anchor=west,font=\fontsize{10}{11}\selectfont] at (#1,#2) {#3};}
+% First argument selects the sampled bit. All node levels show the later state.
+\newcommand{\cellcase}[1]{%
+\draw (43,30)--(608,30) (43,260)--(608,260);
+\node[anchor=west] at (0,30) {$\vcc$};
+\node[anchor=west] at (0,260) {$V_{\mathrm{SS}}$};
+\foreach \x in {119,272,460,608}{
+  \dotat{\x}{30}\dotat{\x}{260}
+  \draw (\x,30)--(\x,45) (\x,245)--(\x,260);}
+\mos{119}{60}{1}\mos{119}{105}{1}\mos{119}{230}{0}
+\draw (119,75)--(119,90) (119,120)--(119,215);
+\draw (93,60)--(53,60)--(53,230)--(93,230);
+\draw (0,135)--(23,135)--(33,145)--(23,155)--(0,155)--cycle;
+\node at (13,145) {$D$};
+\draw (33,145)--(53,145);\dotat{53}{145}
+\gate{119}{105}{\ck}
+\draw (119,185)--(246,185);
+\dotat{119}{185}
+\mos{272}{60}{1}\mos{272}{105}{1}
+\mos{272}{185}{0}\mos{272}{230}{0}\mos{354}{230}{0}
+\draw (272,75)--(272,90) (272,120)--(272,170) (272,200)--(272,215);
+\gate{272}{60}{\rst}\gate{272}{105}{\ck}\gate{272}{230}{\ck}
+\gate{354}{230}{\rst}
+\draw (354,145)--(354,215) (354,245)--(354,260);
+\dotat{354}{260}\dotat{354}{145}
+\draw (272,145)--(392,145);\dotat{272}{145}
+\mos{460}{60}{1}\mos{460}{185}{0}\mos{460}{230}{0}
+\draw (434,60)--(392,60)--(392,230)--(434,230);
+\dotat{392}{145}
+\gate{460}{185}{\ck}
+\draw (460,75)--(460,170) (460,200)--(460,215);
+\draw (460,145)--(552,145);\dotat{460}{145}
+\mos{608}{60}{1}\mos{608}{230}{0}
+\draw (582,60)--(552,60)--(552,230)--(582,230);
+\dotat{552}{145}
+\draw (608,75)--(608,215) (608,145)--(633,145);
+\dotat{608}{145}
+\draw (633,135)--(657,135)--(667,145)--(657,155)--(633,155)--cycle;
+\node at (646,145) {$Q$};
+\node at (639,122) {$Q=#1$};
+\ifnum#1=1
+ \node at (23,122) {$1\to 0$};
+ \node[held] at (186,167) {$Y=0$};
+ \node at (331,131) {$Z=1$};
+ \node at (507,131) {$\qb=0$};
+ \status{125}{60}{ON}\status{125}{105}{OFF}\status{125}{230}{OFF}
+\else
+ \node at (23,122) {$0\to 1$};
+ \node at (186,171) {$Y:1\to 0$};
+ \node[held] at (331,127) {$Z=0$};
+ \node at (507,131) {$\qb=1$};
+ \status{125}{230}{ON}\status{278}{105}{OFF}\status{278}{185}{OFF}
+\fi}
+\begin{document}
+\begin{tikzpicture}[x=1pt,y=-1pt,line width=.9pt,line cap=round,line join=round,
+ every node/.style={inner sep=0pt,font=\fontsize{12}{14}\selectfont},
+ held/.style={draw,line width=.9pt,inner xsep=6pt,inner ysep=3pt,font=\boldmath\fontsize{14.4}{16}\selectfont}]
+\cellcase{0}\end{tikzpicture}\end{document}

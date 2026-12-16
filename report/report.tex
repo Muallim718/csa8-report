@@ -1,0 +1,91 @@
+\documentclass[conference,letterpaper]{IEEEtran}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb,bm,booktabs,graphicx,microtype,tikz}
+\usetikzlibrary{arrows.meta}
+\usepackage[hidelinks]{hyperref}
+\hypersetup{pdftitle={A Pipelined 8-Bit Carry-Select Adder in FreePDK45},pdfauthor={Muallim Cekic and Jefferson Panora}}
+\pagestyle{plain}
+\newcommand{\ci}{C_{\mathrm{in}}}
+\newcommand{\co}{C_{\mathrm{out}}}
+\newcommand{\ri}{R_{\mathrm{in}}}
+\newcommand{\ro}{R_{\mathrm{out}}}
+\newcommand{\rmid}{R_{\mathrm{mid}}}
+\newcommand{\qb}{Q_{\mathrm B}}
+\makeatletter
+\newcommand{\figcap}[1]{\par\begingroup\def\@captype{figure}\caption{#1}\endgroup}
+\newcommand{\tabcap}[1]{\par\begingroup\def\@captype{table}\caption{#1}\endgroup}
+\makeatother
+\newlength{\cw}\setlength{\cw}{\dimexpr(\textwidth-\columnsep)/2\relax}
+\newcommand{\cols}[2]{\par\noindent\begin{minipage}[t]{\cw}\vspace{0pt}\setlength{\parindent}{1em}#1\end{minipage}\hfill\begin{minipage}[t]{\cw}\vspace{0pt}\setlength{\parindent}{1em}#2\end{minipage}\par}
+\newcommand{\pic}[2][1]{\par\noindent\makebox[\linewidth][c]{\includegraphics[width=#1\linewidth]{#2}}\par}
+\newcommand{\runin}[1]{\par\noindent\emph{#1}\enspace}
+\newcommand{\tstart}{\centering\footnotesize\renewcommand{\arraystretch}{1.22}}
+
+\title{A Pipelined 8-Bit Carry-Select Adder\\in FreePDK45}
+\author{\IEEEauthorblockN{Muallim Cekic and Jefferson Panora}
+\IEEEauthorblockA{Department of Electrical and Computer Engineering, Stony Brook University\\
+ESE 555 --- Advanced VLSI Systems Design, Fall 2026}}
+\input{measurements}
+\begin{document}
+\maketitle
+\thispagestyle{plain}
+\raggedbottom
+\begin{abstract}
+We designed an unsigned 8-bit carry-select adder for a 4\,GHz clock and a 5\,fF load on each output. We compare a two-stage partition with a five-stage design that limits each arithmetic path to one transmission-gate full adder. The fifth stage selects the upper sum and carry. The pipeline accepts a new word each cycle and returns its result five cycles later. The measured operating frequency is \frequencyGHz\,GHz. Average supply power over the assigned 50\,ns interval at 4\,GHz is \powerMW\,mW.
+\end{abstract}
+\begin{IEEEkeywords}
+Carry-select adder, pipelining, transmission gate, true single-phase clock, parasitic extraction.
+\end{IEEEkeywords}
+\section{Introduction}
+A ripple-carry adder connects each bit's carry output to the next bit's carry input. This arrangement uses one full adder per bit, but a change in the least significant bit can affect every subsequent carry. A carry-lookahead adder instead combines generate and propagate signals to compute group carries. This reduces logic depth at the cost of additional logic and routing.
+
+A carry-select adder duplicates part of the arithmetic to start work before the incoming carry is known~\cite{bedrij}. The upper block computes two answers. When the lower carry arrives, a multiplexer selects the correct answer. The tradeoff is extra switching in the unused branch.
+
+The design objective was to minimize average supply power while sustaining 4\,GHz with the prescribed input sequence~\cite{brief}. At this frequency a register, its combinational path and the receiving register must share a 250\,ps timing budget. We use two partitions of the same arithmetic to show how the position of a register changes the longest path. Both diagrams use transmission-gate full adders and the same rising-edge flip-flop with asynchronous reset.
+\section{Carry Select Adder Design}
+\subsection{Block Level Architecture}
+The two 4-bit halves require three ripple-carry adders. Fig.~\ref{fig:block} shows the arithmetic before register placement. The lower branch computes bits 0 through 3 once. The two upper branches process the same high-order operands, one with a zero carry-in and the other with a one.
+
+Each upper branch returns five bits. The branch carry and its four sum bits must travel together. Choosing a carry independently of its sum could change the result by 256 even when all eight sum bits are correct.
+\newpage
+\noindent\input{overview}\par
+\figcap{Three four-bit ripple-carry adders and one five-bit selector. The lower sum bypasses the selector. Each upper word includes its own carry-out.\label{fig:block}}
+\medskip
+Let $A_L$ and $B_L$ denote the low nibbles and $A_H$ and $B_H$ the high nibbles. Define the five-bit intermediate words
+\begin{align}
+L &= A_L+B_L+\ci,\\
+U_b &= A_H+B_H+b,\qquad b\in\{0,1\}.
+\end{align}
+Bit 4 of $L$ is $C_4$. The four remaining bits form the lower sum. Concatenating the selected upper word with those bits gives the unsigned result
+\begin{equation}
+\{\co,S[7{:}0]\}=\{U_{C_4},L[3{:}0]\}.
+\end{equation}
+In particular, $C_4$ selects a carry that has already been computed. It need not equal $\co$.
+
+\runin{Carry selection.}If $A_H+B_H=15$, the two upper words are $01111_2$ and $10000_2$. Only in this boundary case does $C_4$ change the carry-out. Below 15, both branches have $\co=0$. Above 15, both have $\co=1$. In each case, the same select signal chooses all five upper bits.
+\medskip
+\tabcap{Pipeline organization at 4\,GHz\label{tab:org}}
+{\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Parameter & Two stages & Five stages\\\midrule
+Full adders &12&12\\
+One-bit selectors &5&5\\
+Register banks &3&6\\
+Stored bits &43&92\\
+Input-to-output latency &0.50\,ns&1.25\,ns\\
+Interval between results &250\,ps&250\,ps\\\bottomrule
+\end{tabular*}\par}
+\medskip
+Both designs register the inputs and outputs. Table~\ref{tab:org} counts a stage as one interval between successive banks. An input sampled at edge $n$ reaches the output bank at $n+2$ or $n+5$. Once the pipeline fills, the result rate is the same.
+\onecolumn
+\input{two}
+\newpage
+\input{five}
+\newpage
+\input{flipflop}
+\newpage
+\input{adder}
+\newpage
+\input{results}
+
+\end{document}

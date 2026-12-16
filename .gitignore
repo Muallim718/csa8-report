@@ -1,0 +1,9 @@
+report/*.aux
+report/*.log
+report/*.pdf
+report/*.out
+report/*.build
+report/__pycache__/
+site/report.pdf
+site/version.txt
+

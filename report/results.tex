@@ -1,0 +1,51 @@
+\section{Simulation Results}
+\cols{
+\runin{Test conditions.}The assigned pattern uses a 4\,GHz clock, 25\,ps clock and data transitions, and 5\,fF on each output~\cite{brief}. Reset stays high for the first 1\,ns. The inputs $A_5$, $B_6$ and $\ci$ remain at 1, 0 and 0, respectively. All other bits follow their assigned periods and delays.
+
+\runin{Decimal conversion.}The two unsigned input buses run from bit 7 to bit 0. The nine-bit output places $\co$ first and $S_0$ last. The decoded value is
+\begin{equation}
+R=256\co+\sum_{i=0}^{7}2^i S_i.
+\end{equation}
+}{
+\runin{Matching a result to its inputs.}For each assigned mark in Table~\ref{tab:check}, take the operand pair sampled at the last rising edge at or before that time. An input sampled at edge $n$ reaches $\ro$ at $n+5$ in the five-stage design. Read the settled output 1\,ps before edge $n+6$.
+\begin{equation}
+t_{\rm read}=t_{\rm launch}+6T_{\rm clk}-1\,\mathrm{ps}.
+\end{equation}
+The last input mark is 49\,ns. Extending the transient beyond 50\,ns allows the final sums to reach the output while keeping the power measurement limited to 0--50\,ns.
+}
+\vfill
+\tabcap{Five-stage decimal results for the assigned inputs at 4\,GHz\label{tab:check}}
+{\centering\small\renewcommand{\arraystretch}{1.26}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}cccccc@{}}\toprule
+Time (ns) & $A[7{:}0]$ & $B[7{:}0]$ & Expected $A+B$ & Schematic $\{\co,S[7{:}0]\}$ & Extracted $\{\co,S[7{:}0]\}$\\\midrule
+\decimalRows
+\bottomrule
+\end{tabular*}\par}
+\vfill
+\cols{
+\runin{Performance.}Average power includes reset and all subsequent activity over $T=50$\,ns. With current defined into the supply's positive terminal,
+\begin{equation}
+ P_{\rm avg}=-\frac{V_{\rm DD}}{T}\int_0^T i_{\rm supply}(t)\,dt.
+\end{equation}
+\tabcap{Five-stage performance and verification\label{tab:verify}}
+{\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}\toprule
+Metric or check & Result\\\midrule
+Operating frequency (GHz) & \frequencyGHz\\
+Average power at 4\,GHz (mW) & \powerMW\\\midrule
+DRC violations & \drcResult\\
+LVS comparison & \lvsResult\\
+Post-layout HSPICE functionality & \postLayoutResult\\\bottomrule
+\end{tabular*}\par}
+\medskip
+\runin{Critical path.}The measured limiting path is \criticalPath. Each arithmetic stage competes with the registered $C_4$ path, which drives all five selector inputs. The longest register-to-register interval sets the minimum clock period.
+}{
+\section{Discussion}
+Both partitions compute one result per cycle after filling. The five-stage version replaces two cascaded full adders and a selector with separate arithmetic and selection intervals. The cost is 49 additional clocked bits and three more cycles of latency. The extra clock load matters even when the data stay constant.
+
+For the optional layout check, Calibre verifies the design rules and compares the extracted connectivity with the schematic. HSPICE then evaluates the same inputs with interconnect resistance and capacitance included.
+\section{Conclusion}
+The five-stage partition isolates carry propagation from selection while maintaining one addition per cycle. A further reduction in clock load could lower power. Reducing drive strength on lightly loaded registers is one way to test that tradeoff while checking setup and hold at 4\,GHz.
+}
+\vfill
+\input{refs}

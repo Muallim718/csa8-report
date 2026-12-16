@@ -1,0 +1,43 @@
+name: Build and publish report
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: report-pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v6
+      - name: Install the report toolchain
+        run: |
+          sudo apt-get -qq update
+          sudo apt-get install -qq --no-install-recommends python3-reportlab texlive-publishers texlive-latex-extra texlive-pictures texlive-fonts-recommended lmodern cm-super-minimal poppler-utils
+      - name: Compile diagrams and paper
+        run: |
+          make PYTHON=/usr/bin/python3
+          pdfinfo site/report.pdf
+          echo "$GITHUB_SHA" > site/version.txt
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: site
+  deploy:
+    needs: build
+    runs-on: ubuntu-24.04
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - name: Publish the PDF
+        id: deploy
+        uses: actions/deploy-pages@v4

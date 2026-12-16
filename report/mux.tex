@@ -1,0 +1,19 @@
+\documentclass[border=4pt]{standalone}
+\usepackage{circuitikz}
+\begin{document}
+\begin{circuitikz}[font=\small,line width=.5pt]\ctikzset{transistors/scale=.62}
+\node[pmos] (P) at (0,.9) {};\node[nmos] (N) at (0,-.9) {};
+\draw(P.S)--(0,1.65) node[above]{VCC};\draw(N.S)--(0,-1.65) node[below]{VSS};\draw(P.D)--(N.D);
+\draw(-1.85,0) node[left]{SEL}--(-1,0) node[circ]{};\draw(-1,0)|-(P.G);\draw(-1,0)|-(N.G);
+\foreach \y/\k in {1.42/0,-1.42/1}{
+\node[pmos,rotate=-90] (p\k) at (4,\y+.5) {};
+\node[nmos,rotate=90] (n\k) at (4,\y-.5) {};
+\draw(2.2,\y) node[left]{$I_{\k}$}--(3,\y) node[circ]{};
+\draw(3,\y)|-(p\k.D);\draw(3,\y)|-(n\k.D);
+\draw(5,\y)|-(p\k.S);\draw(5,\y)|-(n\k.S);}
+\draw(5,1.42)--(5,-1.42);\draw(5,0) to[short,*-] (5.9,0) node[right]{$Y$};
+\draw(0,0) to[short,*-] (4,0);\node[above] at (2,0){$\overline{SEL}$};\draw(n0.G)--(p1.G);\node[circ] at (4,0){};
+\draw(-1.52,0) node[circ]{} |- (4,2.95)--(p0.G);
+\draw(-1.52,0) |- (4,-2.95)--(n1.G);
+
+\end{circuitikz}\end{document}

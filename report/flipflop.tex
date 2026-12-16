@@ -1,0 +1,12 @@
+\subsection{Flip-Flop}
+\cols{
+The positive-edge true single-phase clock (TSPC) flip-flop uses one clock and an active-high asynchronous reset~\cite{tspc}. Its 13-transistor topology stores intermediate values on dynamic nodes. Fig.~\ref{fig:tspc} follows the input from $D$ through $Y$, $Z$ and $\qb$ to the output inverter. The clock falling edge prepares the next capture while the output holds.
+}{
+With reset inactive and CLK low, $Y$ tracks $\overline D$ and $Z$ precharges high. The clocked NMOS cuts off the discharge path at $\qb$. As CLK rises, $Y$ determines whether $Z$ discharges. Asserting reset bypasses this decision by pulling $Z$ low and clearing $Q$.
+}
+\vfill
+\pic[.99]{tspc}
+\figcap{The 13-transistor TSPC cell. With the clock low, $Z$ precharges and $\qb$ retains charge because neither supply rail drives it. The output inverter drives $Q$ from $\qb$. The listed logic levels apply after settling.\label{fig:tspc}}
+\vfill
+\noindent\makebox[\linewidth]{\includegraphics[width=.469\linewidth]{hold1.pdf}\hfill\includegraphics[width=.469\linewidth]{hold0.pdf}}
+\figcap{Two changes after the hold interval, with CLK high and reset inactive. Left, $D$ falls but $Y$ cannot recharge. Right, $D$ rises and discharges $Y$, but $Z$ cannot recharge. In each case $Q$ retains the bit captured at the rising edge.\label{fig:held}}

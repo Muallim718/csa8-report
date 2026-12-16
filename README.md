@@ -1,0 +1,20 @@
+# A Pipelined 8-Bit Carry-Select Adder in FreePDK45
+
+Muallim Cekic and Jefferson Panora · ESE 555 · Stony Brook University
+
+[Read the report](https://muallim718.github.io/csa8-report/) · [Open the PDF](https://muallim718.github.io/csa8-report/report.pdf)
+
+The paper compares two-stage and five-stage register placement. Both diagrams use transmission-gate full adders and rising-edge TSPC registers with active-high asynchronous reset.
+
+## Update measurements
+
+Edit [measurements.tex](report/measurements.tex) to replace the `[X]` fields. Use GHz for frequency and mW for average power at 4 GHz over 0–50 ns. Keep the ten assigned time marks. Enter unsigned decimal values and pair each output with its input five cycles earlier. Preserve the ninth result bit.
+
+## Publish changes
+
+Each push to `main` rebuilds the diagrams and PDF and publishes the result to the same Pages address. The [build history](https://github.com/Muallim718/csa8-report/actions) shows whether the change went live. A contributor without write access can submit a pull request. The report contains no simulation waveforms.
+
+## Build locally
+
+Run `make` from this directory with GNU Make, Python 3, ReportLab and pdfLaTeX installed. The workflow lists the TeX Live packages. The output is `site/report.pdf`. The source for the two-stage drawing is [art.py](report/art.py), and the five-stage drawing is [pipe5.tex](report/pipe5.tex).
+
