@@ -35,39 +35,41 @@ ESE 555 --- Advanced VLSI Systems Design, Fall 2026}}
 \thispagestyle{plain}
 \raggedbottom
 \begin{abstract}
-We designed a pipelined synchronous 8-bit carry-select adder in FreePDK45 for a 4\,GHz clock and a 5\,fF load on each output. The initial two-stage design requires two full adders and a multiplexer to settle within 250\,ps. The final design uses four stages for addition and a fifth for selection. It accepts a new input pair every cycle. The five-stage schematic operates at \frequencyGHz\,GHz and draws \powerMW\,mW on average over 50\,ns at 4\,GHz.
+We designed an 8-bit carry-select adder in FreePDK45 for a 4\,GHz clock and a 5\,fF load per output. The two-stage design places two full adders and a multiplexer in one 250\,ps cycle. The five-stage design separates each carry step and reserves the final cycle for selection. The five-stage schematic operates at \frequencyGHz\,GHz and draws \powerMW\,mW on average at 4\,GHz.
 \end{abstract}
 \begin{IEEEkeywords}
 Carry-select adder, pipelining, transmission gates, true single-phase clocking.
 \end{IEEEkeywords}
 
 \section{Introduction}
-In a ripple-carry adder, each sum depends on the carry from the previous bit. The longest carry path can span all eight bits. A carry-lookahead adder computes carries for groups of bits, reducing delay at the cost of additional gates and wiring.
+An 8-bit ripple-carry adder can require eight successive carry evaluations. Carry lookahead shortens this path by computing group carries in parallel, at the cost of additional gates and wiring. Carry select duplicates the upper adder so that the lower carry selects between two upper results~\cite{bedrij}.
 
-A carry-select adder computes both possible upper sums in parallel with the lower sum~\cite{bedrij}. Both upper adders can draw power on each operation. Registers shorten the carry path but increase the load on the clock.
-
-The design objective is to minimize average power while producing a correct result every 250\,ps~\cite{brief}. We compare two register placements using identical adders, multiplexers and flip-flops.
+The design objective is minimum average power at 4\,GHz~\cite{brief}. Adding registers shortens the carry path but increases the clock load. To isolate this tradeoff, we use the same full adder, multiplexer and flip-flop in both pipelines.
 
 \section{Carry Select Adder Design}
 \subsection{Block Level Architecture}
-The linear carry-select adder has two 4-bit blocks. Figure~\ref{fig:block} shows one ripple-carry adder (RCA) for bits 3 through 0 and two for bits 7 through 4. The upper adders assume opposite values of the carry into bit 4.
-
-At each rising clock edge, the input register captures $A[7{:}0]$, $B[7{:}0]$ and $\ci$. Reset clears all registers asynchronously. The output register holds the unsigned nine-bit result
+The input register samples $A[7{:}0]$, $B[7{:}0]$ and $\ci$ on the rising edge. All registers share an asynchronous reset. The output register stores the nine-bit sum
 \begin{equation}
  \{\co,S[7{:}0]\}=A[7{:}0]+B[7{:}0]+\ci.
 \end{equation}
-The braces list the bits from most to least significant. The carry occupies bit 8, so the result ranges from 0 to 511.
+The two 4-bit blocks use three ripple-carry adders (RCAs). One adds bits 3 through 0. The other two add bits 7 through 4 with the carry into bit 4 fixed at zero and one, respectively.
 
-The longest delay between registers sets the minimum clock period. At 4\,GHz, the flip-flops, logic and wiring share 250\,ps. The five-stage schematic's critical path runs from \schLaunch{} through \schLogic{} to \schCapture{} and requires \schRequired\,ps.
+In the two-stage design, $C_4$ drives five select inputs directly. In the five-stage design, a register separates this load from the adder. Both designs accept one input pair per cycle.
+
+At 4\,GHz the timing constraint for each stage is
+\begin{equation}
+ t_{\mathrm{clk}\to Q}+t_{\mathrm{logic}}+t_{\mathrm{wire}}+t_{\mathrm{setup}}+t_{\mathrm{skew}}\leq 250\,\mathrm{ps}.
+\end{equation}
+The critical path in the five-stage schematic runs from \schLaunch{} through \schLogic{} to \schCapture{} and requires \schRequired\,ps.
 \newpage
 \noindent\input{overview}\par
-\figcap{Three 4-bit ripple-carry adders and five parallel 2-to-1 multiplexers. The lower sum bypasses the multiplexers.\label{fig:block}}
+\figcap{Linear carry-select adder before register placement.\label{fig:block}}
 \medskip
-The lower adder produces the select signal $C_4$ and the four least significant sum bits,
+The four lower sum bits bypass the multiplexer.
 \begin{equation}
  \{C_4,S[3{:}0]\}=A[3{:}0]+B[3{:}0]+\ci.
 \end{equation}
-Both upper sums are computed in advance. In either pipeline, $C_4$ chooses the upper sum and its carry together.
+In both pipelines, $C_4$ selects the upper sum and its carry as a single five-bit result.
 {\small
 \begin{equation}
 \{\co,S[7{:}4]\}=\begin{cases}
@@ -75,13 +77,11 @@ A[7{:}4]+B[7{:}4], & C_4=0,\\
 A[7{:}4]+B[7{:}4]+1, & C_4=1.
 \end{cases}
 \end{equation}}
-For example, if $A[7{:}4]+B[7{:}4]=15$, the upper results are $01111_2$ and $10000_2$. Their leading bits give the two possible values of $\co$.
-
-In $S_{7,0}$ and $S_{7,1}$, the first subscript identifies bit 7 and the second gives the assumed $C_4$. The associated carries are $C_{8,0}$ and $C_{8,1}$.
+In $S_{i,0}$ and $S_{i,1}$, the second subscript denotes the assumed $C_4$. The corresponding carry outputs are $C_{8,0}$ and $C_{8,1}$.
 
 \medskip
 \tabcap{Pipeline organization and timing at 4\,GHz\label{tab:org}}
-{\tstart\setlength{\tabcolsep}{1.5pt}
+{\tstart\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1.39}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
 &\multicolumn{2}{c}{\textbf{Two stages}}&\multicolumn{2}{c}{\textbf{Five stages}}\\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}
@@ -98,7 +98,6 @@ Margin (ps) &\twoSchMargin&\twoPexMargin&\fiveSchMargin&\fivePexMargin\\
 \bottomrule
 \end{tabular*}\par}
 \smallskip
-Figures~\ref{fig:two} and~\ref{fig:five} show the register placements. Table~\ref{tab:org} counts one stage per interval between banks. Both pipelines deliver one result per cycle after filling.
 \onecolumn
 \input{two}
 \newpage

@@ -1,13 +1,8 @@
-\subsection{Post-Layout Verification}
-\cols{The in-person demonstration included design-rule checking (DRC) and layout-versus-schematic (LVS) verification. The post-layout HSPICE model includes the resistance and capacitance of the routed connections.}{
-The post-layout test repeats the schematic input sequence at the same supply, frequency and output load. Table~\ref{tab:check} compares the sums at the ten assigned times. Table~\ref{tab:verify} covers every valid addition during the full 50\,ns interval.}
-\tabspace
 \subsection{Register-to-Register Timing}
-\cols{Each row of Table~\ref{tab:timing} follows the longest observed path between two registers. The clock-to-$Q$ delay ends when the launching output changes. The logic and wire delays end at the receiving register's data input. The data must then remain stable for the setup time before the next edge.}{
-Clock skew is the difference in arrival time between the two clock inputs. An earlier capture edge increases the required period. The timing margin is 250\,ps minus that period. A negative margin means the data arrive too late. The five-stage critical path after extraction is \criticalPath.}
+\noindent The five-stage critical path after extraction is \criticalPath{} (\fiveRequired\,ps).
 \tabspace
 \tabcap{Timing of each register interval at 4\,GHz in ps\label{tab:timing}}
-{\tstart\setlength{\tabcolsep}{1.3pt}\renewcommand{\arraystretch}{1.32}
+{\tstart\setlength{\tabcolsep}{1.3pt}\renewcommand{\arraystretch}{1.62}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc*{14}{r}@{}}\toprule
 \multicolumn{3}{c}{\textbf{Register interval}} &\multicolumn{7}{c}{\textbf{Schematic}}&\multicolumn{7}{c}{\textbf{Post-layout}}\\
 \cmidrule(r){1-3}\cmidrule(lr){4-10}\cmidrule(l){11-17}
@@ -15,9 +10,11 @@ Stages&From&To&Clk to $Q$&Logic&Wire&Setup&Skew&Total&Margin&Clk to $Q$&Logic&Wi
 \pathRows
 \bottomrule
 \end{tabular*}\par}
+\smallskip
+\noindent{\footnotesize $t_{\mathrm{skew}}=t_{\mathrm{launch}}-t_{\mathrm{capture}}$ for the same clock edge.}
 \tabspace
 \tabcap{Cell delays and timing constraints under the load of each pipeline in ps\label{tab:delays}}
-{\tstart\renewcommand{\arraystretch}{1.27}
+{\tstart\renewcommand{\arraystretch}{1.55}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{8}{r}@{}}\toprule
 &\multicolumn{4}{c}{\textbf{Two stages}} &\multicolumn{4}{c}{\textbf{Five stages}}\\
 \cmidrule(lr){2-5}\cmidrule(l){6-9}
@@ -32,10 +29,10 @@ Measurement & Rise & Fall & Rise & Fall & Rise & Fall & Rise & Fall\\\midrule
 \tabspace
 \cols{
 \section{Discussion}
-Separating the multiplexers alone leaves two full adders in series. Splitting each pair reduces this to one adder per cycle at the cost of 49 additional flip-flops and three cycles of latency. At 4\,GHz the five-stage design draws \powerMW\,mW before extraction and \pexMW\,mW after extraction over the same 50\,ns interval.
+Moving only the multiplexers to a third stage would leave two carry delays per cycle. Breaking the carry chain after each bit removes the second delay but adds 49 clocked flip-flops. At 4\,GHz, the two- and five-stage layouts draw \twoPowerPex\,mW and \pexMW\,mW, respectively.
 }{
 \section{Conclusion}
-Four stages compute the sums. The fifth selects $S[7{:}4]$ and $\co$, giving one result per cycle after five cycles. Smaller drivers on lightly loaded registers could reduce power. Any change must preserve timing and all nine output bits over the full input sequence.
+The five-stage adder has a latency of 1.25\,ns at 4\,GHz and a timing margin of \fivePexMargin\,ps after extraction. Smaller drivers on single-load registers with positive margin could reduce switching power without weakening the shared $C_4$ driver.
 }
 \tabspace
 \input{refs}

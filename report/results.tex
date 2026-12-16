@@ -2,11 +2,11 @@
 \renewcommand{\tabspace}{\par\vspace{2pt plus 1fill}}
 \subsection{Test Conditions and Average Power}
 \cols{
-The 4\,GHz clock has a 250\,ps period. Clock and data rise and fall times are 25\,ps. Each output, including $\co$, drives 5\,fF. The supply is \vddV\,V at \tempC\,$^{\circ}$C and process corner \cornerName.
+Both designs use a 4\,GHz clock, 25\,ps rise and fall times for clock and data, and 5\,fF on each of the nine outputs~\cite{brief}. The supply is \vddV\,V at \tempC\,$^{\circ}$C and process corner \cornerName.
 
-Table~\ref{tab:stimulus} specifies the inputs~\cite{brief}. Periodic signals use a 50\% duty cycle. The carry input $\ci$ stays low. Reset is high for 1\,ns and low thereafter.
+Periodic inputs have a 50\% duty cycle. Reset is high for the first 1\,ns and $\ci=0$ throughout.
 
-The measurement interval is 0--50\,ns. The run extends to 55\,ns to read the last results. With current positive into the source's positive terminal, average power is
+Power and input checks cover the first 50\,ns of the 55\,ns transient. The last 5\,ns capture the remaining outputs. With current referenced into the positive supply terminal,
 \begin{equation}
  P_{\rm avg}=-\frac{V_{\rm DD}}{50\,\mathrm{ns}}\int_0^{50\,\mathrm{ns}} i_{\rm supply}(t)\,dt.
 \end{equation}
@@ -29,14 +29,12 @@ $A_0$&4&1&$B_0$&1&0\\\bottomrule
 }
 \tabspace
 \subsection{Decimal Verification}
-\cols{In ADE, ViVA converts each voltage trace to a digital bit at a threshold of \thresholdV\,V. The three unsigned decimal buses are $A[7{:}0]$, $B[7{:}0]$ and $\{\co,S[7{:}0]\}$. The carry is the most significant bit and $S_0$ is the least significant bit.
+\cols{ADE uses a \thresholdV\,V threshold for the unsigned decimal buses $A[7{:}0]$, $B[7{:}0]$ and $\{\co,S[7{:}0]\}$, with $\co$ as bit 8 and $S_0$ as bit 0.
 \begin{equation}
  \mathrm{SUM}=256\,\co+S[7{:}0].
 \end{equation}
 }{
-Table~\ref{tab:check} records the sum visible in the five-stage schematic at each assigned time. That value belongs to an earlier input pair. The other columns pair each input with its settled sum.
-
-For an input captured at edge $n$, the two-stage output is read after edge $n+2$ and the five-stage output after $n+5$. The expected sum is $A+B$ because $\ci=0$.}
+The five-stage SUM visible in ADE lags the sampled inputs by five cycles. For $A$ and $B$ captured at edge $n$, we compare $A+B$ with the settled two-stage output after $n+2$ and the five-stage output after $n+5$.}
 \tabspace
 \tabcap{Unsigned decimal inputs and corresponding nine-bit sums at 4\,GHz\label{tab:check}}
 {\tstart\renewcommand{\arraystretch}{1.13}
@@ -49,8 +47,8 @@ Time (ns)&$A$&$B$&5-stage SUM&$A+B$&Read (ns)&Schematic&Post-layout&Read (ns)&Sc
 \end{tabular*}\par}
 \tabspace
 \subsection{Performance and Functional Verification}
-\cols{The full check compares all nine output bits for every valid input pair, including the first five-stage result at \schematicFirst\,ns.}{
-An incorrect or unresolved bit makes the entire sum invalid. Table~\ref{tab:verify} reports the counts for each implementation.}
+\noindent The first valid result in the five-stage schematic appears at \schematicFirst\,ns.
+\smallskip
 \tabcap{Performance and correctness over the assigned 50\,ns interval\label{tab:verify}}
 {\tstart\renewcommand{\arraystretch}{1.13}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule

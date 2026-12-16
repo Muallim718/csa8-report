@@ -1,12 +1,12 @@
 \subtopic{1) Two-stage pipeline}
-\cols{The input bank $\ri$ samples $A$, $B$ and $\ci$ at edge $n$. During the first cycle, each branch ripples through two full adders. The lower branch produces $S_0$, $S_1$ and $C_2$. The upper branches independently compute both candidates for bits 4 and 5.}{
-At $n+1$, $\rmid$ stores six sums, three carries and eight unprocessed operand bits (Table~\ref{tab:two}). In the second cycle, FA$_3$ produces $C_4$ while the upper adders finish bits 6 and 7. At $n+2$, $\ro$ captures $S[7{:}0]$ and $\co$.}
+\cols{The first stage computes bits 0 and 1 and both candidates for bits 4 and 5. At edge $n+1$, $\rmid$ stores six sum bits, three carries and the eight operand bits for positions 2, 3, 6 and 7.}{
+In the second stage, FA$_3$ generates $C_4$ while the upper branches compute bits 6 and 7. The five multiplexers select the upper result before $\ro$ captures it at $n+2$.}
 \tabspace
 \pic[.985]{pipe2}
-\figcap{Two-stage datapath. Each row contains a pair of full adders per branch. The lower branch on the left drives all five select inputs in the second cycle.\label{fig:two}}
+\figcap{Two-stage pipeline with a single intermediate register bank, $\rmid$.\label{fig:two}}
 \tabspace
 \tabcap{Two-stage register contents for one input pair\label{tab:two}}
 {\def\shortpipe{1}\input{registers}\par}
 \tabspace
-\cols{The carry $C_2$ passes through FA$_2$ and FA$_3$ to the mux select input. Each upper carry passes through the adders for bits 6 and 7. The output must wait for both the select input and the selected data.}{
-At a mean carry delay of \meanCarry\,ps per full adder, two carry steps take approximately \twoCarry\,ps. The remaining \timeLeft\,ps must accommodate clock-to-$Q$, wiring, selection, setup and any difference in clock arrival times.}
+\cols{The select path starts at $C_2$ and passes through FA$_2$ and FA$_3$. In parallel, $C_{6,0}$ and $C_{6,1}$ propagate through the two upper branches. The later of the select and data paths limits the second stage.}{
+At \meanCarry\,ps per carry on average, two carry steps take approximately \twoCarry\,ps. That leaves \timeLeft\,ps of the 250\,ps cycle for clock-to-$Q$, wiring, multiplexing, setup and clock skew.}
