@@ -67,22 +67,24 @@ A[7{:}4]+B[7{:}4]+1, & C_4=1.
 \end{equation}}
 The second subscript in $S_{i,0}$ and $S_{i,1}$ identifies the assumed value of $C_4$. The same notation applies to the two possible carry-outs, $C_{8,0}$ and $C_{8,1}$. Either can be zero or one, depending on the upper operand bits.
 
-On rising edge $n$, the input register $\ri$ samples both operands and $\ci$. Each intermediate register stores the partial sums and carries alongside the operand bits still needed for that addition. This keeps each pair together as $\ri$ accepts the next pair one cycle later.
+On rising edge $n$, the input register $\ri$ samples both operands and $\ci$. Each intermediate register keeps the partial sums and carries with the remaining operand bits as $\ri$ accepts the next pair.
+
+At 4\,GHz, the last two carry steps and selection share a single 250\,ps cycle in the two-stage design. With five stages, each of these operations has its own cycle (Table~\ref{tab:org}).
 
 \medskip
-\tabcap{Register placement and pipeline latency\label{tab:org}}
-{\centering\normalsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.20}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}\toprule
-&\textbf{Two stages}&\textbf{Five stages}\\\midrule
-Full adders & 12 & 12\\
-2-to-1 multiplexers & 5 & 5\\
-Intermediate registers & $\rmid$ & $R_1$ through $R_4$\\
-Total flip-flops & 43 & 92\\
-Output capture edge & $n+2$ & $n+5$\\
+\tabcap{Carry propagation and selection by clock cycle\label{tab:org}}
+{\centering\normalsize\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1.15}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccccc@{}}\toprule
+\textbf{Cycle} & \textbf{2 stages} & \textbf{3 stages}$^{*}$ & \textbf{4 stages}$^{*}$ & \textbf{5 stages}\\\midrule
+1 & $C_1{\to}C_2$ & $C_1{\to}C_2$ & $C_1$ & $C_1$\\
+2 & $C_3{\to}C_4{\to}\text{MUX}$ & $C_3$ & $C_2$ & $C_2$\\
+3 & --- & $C_4{\to}\text{MUX}$ & $C_3$ & $C_3$\\
+4 & --- & --- & $C_4{\to}\text{MUX}$ & $C_4$\\
+5 & --- & --- & --- & MUX\\
 \bottomrule
 \end{tabular*}\par}
-\medskip
-\noindent At 4\,GHz, each stage has 250\,ps between rising edges. The register placement in Table~\ref{tab:org} determines how far a carry must propagate within that interval.
+\smallskip
+{\small\noindent $^{*}$Alternative register placements shown for comparison.\par}
 \onecolumn
 \input{two}
 \newpage
