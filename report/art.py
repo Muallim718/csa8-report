@@ -7,7 +7,7 @@ from reportlab.pdfgen.canvas import Canvas
 
 ROOT = Path(__file__).resolve().parent
 WIDTH = 512
-INK, RED = "#101010", "#B4101C"
+INK, TRACE = "#101010", "#000000"
 BANK = 23
 
 
@@ -34,7 +34,7 @@ def cross(x, end, y, color=INK):
     pad = 1 if end > x else -1
     if abs(x - end) > 2:
         wire(x + pad, y, end - pad, y, color="#FFFFFF", width=2.9)
-    wire(x, y, end, y, color=color, width=1.28 if color == RED else .62)
+    wire(x, y, end, y, color=color, width=1.28 if color == TRACE else .62)
 
 
 def dot(x, y, color=INK, radius=1.0):
@@ -43,7 +43,7 @@ def dot(x, y, color=INK, radius=1.0):
 
 
 def box(x, y, width, height, color=INK):
-    canvas.setLineWidth(1.35 if color == RED else .8)
+    canvas.setLineWidth(1.35 if color == TRACE else .8)
     canvas.setStrokeColor(HexColor(color))
     canvas.rect(x, H - y - height, width, height)
 
@@ -73,7 +73,7 @@ def bank(y, name):
 
 def pin(x, y, name, top, color=INK):
     dot(x, y, color)
-    label(x, y + (5.6 if top else -6.1), name, 8.6 if ":" in name else 9.1, color == RED, color)
+    label(x, y + (5.6 if top else -6.1), name, 8.6 if ":" in name else 9.1, color == TRACE, color)
 
 
 def external(y, top):
@@ -112,14 +112,14 @@ def selectors(y, dest, select_x, select_y, traced=False):
     height = 32 if traced else 17
     mid = y + (20 if traced else 8.5)
     rail = y - 6
-    color = RED if traced else INK
+    color = TRACE if traced else INK
     wire(select_x, select_y, select_x, rail, color=color, width=1.4 if traced else .62)
     taps = [x - 28 for x in CENTERS]
     cross(taps[2], taps[-1], rail)
     cross(select_x, taps[2], rail, color)
     for i, (x, tap) in enumerate(zip(CENTERS, taps)):
         hot = traced and i == 2
-        path = RED if hot else INK
+        path = TRACE if hot else INK
         box(x - 22, y, 44, height, path)
         label(x, mid, "MUX", 9.7, True, path)
         if i < 4:
@@ -149,7 +149,7 @@ def five_stage():
             bit = stage if col == 0 else stage + 4
             branch = "" if col == 0 else f",{col - 1}"
             hot = stage == 2 and col == 1
-            path = RED if hot else INK
+            path = TRACE if hot else INK
             for j in range(stage):
                 bypass(saved[j], src, dest, f"S_{j if not col else j + 4}{branch}")
             box(cx - 27, fy, 54, 17, path)
@@ -170,7 +170,7 @@ def five_stage():
             for x, name, color in [(cx - 18, f"S_{bit}{branch}", path),
                                    (cx + 18, f"C_{bit + 1}{branch}", INK)]:
                 dot(x, fy + 17, color)
-                wire(x, fy + 17, x, dest, color=color, width=1.4 if color == RED else .62)
+                wire(x, fy + 17, x, dest, color=color, width=1.4 if color == TRACE else .62)
                 pin(x, dest, name, True, color)
         for first, positions in [(1, [68, 83, 98, 113, 181, 196]),
                                  (5, [216, 235, 435, 449, 463, 477])]:
@@ -179,7 +179,7 @@ def five_stage():
         common_inputs(src, fy, [(284, 398), (266, 380)])
         if stage == 2:
             wire(302, src+1, 302, fy-1, color="#FFFFFF", width=3.7)
-            wire(302, src, 302, fy, color=RED, width=1.4)
+            wire(302, src, 302, fy, color=TRACE, width=1.4)
 
     src, dest = banks[4] + BANK, banks[5]
     my = src + 14
@@ -213,7 +213,7 @@ def two_stage():
             bit = 2 * stage + (4 if col else 0)
             branch = "" if not col else f",{col - 1}"
             hot = stage == 1 and col == 0
-            path = RED if hot else INK
+            path = TRACE if hot else INK
             # The first full adder in each pair drives the second directly.
             for j in range(2):
                 left = x + 60 * j
@@ -290,8 +290,8 @@ def two_stage():
     for x, y, level, port in paths:
         cross(x, port, level)
 
-    # C4 is the shared select. Only the route to the bit-6 selector is red.
-    label(178, 247, "C_4", 9.7, True, RED)
+    # C4 is the shared select. Only the route to the bit-6 selector uses a heavier line.
+    label(178, 247, "C_4", 9.7, True, TRACE)
     selectors(my, out, 188, bottom, traced=True)
     canvas.showPage()
     canvas.save()

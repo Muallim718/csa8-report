@@ -6,14 +6,14 @@ Muallim Cekic and Jefferson Panora · ESE 555 · Stony Brook University
 
 The report compares two- and five-stage implementations of the same 8-bit carry-select adder at 1.1 V and 25 °C.
 
-- Pages 2–3 show the post-layout limiting paths in red.
+- Pages 2–3 show the post-layout limiting paths in heavier black lines.
 - Page 4 shows the flip-flop, full adder and multiplexer.
 - Pages 5–8 compare decimal inputs and sums for all ten assigned times in Cadence ViVA and Synopsys Custom WaveView.
 - Page 9 compares frequency, average power and errors across the 196 additions.
-- Appendix A (pages 10–11) shows the post-layout critical path for each pipeline. Each page pairs the last passing run with the next failing run in the original sweep.
-- Appendix B (page 12) compares the two layouts at the same scale and gives their dimensions and areas.
+- Appendix A (page 10) shows the first bit error for each post-layout pipeline in the original frequency sweep.
+- Appendix B (page 11) compares the two layouts at the same scale and gives their dimensions and areas.
 
-For Figs. 17 and 18, the 0.55 V crossings of the saved HSPICE node voltages were converted to digital events in VCD files. Synopsys Custom WaveView displayed those events. The underlined frequencies link to the [full GUI captures](report/waves). LaTeX crops each window and places the signal labels and timing markers outside the traces.
+For Figs. 17 and 18, the 0.55 V crossings of the saved HSPICE node voltages were converted to digital events in VCD files. Synopsys Custom WaveView displayed those events. Each frequency links to its [full GUI capture](report/waves). The text links to the passing runs and the captions link to the failing runs. LaTeX crops each window and places the signal labels and timing marker outside the trace area.
 
 ## Measurements
 
