@@ -3,10 +3,7 @@
 In the second stage, FA$_3$ generates $C_4$ while the upper branches compute bits 6 and 7. The five multiplexers select the upper result before $\ro$ captures it at $n+2$.}
 \tabspace
 \pic[.985]{pipe2}
-\figcap{Two-stage pipeline with a single intermediate register bank, $\rmid$.\label{fig:two}}
+\figcap{Two-stage pipeline. Post-layout critical path in red (Appendix E).\label{fig:two}}
 \tabspace
 \tabcap{Two-stage register contents for one input pair\label{tab:two}}
 {\def\shortpipe{1}\input{registers}\par}
-\tabspace
-\cols{The select path starts at $C_2$ and passes through FA$_2$ and FA$_3$. In parallel, $C_{6,0}$ and $C_{6,1}$ propagate through the two upper branches. The later of the select and data paths limits the second stage.}{
-At \meanCarry\,ps per carry on average, two carry steps take approximately \twoCarry\,ps. That leaves \timeLeft\,ps of the 250\,ps cycle for clock-to-$Q$, wiring, multiplexing, setup and clock skew.}

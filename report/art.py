@@ -130,4 +130,11 @@ for y,fy in [(161,267),(628,739)]:
     for x in (154,734,1314):across(x+230,x+424,fy-27)
 for i,xp in enumerate([884,1048,1212,1376,1722]):
     v='S_'+str(i+4) if i<4 else 'C_out';bp(xp,1198,v);line(xp,1198,xp,1268);bp(xp,1268,v,True)
+# Measured post-layout stage 2 path. Only bit 6 of the sum selector is the endpoint.
+hot='#b4101c'
+for x in (154,417):rect(x,739,196,130,hot,lw=4)
+for points in [(315,628,315,739),(315,869,315,916,384,916,384,712,578,712,578,739),(578,869,578,1148,788,1148),(1212,1198,1212,1268)]:
+    line(*points,col=hot,lw=5)
+lab(595,1002,'C_4',21,hot,True,-1)
+
 c.showPage();c.save()

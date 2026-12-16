@@ -1,91 +1,44 @@
-% Replace each [X] with a value, without units. The abstract and tables reuse these fields.
-% Two-stage reference. Order within each pair is schematic, extracted.
-\newcommand{\twoFreqSch}{[X]}
-\newcommand{\twoFreqPex}{[X]}
-\newcommand{\twoPowerSch}{[X]}
-\newcommand{\twoPowerPex}{[X]}
-\newcommand{\twoCountSch}{[X]}
-\newcommand{\twoCountPex}{[X]}
-\newcommand{\twoErrorsSch}{[X]}
-\newcommand{\twoErrorsPex}{[X]}
-% Critical path of the final schematic and estimated time for two carry steps.
-% Enter the launch register, intervening logic and capture register separately.
-\newcommand{\twoSchRequired}{[X]}
-\newcommand{\twoSchMargin}{[X]}
-\newcommand{\twoPexMargin}{[X]}
-\newcommand{\fiveSchMargin}{[X]}
-\newcommand{\fivePexMargin}{[X]}
-\newcommand{\schLaunch}{[X]}
-\newcommand{\schLogic}{[X]}
-\newcommand{\schCapture}{[X]}
-\newcommand{\schRequired}{[X]}
-\newcommand{\twoCarry}{[X]} % Two times meanCarry (ps), estimate only
-\newcommand{\timeLeft}{[X]} % 250 ps less twoCarry
-\newcommand{\thresholdV}{[X]}
-\newcommand{\twoSchWrongBits}{[X]}
-\newcommand{\twoPexWrongBits}{[X]}
-\newcommand{\twoSchUnknown}{[X]}
-\newcommand{\twoPexUnknown}{[X]}
-\newcommand{\schWrongBits}{[X]}
-\newcommand{\schUnknown}{[X]}
-\newcommand{\schematicFirst}{[X]}
-\newcommand{\pexWrongBits}{[X]}
-\newcommand{\pexUnknown}{[X]}
-\newcommand{\twoSchResult}{[X]}
-\newcommand{\twoPexResult}{[X]}
-\newcommand{\schResult}{[X]}
-% Five-stage design. Frequency is the verified clock frequency in GHz.
-\newcommand{\frequencyGHz}{[X]}
-\newcommand{\powerMW}{[X]}
-\newcommand{\pexGHz}{[X]}
-\newcommand{\pexMW}{[X]}
-\newcommand{\schCount}{[X]}
-\newcommand{\pexCount}{[X]}
-\newcommand{\schErrors}{[X]}
-\newcommand{\pexErrors}{[X]}
-\newcommand{\criticalPath}{[X]} % extracted launch register, limiting gates and capture register
-\newcommand{\postLayoutResult}{[X]}
-% Raw reading (time, A, B, visible five-stage ADE SUM), expected A+B,
-% then read time, schematic SUM, post-layout SUM for two and five stages, in that order.
-% Times in ns. Enter sums as unsigned decimal, with the carry as bit 8.
+\newcommand{\twoFreqSch}{4.00}
+\newcommand{\twoFreqPex}{4.00}
+\newcommand{\twoPowerSch}{0.8621}
+\newcommand{\twoPowerPex}{2.1347}
+\newcommand{\twoCountSch}{196}
+\newcommand{\twoCountPex}{196}
+\newcommand{\twoErrorsSch}{0}
+\newcommand{\twoErrorsPex}{38}
+\newcommand{\thresholdV}{0.55}
+\newcommand{\twoSchWrongBits}{0}
+\newcommand{\twoPexWrongBits}{50}
+\newcommand{\twoSchUnknown}{0}
+\newcommand{\twoPexUnknown}{0}
+\newcommand{\schWrongBits}{0}
+\newcommand{\schUnknown}{0}
+\newcommand{\schematicFirst}{2.4034}
+\newcommand{\pexWrongBits}{0}
+\newcommand{\pexUnknown}{0}
+\newcommand{\twoSchResult}{Pass}
+\newcommand{\twoPexResult}{Fail}
+\newcommand{\schResult}{Pass}
+\newcommand{\frequencyGHz}{4.00}
+\newcommand{\powerMW}{1.7185}
+\newcommand{\pexGHz}{4.00}
+\newcommand{\pexMW}{4.0257}
+\newcommand{\schCount}{196}
+\newcommand{\pexCount}{196}
+\newcommand{\schErrors}{0}
+\newcommand{\pexErrors}{0}
+\newcommand{\postLayoutResult}{Pass}
 \newcommand{\decimalRows}{%
- 5 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-11 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-16 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-19 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-23 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-28 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-33 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-36 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-42 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-49 & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\}
-% Same conditions for both pipelines. Delays and margins in ps.
-\newcommand{\vddV}{[X]}
-\newcommand{\tempC}{[X]}
-\newcommand{\cornerName}{[X]}
-\newcommand{\meanCarry}{[X]}
-\newcommand{\twoRequired}{[X]} % longest interval in the two-stage design
-\newcommand{\fiveRequired}{[X]} % longest interval in the five-stage design
-% Each interval has seven schematic and seven post-layout fields in ps.
-% Enter clock-to-Q, logic, wire, setup, signed clock penalty, total, margin.
-% For ideal schematic interconnect, enter 0 for the wire term only if applicable.
-% Use the worst observed path for each model. Avoid double counting wire delay.
-\newcommand{\pathRows}{%
-2 & $\ri$ & $\rmid$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-2 & $\rmid$ & $\ro$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-\midrule
-5 & $\ri$ & $R_1$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-5 & $R_1$ & $R_2$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-5 & $R_2$ & $R_3$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-5 & $R_3$ & $R_4$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-5 & $R_4$ & $\ro$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\}
-% Timing within the complete pipeline (ps). Use the loads seen by each design.
-% Each row has two-stage schematic and PEX, then five-stage schematic and PEX.
-\newcommand{\arcRows}{%
-Clock to $Q$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-Setup at $D$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-Hold at $D$ & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-Full adder input to sum & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-Carry-in to carry-out & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-Multiplexer data to output & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
-Multiplexer select to output & [X] & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\}
+5 & 56 & 144 & 200 & 200 & 200 & 200\\
+11 & 161 & 2 & 163 & 163 & 163 & 163\\
+16 & 178 & 0 & 178 & 178 & 178 & 178\\
+19 & 231 & 34 & 265 & 265 & 265 & 265\\
+23 & 105 & 32 & 137 & 137 & 137 & 137\\
+28 & 122 & 34 & 156 & \textbf{188} & 156 & 156\\
+33 & 104 & 172 & 276 & \textbf{308} & 276 & 276\\
+36 & 164 & 12 & 176 & 176 & 176 & 176\\
+42 & 53 & 152 & 205 & 205 & 205 & 205\\
+49 & 246 & 166 & 412 & 412 & 412 & 412\\}
+\newcommand{\vddV}{1.1}
+\newcommand{\tempC}{25}
+\newcommand{\cornerName}{nominal}

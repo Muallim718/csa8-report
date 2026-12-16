@@ -35,7 +35,7 @@ ESE 555 --- Advanced VLSI Systems Design, Fall 2026}}
 \thispagestyle{plain}
 \raggedbottom
 \begin{abstract}
-We designed an 8-bit carry-select adder in FreePDK45 for a 4\,GHz clock and a 5\,fF load per output. The two-stage design places two full adders and a multiplexer in one 250\,ps cycle. The five-stage design separates each carry step and reserves the final cycle for selection. The five-stage schematic operates at \frequencyGHz\,GHz and draws \powerMW\,mW on average at 4\,GHz.
+We designed an 8-bit carry-select adder in FreePDK45 for a 4\,GHz clock and a 5\,fF load per output. The two-stage design places two full adders and a multiplexer in one 250\,ps cycle. The five-stage design separates each carry step and reserves the final cycle for selection. The extracted five-stage adder passed all 196 additions at 5.498\,GHz. At 4\,GHz it drew \pexMW\,mW on average over 50\,ns.
 \end{abstract}
 \begin{IEEEkeywords}
 Carry-select adder, pipelining, transmission gates, true single-phase clocking.
@@ -44,7 +44,7 @@ Carry-select adder, pipelining, transmission gates, true single-phase clocking.
 \section{Introduction}
 An 8-bit ripple-carry adder can require eight successive carry evaluations. Carry lookahead shortens this path by computing group carries in parallel, at the cost of additional gates and wiring. Carry select duplicates the upper adder so that the lower carry selects between two upper results~\cite{bedrij}.
 
-The design objective is minimum average power at 4\,GHz~\cite{brief}. Adding registers shortens the carry path but increases the clock load. To isolate this tradeoff, we use the same full adder, multiplexer and flip-flop in both pipelines.
+The design objective is minimum average power at 4\,GHz~\cite{brief}. Adding registers shortens the carry path but increases the clock load. Both pipelines use the same full adder, multiplexer and flip-flop.
 
 \section{Carry Select Adder Design}
 \subsection{Block Level Architecture}
@@ -56,11 +56,7 @@ The two 4-bit blocks use three ripple-carry adders (RCAs). One adds bits 3 throu
 
 In the two-stage design, $C_4$ drives five select inputs directly. In the five-stage design, a register separates this load from the adder. Both designs accept one input pair per cycle.
 
-At 4\,GHz the timing constraint for each stage is
-\begin{equation}
- t_{\mathrm{clk}\to Q}+t_{\mathrm{logic}}+t_{\mathrm{wire}}+t_{\mathrm{setup}}+t_{\mathrm{skew}}\leq 250\,\mathrm{ps}.
-\end{equation}
-The critical path in the five-stage schematic runs from \schLaunch{} through \schLogic{} to \schCapture{} and requires \schRequired\,ps.
+In the two-stage layout, $C_2$ propagates through two full adders and the $S_6$ selector. The measured logic and wiring delay alone exceeded the 250\,ps target. Four arithmetic stages separate the four successive carry evaluations. A fifth isolates selection. The limiting five-stage path runs from $C_{6,0}$ in $R_2$ through the bit-6 full adder to $S_{6,0}$ in $R_3$ (Appendices D--F).
 \newpage
 \noindent\input{overview}\par
 \figcap{Linear carry-select adder before register placement.\label{fig:block}}
@@ -80,7 +76,7 @@ A[7{:}4]+B[7{:}4]+1, & C_4=1.
 In $S_{i,0}$ and $S_{i,1}$, the second subscript denotes the assumed $C_4$. The corresponding carry outputs are $C_{8,0}$ and $C_{8,1}$.
 
 \medskip
-\tabcap{Pipeline organization and timing at 4\,GHz\label{tab:org}}
+\tabcap{Pipeline organization and passing periods (Appendices B and C)\label{tab:org}}
 {\tstart\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1.39}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
 &\multicolumn{2}{c}{\textbf{Two stages}}&\multicolumn{2}{c}{\textbf{Five stages}}\\
@@ -93,8 +89,7 @@ Flip-flops &\multicolumn{2}{c}{43}&\multicolumn{2}{c}{92}\\
 Latency (cycles) &\multicolumn{2}{c}{2}&\multicolumn{2}{c}{5}\\
 Latency (ns) &\multicolumn{2}{c}{0.50}&\multicolumn{2}{c}{1.25}\\
 \midrule
-Period needed (ps) &\twoSchRequired&\twoRequired&\schRequired&\fiveRequired\\
-Margin (ps) &\twoSchMargin&\twoPexMargin&\fiveSchMargin&\fivePexMargin\\
+Shortest passing period (ps) & 81.018 & 325.203 & 51.272 & 181.884\\
 \bottomrule
 \end{tabular*}\par}
 \smallskip
@@ -108,6 +103,6 @@ Margin (ps) &\twoSchMargin&\twoPexMargin&\fiveSchMargin&\fivePexMargin\\
 \input{adder}
 \newpage
 \input{results}
-\newpage
 \input{timing}
+\input{evidence}
 \end{document}

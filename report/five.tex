@@ -1,9 +1,9 @@
 \subtopic{2) Five-stage pipeline}
-\cols{Each of the first four stages computes one lower bit and both candidates for one upper bit. The bit pairs are $(0,4)$, $(1,5)$, $(2,6)$ and $(3,7)$. Each carry crosses only one full adder per cycle.}{
-At $n+4$, $R_4$ stores $S[3{:}0]$, $C_4$ and both five-bit upper results. The fifth stage uses the registered $C_4$ to select $S[7{:}4]$ and $\co$. The lower four bits pass directly to $\ro$ at $n+5$.}
+\cols{Each of the first four stages computes one lower bit and both candidates for one upper bit. The bit pairs are $(0,4)$, $(1,5)$, $(2,6)$ and $(3,7)$. Each carry crosses one full adder per cycle.}{
+At $n+4$, $R_4$ stores $S[3{:}0]$, $C_4$ and both five-bit upper results. The fifth stage uses the registered $C_4$ to select $S[7{:}4]$ and $\co$. The lower four sum bits pass directly to $\ro$ at $n+5$.}
 \tabspace
 \pic[.975]{pipe5}
-\figcap{Five-stage pipeline. Each arithmetic stage replaces four operand bits with three sum bits, reducing the bank width by one bit from $R_1$ to $R_4$.\label{fig:five}}
+\figcap{Five-stage pipeline. Post-layout critical path in red (Appendix F).\label{fig:five}}
 \tabspace
 \tabcap{Five-stage register contents for one input pair\label{tab:five}}
 {\input{registers}\par}

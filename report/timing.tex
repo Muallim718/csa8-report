@@ -1,38 +1,10 @@
-\subsection{Register-to-Register Timing}
-\noindent The five-stage critical path after extraction is \criticalPath{} (\fiveRequired\,ps).
-\tabspace
-\tabcap{Timing of each register interval at 4\,GHz in ps\label{tab:timing}}
-{\tstart\setlength{\tabcolsep}{1.3pt}\renewcommand{\arraystretch}{1.62}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc*{14}{r}@{}}\toprule
-\multicolumn{3}{c}{\textbf{Register interval}} &\multicolumn{7}{c}{\textbf{Schematic}}&\multicolumn{7}{c}{\textbf{Post-layout}}\\
-\cmidrule(r){1-3}\cmidrule(lr){4-10}\cmidrule(l){11-17}
-Stages&From&To&Clk to $Q$&Logic&Wire&Setup&Skew&Total&Margin&Clk to $Q$&Logic&Wire&Setup&Skew&Total&Margin\\\midrule
-\pathRows
-\bottomrule
-\end{tabular*}\par}
-\smallskip
-\noindent{\footnotesize $t_{\mathrm{skew}}=t_{\mathrm{launch}}-t_{\mathrm{capture}}$ for the same clock edge.}
-\tabspace
-\tabcap{Cell delays and timing constraints under the load of each pipeline in ps\label{tab:delays}}
-{\tstart\renewcommand{\arraystretch}{1.55}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}l*{8}{r}@{}}\toprule
-&\multicolumn{4}{c}{\textbf{Two stages}} &\multicolumn{4}{c}{\textbf{Five stages}}\\
-\cmidrule(lr){2-5}\cmidrule(l){6-9}
-&\multicolumn{2}{c}{Schematic}&\multicolumn{2}{c}{Post-layout}&\multicolumn{2}{c}{Schematic}&\multicolumn{2}{c}{Post-layout}\\
-\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(lr){6-7}\cmidrule(l){8-9}
-Measurement & Rise & Fall & Rise & Fall & Rise & Fall & Rise & Fall\\\midrule
-\arcRows
-\bottomrule
-\end{tabular*}\par}
-\smallskip
-\noindent{\footnotesize Delays use 50\% voltage crossings. Rise and fall refer to the output for propagation delay and to $D$ for setup and hold.}
 \tabspace
 \cols{
 \section{Discussion}
-Moving only the multiplexers to a third stage would leave two carry delays per cycle. Breaking the carry chain after each bit removes the second delay but adds 49 clocked flip-flops. At 4\,GHz, the two- and five-stage layouts draw \twoPowerPex\,mW and \pexMW\,mW, respectively.
+At 4\,GHz the two-stage layout missed 38 sums. Three stages would still leave two carry steps in one cycle. Four arithmetic stages limit each step to one adder. Registering $C_4$ gives the five selectors a separate cycle (Appendices D--F).
 }{
 \section{Conclusion}
-The five-stage adder has a latency of 1.25\,ns at 4\,GHz and a timing margin of \fivePexMargin\,ps after extraction. Smaller drivers on single-load registers with positive margin could reduce switching power without weakening the shared $C_4$ driver.
+The five-stage layout passed at 4\,GHz and drew \pexMW\,mW. It uses 49 additional flip-flops. Shorter clock routes could reduce the switching power of the added banks. Appendix G compares the two layouts.
 }
 \tabspace
 \input{refs}

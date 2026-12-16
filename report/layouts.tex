@@ -1,0 +1,29 @@
+\noindent Both layouts use the same 13-transistor TSPC flip-flop, 34-transistor TG full adder and six-transistor multiplexer. The drawings use the same scale and FreePDK45 layer colors.
+\tabspace
+\noindent\begin{minipage}[t]{.505\linewidth}\vspace{0pt}
+\pic{two-layout}
+\figcap{Two-stage layout.}
+\end{minipage}\hfill
+\begin{minipage}[t]{.467\linewidth}\vspace{0pt}
+\pic{five-layout}
+\figcap{Five-stage layout. AI-generated and optimized by OpenAI Codex.}
+\bigskip
+\noindent\textbf{Layout dimensions}\par\medskip
+{\tstart\renewcommand{\arraystretch}{1.45}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Dimension & Two stages & Five stages\\\midrule
+Width ($\mu$m)&82.60&76.38\\
+Height ($\mu$m)&117.78&62.82\\
+Area ($\mu$m$^2$)&9,728.63&4,798.19\\\bottomrule
+\end{tabular*}\par}
+\medskip
+\noindent The five-stage layout occupies 50.68\% less area. Most of the difference comes from the 54.96\,$\mu$m reduction in height.
+\end{minipage}
+\tabspace
+\noindent\textbf{GDSII measurement bounds}\par\medskip
+\noindent The smallest rectangle enclosing all physical layers includes the outermost routing and excludes text labels. Each database unit is 0.0005\,$\mu$m.
+\par\medskip
+{\centering\small\renewcommand{\arraystretch}{1.45}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule Pipeline & $x_{\min}$ & $x_{\max}$ & $y_{\min}$ & $y_{\max}$ & Width (units) & Height (units)\\
+\midrule Two stages & 0 & 165200 & $-6900$ & 228660 & 165200 & 235560\\
+Five stages & 200 & 152960 & 0 & 125640 & 152760 & 125640\\
+\bottomrule\end{tabular*}\par}

@@ -4,15 +4,20 @@ Muallim Cekic and Jefferson Panora · ESE 555 · Stony Brook University
 
 [Read the report](https://muallim718.github.io/csa8-report/) · [Open the PDF](https://muallim718.github.io/csa8-report/report.pdf)
 
-The paper compares two-stage and five-stage register placement. Pages 2 and 3 pair each schematic with its register table. Pages 4 and 5 show the transistor and transmission-gate circuits. Page 6 covers the assigned input pattern, decimal results and schematic power. Page 7 compares schematic and post-layout timing and presents the conclusions. Both diagrams use transmission-gate full adders and rising-edge TSPC registers with active-high asynchronous reset.
+The report compares two- and five-stage implementations of the same 8-bit carry-select adder at 1.1 V and 25 °C.
 
-## Update measurements
+- Pages 2–3 show the post-layout limiting paths in red.
+- Pages 4–5 show the flip-flop, full adder and multiplexer.
+- Page 6 compares frequency, power and the decimal sums.
+- Appendices A–C document the samples, power integration and frequency sweeps. Appendices D–F trace individual post-layout transitions. Appendix G compares the layouts.
 
-Edit [measurements.tex](report/measurements.tex) to replace the `[X]` fields. Use GHz for frequency and mW for average power at 4 GHz over 0–50 ns. Keep the ten assigned time marks. Enter the unsigned decimal inputs and visible sum at each assigned time. Record the expected sum, then the read time, schematic sum and post-layout sum for each pipeline. Use the second rising edge after capture for two stages and the fifth for five. Read each output after settling and before the next edge. Preserve the ninth result bit. Enter delays in ps from the same path, supply, corner and load. The two diagrams and register tables show the launch and capture banks for each interval.
+## Measurements
+
+[Measurement values](report/measurements.tex) and [appendix tables](report/evidence.tex) correspond to 196 additions. The power window is 0–50 ns. Frequency limits use a 0.55 V decision threshold, 25 ps input transitions and 5 fF per output. Each reported boundary is specific to the tested sequence and models.
 
 ## Publish changes
 
-Each push to `main` rebuilds the diagrams and PDF and publishes the result to the same Pages address. The [build history](https://github.com/Muallim718/csa8-report/actions) shows whether the change went live. A contributor without write access can submit a pull request. The report contains no simulation waveforms.
+Each push to `main` rebuilds the diagrams and PDF and publishes the result to the same Pages address. The [build history](https://github.com/Muallim718/csa8-report/actions) shows whether the change went live. A contributor without write access can submit a pull request.
 
 ## Build locally
 
