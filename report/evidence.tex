@@ -1,5 +1,5 @@
 \newpage\noindent{\scshape Appendix A}\par\medskip\noindent{\Large Decimal samples at 4 GHz}\par\bigskip
-\noindent The first pair after reset enters at 1.1375\,ns. Each row in A1 follows one pair through both pipelines. We read the outputs 249\,ps after the respective capture edges, so the two read times differ by three cycles.\par\bigskip\noindent\textbf{A1. Sampling times for Table IV (ns)}\par\medskip
+\noindent The first pair after reset enters at 1.1375\,ns. Each row in A1 follows one pair through both pipelines. We read the outputs 249\,ps after the respective capture edges, so the two read times differ by three cycles.\par\bigskip\noindent\textbf{A1. Sampling times for Table~\ref{tab:check} (ns)}\par\medskip
 {\centering\small\renewcommand{\arraystretch}{1.45}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}\toprule Time & Cycle & Launch & $A$ & $B$ & Two-stage read & Five-stage read\\
 \midrule 5 & 16 & 4.8875 & 56 & 144 & 5.6365 & 6.3865\\
 11 & 40 & 10.8875 & 161 & 2 & 11.6365 & 12.3865\\
@@ -92,7 +92,7 @@ Two-stage PEX & 3.075 & 325.203 & 196 & 3.076 & 1\\
 Five-stage schematic & 19.504 & 51.272 & 196 & 19.505 & 1\\
 Five-stage PEX & 5.498 & 181.884 & 196 & 5.499 & 1\\
 \bottomrule\end{tabular*}\par}
-\medskip\noindent Tables I and V use the original HSPICE sweep with a 1\,ps print step and automatic internal time steps. The 1\,MHz spacing describes the test grid. Some borderline results changed with a smaller time step, so we report estimates for this sequence.\par\bigskip\noindent\textbf{C3. First incorrect addition at the higher frequency}\par\medskip
+\medskip\noindent Table~\ref{tab:verify} uses the original HSPICE sweep with a 1\,ps print step and automatic internal time steps. The 1\,MHz spacing describes the test grid. Some borderline results changed with a smaller time step, so we report estimates for this sequence.\par\bigskip\noindent\textbf{C3. First incorrect addition at the higher frequency}\par\medskip
 {\centering\small\renewcommand{\arraystretch}{1.45}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule Design & Cycle & Read (ns) & $A$ & $B$ & Pass SUM & Fail SUM & Bit\\
 \midrule Two-stage schematic & 147 & 12.446693 & 125 & 178 & 303 & 319 & $S_4$\\
 Two-stage PEX & 99 & 34.309286 & 189 & 128 & 317 & 381 & $S_6$\\

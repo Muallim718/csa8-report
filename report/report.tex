@@ -45,23 +45,19 @@ A carry-select adder begins computing the upper sum before the carry from the lo
 
 \section{Carry Select Adder Design}
 \subsection{Block Level Architecture}
-On each rising clock edge, $\ri$ samples $A[7{:}0]$, $B[7{:}0]$ and $\ci$. The output register $\ro$ captures the corresponding nine-bit sum after two or five cycles,
+The carry out of bit 3 becomes the carry into bit 4. Both pipelines use the three 4-bit ripple-carry adders (RCAs) in Fig.~\ref{fig:block} to compute the two possible upper sums while the lower adder determines that carry. The nine-bit result is
 \begin{equation}
  \{\co,S[7{:}0]\}=A[7{:}0]+B[7{:}0]+\ci.
 \end{equation}
-Both pipelines use the three 4-bit ripple-carry adders in Fig.~\ref{fig:block}. The lower adder produces $S[3{:}0]$ and $C_4$. In parallel, the two upper adders evaluate bits 7 through 4 for $C_4=0$ and $C_4=1$.
-
 \newpage
-In the two-stage pipeline, a change in $C_2$ can pass through two full adders and a selector in one cycle (Fig.~\ref{fig:two}). The five-stage design registers each carry and gives selection a separate cycle (Fig.~\ref{fig:five}). Above 4\,GHz, the five-stage layout first failed on the bit-6 path from $R_2$ to $R_3$. Appendices E and F trace both paths.
-\par\medskip
 \noindent\input{overview}\par
-\figcap{The lower carry selects one of two precomputed five-bit results.\label{fig:block}}
+\figcap{The three adders operate in parallel. The single MUX symbol represents five 2-to-1 multiplexers controlled by $C_4$.\label{fig:block}}
 \medskip
-The lower adder computes
+The lower adder produces the four least significant sum bits and the carry into bit~4,
 \begin{equation}
  \{C_4,S[3{:}0]\}=A[3{:}0]+B[3{:}0]+\ci.
 \end{equation}
-The carry $C_4$ selects all five upper outputs together.
+Both upper adders receive $A[7{:}4]$ and $B[7{:}4]$. One assumes a carry-in of zero and the other a carry-in of one. Each produces four sum bits and a carry-out of its own. All five multiplexers share $C_4$ as their select signal, so $S[7{:}4]$ and $\co$ always come from the same adder.
 {\small
 \begin{equation}
 \{\co,S[7{:}4]\}=\begin{cases}
@@ -69,27 +65,24 @@ A[7{:}4]+B[7{:}4], & C_4=0,\\
 A[7{:}4]+B[7{:}4]+1, & C_4=1.
 \end{cases}
 \end{equation}}
-In the circuit diagrams, the second subscript in $S_{i,0}$ and $S_{i,1}$ identifies the assumed $C_4$. Each branch produces its own carry, $C_{8,0}$ or $C_{8,1}$. Either carry can be zero or one. The value of $C_4$ determines which carry becomes $\co$.
+The second subscript in $S_{i,0}$ and $S_{i,1}$ identifies the assumed value of $C_4$. The same notation applies to the two possible carry-outs, $C_{8,0}$ and $C_{8,1}$. Either can be zero or one, depending on the upper operand bits.
+
+On rising edge $n$, the input register $\ri$ samples both operands and $\ci$. Each intermediate register stores the partial sums and carries alongside the operand bits still needed for that addition. This keeps each pair together as $\ri$ accepts the next pair one cycle later.
 
 \medskip
-\tabcap{Register placement and shortest passing periods\label{tab:org}}
-{\tstart\setlength{\tabcolsep}{1.5pt}\renewcommand{\arraystretch}{1.18}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcccc@{}}\toprule
-&\multicolumn{2}{c}{\textbf{Two stages}}&\multicolumn{2}{c}{\textbf{Five stages}}\\
-\cmidrule(lr){2-3}\cmidrule(l){4-5}
-Parameter & Schematic & Post-layout & Schematic & Post-layout\\\midrule
-Full adders &\multicolumn{2}{c}{12}&\multicolumn{2}{c}{12}\\
-1-bit selectors &\multicolumn{2}{c}{5}&\multicolumn{2}{c}{5}\\
-Register banks &\multicolumn{2}{c}{3}&\multicolumn{2}{c}{6}\\
-Flip-flops &\multicolumn{2}{c}{43}&\multicolumn{2}{c}{92}\\
-Latency (cycles) &\multicolumn{2}{c}{2}&\multicolumn{2}{c}{5}\\
-Latency at 4\,GHz (ns) &\multicolumn{2}{c}{0.50}&\multicolumn{2}{c}{1.25}\\
-\midrule
-Shortest passing period (ps) & 81.02 & 325.20 & 51.27 & 181.88\\
+\tabcap{Register placement and pipeline latency\label{tab:org}}
+{\centering\normalsize\setlength{\tabcolsep}{2pt}\renewcommand{\arraystretch}{1.20}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcc@{}}\toprule
+&\textbf{Two stages}&\textbf{Five stages}\\\midrule
+Full adders & 12 & 12\\
+2-to-1 multiplexers & 5 & 5\\
+Intermediate registers & $\rmid$ & $R_1$ through $R_4$\\
+Total flip-flops & 43 & 92\\
+Output capture edge & $n+2$ & $n+5$\\
 \bottomrule
 \end{tabular*}\par}
 \medskip
-\noindent At 4\,GHz, the extra stages delay the first sum by 750\,ps while preserving the 250\,ps interval between input pairs. Table~\ref{tab:org} gives the shortest periods that passed the full sequence in the frequency sweep (Appendix C).
+\noindent At 4\,GHz, each stage has 250\,ps between rising edges. The register placement in Table~\ref{tab:org} determines how far a carry must propagate within that interval.
 \onecolumn
 \input{two}
 \newpage

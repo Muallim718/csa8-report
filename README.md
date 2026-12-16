@@ -32,4 +32,4 @@ Each push to `main` rebuilds the diagrams and PDF and publishes the result to th
 
 ## Build locally
 
-Run `make` from this directory with GNU Make, Python 3, ReportLab and pdfLaTeX installed. The workflow lists the TeX Live packages. The output is `site/report.pdf`. The source for the two-stage drawing is [art.py](report/art.py), and the five-stage drawing is [pipe5.tex](report/pipe5.tex).
+Run `make` from this directory with GNU Make, Python 3, ReportLab and pdfLaTeX installed. The workflow lists the TeX Live packages. The output is `site/report.pdf`. [art.py](report/art.py) draws both pipelines at their final page width.

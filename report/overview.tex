@@ -1,7 +1,7 @@
 \resizebox{\linewidth}{!}{%
-\begin{tikzpicture}[x=1pt,y=-1pt,>=Latex,font=\small,every node/.style={inner sep=1pt},box/.style={draw,line width=.60pt,minimum width=72pt,minimum height=29pt,align=center},w/.style={-Latex,line width=.6pt}]
+\begin{tikzpicture}[x=1pt,y=-1pt,>=Latex,font=\fontsize{11.6}{13}\selectfont,every node/.style={inner sep=1pt},box/.style={draw,line width=.60pt,minimum width=76pt,minimum height=34pt,align=center},w/.style={-Latex,line width=.6pt}]
 \foreach \y/\cin in {21/0,67/1}{
-  \node[box] (u\cin) at (126,\y) {4-bit RCA\\[-1pt]Carry in $\cin$};
+  \node[box] (u\cin) at (126,\y) {4-bit RCA\\[-1pt]$C_4=\cin$};
   \node[anchor=east] at (72,\y) {$A[7{:}4],\, B[7{:}4]$};
   \draw[w] (74,\y)--(u\cin.west);
   \draw[w] (u\cin.east)--(213,\y);
@@ -16,8 +16,8 @@
 \node[box] (l) at (126,117) {4-bit RCA\\[-1pt]$C_{\rm in}$};
 \node[anchor=east] at (72,117) {$A[3{:}0],\, B[3{:}0]$};
 \draw[w] (74,117)--(l.west);
-\draw[w] (162,110)--(232,110)--(232,76);
+\draw[w] (164,110)--(232,110)--(232,76);
 \node at (197,102) {$C_4$};
-\draw[w] (162,124)--(272,124);
+\draw[w] (164,124)--(272,124);
 \node[anchor=west] at (274,124) {$S[3{:}0]$};
 \end{tikzpicture}}
