@@ -1,6 +1,6 @@
 \section{Simulation Results}
 \renewcommand{\tabspace}{\par\vspace{2pt plus 1fill}}
-\cols{We ran each schematic and its layout after parasitic extraction (PEX) in HSPICE at 1.1\,V and 25$^\circ$C. The 4\,GHz test used the assigned inputs (Appendix C), 25\,ps rise and fall times and a 5\,fF load on each output~\cite{brief}. We held $\ci$ low and asserted reset for the first 1\,ns.}{
+\cols{We ran each schematic and its layout after parasitic extraction (PEX) in HSPICE at 1.1\,V and 25$^\circ$C. The 4\,GHz test used the assigned inputs (Appendix C), 25\,ps rise and fall times and a 5\,fF load on each output. We held $\ci$ low and asserted reset for the first 1\,ns.}{
 Of the 200 rising edges in 50\,ns, 196 occurred after reset. Both schematics and the five-stage layout returned all 196 sums correctly. The two-stage layout missed 38 sums, including two of the ten in Table~\ref{tab:check}.}
 \medskip\noindent In Figs.~\ref{fig:wave5}--\ref{fig:wave49}, the orange ticks mark the operands on the last rising edge before each assigned time and the corresponding sum. The output register captures that sum two or five cycles later. We read it 1\,ps before the next rising edge, allowing the same 249\,ps for the outputs to settle in both designs.
 
