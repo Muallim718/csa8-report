@@ -1,0 +1,63 @@
+% The block diagram and all annotations sit outside the WaveView screen capture.
+\definecolor{pathred}{HTML}{B4101C}
+\newcommand{\pathgate}[3]{%
+\node[draw,line width=.7pt,minimum width=63pt,minimum height=24pt,
+      inner sep=0pt,font=\normalsize] at (#1,14) {#2};
+\node[font=\small] at (#1,37) {#3};}
+\newcommand{\pathnet}[3]{%
+\draw[-{Latex[length=5pt,width=4pt]},pathred,line width=1.15pt]
+   (#1+31.5,14) -- (#2-31.5,14)
+   node[pos=.5,above=2.6pt,inner sep=0pt] {$\boldsymbol{#3}$};}
+\newcommand{\routemap}[1]{%
+\noindent\makebox[\linewidth][c]{\begin{tikzpicture}[x=1pt,y=-1pt,font=\small,inner sep=0pt]
+\ifnum#1=2
+ \pathgate{33}{$\rmid$}{44.37\,ps}
+ \pathgate{145}{$\mathrm{FA}_2$}{82.46\,ps}
+ \pathgate{257}{$\mathrm{FA}_3$}{116.93\,ps}
+ \pathgate{369}{$\mathrm{MUX}_6$}{58.95\,ps}
+ \pathgate{481}{$\ro$}{Capture}
+ \pathnet{33}{145}{C_2}\pathnet{145}{257}{C_3}
+ \pathnet{257}{369}{C_4}\pathnet{369}{481}{S_6}
+\else
+ \pathgate{33}{$R_2$}{92.90\,ps}
+ \pathgate{257}{$\mathrm{FA}_{6,0}$}{72.82\,ps}
+ \pathgate{481}{$R_3$}{Capture}
+ \pathnet{33}{257}{C_{6,0}}\pathnet{257}{481}{S_{6,0}}
+\fi
+\end{tikzpicture}}\par}
+\newcommand{\edgetag}[2]{%
+  \node at (#1,-15) {#2};
+  \fill (#1-3,-6) -- (#1+3,-6) -- (#1,0) -- cycle;}
+\newcommand{\nativewindow}[7]{%
+% #1 stages, #2 MHz, #3 frequency, #4 launch x, #5 capture x, #6 read x, #7 result.
+% Each source is an unmodified 1040 x 420 WaveView capture. Keep the complete
+% digital trace area and its native scale. The label column uses paper notation.
+\noindent\makebox[\linewidth][c]{\resizebox{.995\linewidth}{!}{%
+\begin{tikzpicture}[x=1pt,y=-1pt,inner sep=0pt,font=\fontsize{13}{15}\selectfont]
+\path[use as bounding box] (84,-24) rectangle (781,190);
+\begin{scope}
+ \clip (178,2) rectangle (781,190);
+ \node[anchor=north west] at (-257,-164) {\includegraphics[width=1040pt,height=420pt]{waves/limit#2.png}};
+\end{scope}
+\node[anchor=east] at (169,-15) {\textbf{#3\,GHz}};
+\edgetag{#4}{Launch}
+\edgetag{#5}{Capture}
+\ifnum#1=2
+ \edgetag{#6}{Read $S_6=#7$}
+ \foreach \y/\sig in {34/{$\rmid$ CLK},58/{$C_2$ at $Q$},82/{$C_3$},106/{$C_4$},130/{$S_6$ at $D$},154/{$\ro$ CLK},178/{$S_6$ at $Q$}}
+   \node[anchor=east] at (169,\y) {\sig};
+\else
+ \edgetag{#6}{$R_4$ samples $#7$}
+ \foreach \y/\sig in {34/{$R_2$ CLK},58/{$C_{6,0}$ at $Q$},82/{$S_{6,0}$ at $D$},106/{$R_3$ CLK},130/{$S_{6,0}$ at $Q$},154/{$R_4$ CLK},178/{$R_4$ output}}
+   \node[anchor=east] at (169,\y) {\sig};
+\fi
+\end{tikzpicture}}}\par}
+\newcommand{\capturelink}[2]{\href{https://github.com/Muallim718/csa8-report/blob/main/report/waves/limit#1.png}{\underline{#2\,GHz}}}
+\newcommand{\delaytable}[3]{%
+\tabcap{#1}
+{\centering\small\renewcommand{\arraystretch}{1.34}
+\setlength{\tabcolsep}{0pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrr@{}}\toprule
+Clock (GHz)& CLK to $Q$ (ps)& $Q$ to $D$ (ps)& $D$ arrives (ps)& Capture (ps)& Lead (ps)& $S_6$& SUM\\
+\midrule #2\\ #3\\\bottomrule
+\end{tabular*}\par}}

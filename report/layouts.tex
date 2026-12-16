@@ -1,29 +1,49 @@
-\noindent Both layouts use the same 13-transistor TSPC flip-flop, 34-transistor transmission-gate adder and six-transistor selector. The drawings share a common scale and the FreePDK45 layer colors.
+% The two GDSII exports use 10 bp per micrometre, scaled together at 2.9 pt/um.
+\newcommand{\floorplan}[6]{%
+\noindent\makebox[\linewidth][c]{%
+\begin{tikzpicture}[x=1pt,y=-1pt,inner sep=0pt,font=\small]
+\node[anchor=north west] at (0,0) {\includegraphics[width=#2pt]{#1-layout}};
+\draw[black!60,line width=.4pt] (0,-3)--(0,-20) (#2,-3)--(#2,-20);
+\draw[{Latex[length=4pt]}-{Latex[length=4pt]},line width=.5pt]
+   (0,-12)--(#2,-12) node[midway,fill=white,inner xsep=4pt] {#4\,$\mu$m};
+\ifnum#6=2
+ \draw[black!60,line width=.4pt] (-3,0)--(-20,0) (-3,#3)--(-20,#3);
+ \draw[{Latex[length=4pt]}-{Latex[length=4pt]},line width=.5pt]
+    (-12,0)--(-12,#3) node[midway,fill=white,rotate=90,inner xsep=4pt] {#5\,$\mu$m};
+\else
+ \draw[black!60,line width=.4pt] (#2+3,0)--(#2+20,0) (#2+3,#3)--(#2+20,#3);
+ \draw[{Latex[length=4pt]}-{Latex[length=4pt]},line width=.5pt]
+    (#2+12,0)--(#2+12,#3) node[midway,fill=white,rotate=90,inner xsep=4pt] {#5\,$\mu$m};
+\fi
+\end{tikzpicture}}\par}
+\cols{Both pipelines use the same 13-transistor TSPC flip-flop, 34-transistor full adder and six-transistor multiplexer. Both layouts appear at the same scale in the original FreePDK45 layer colors.}{
+The width and height span the outermost physical shapes in the GDSII file, including the routing. The measurements exclude text labels and use a scale of 0.0005\,$\mu$m per database unit.}
 \tabspace
 \noindent\begin{minipage}[t]{.505\linewidth}\vspace{0pt}
-\pic{two-layout}
-\figcap{Two-stage layout.}
+\centerline{\large\itshape Two-stage pipeline}\par\medskip
+\floorplan{two}{239.54}{341.562}{82.60}{117.78}{2}
+\figcap{Two-stage layout. The widely spaced rows leave long vertical connections between the register banks and the adders.\label{fig:layout2}}
 \end{minipage}\hfill
-\begin{minipage}[t]{.467\linewidth}\vspace{0pt}
-\pic{five-layout}
-\figcap{Five-stage layout. AI-generated and optimized by OpenAI Codex.}
-\bigskip
-\noindent\textbf{Layout dimensions}\par\medskip
-{\tstart\renewcommand{\arraystretch}{1.45}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
-Dimension & Two stages & Five stages\\\midrule
-Width ($\mu$m)&82.60&76.38\\
-Height ($\mu$m)&117.78&62.82\\
-Area ($\mu$m$^2$)&9,728.63&4,798.19\\\bottomrule
-\end{tabular*}\par}
-\medskip
-\noindent The five-stage layout is 54.96\,$\mu$m shorter and 6.22\,$\mu$m narrower. Its bounding rectangle occupies 50.68\% less area.
+\begin{minipage}[t]{.47\linewidth}\vspace{0pt}
+\centerline{\large\itshape Five-stage pipeline}\par\medskip
+\floorplan{five}{221.502}{182.178}{76.38}{62.82}{5}
+\figcap{Five-stage layout, AI-generated and optimized by OpenAI Codex.\label{fig:layout5}}
+\par\bigskip
+\noindent\textit{Effect of placement}\par\smallskip
+\noindent The five-stage layout packs the cells into closely spaced rows on either side of a central routing channel. Its width decreases by 6.22\,$\mu$m, while its height decreases by 54.96\,$\mu$m.
+\par\medskip
+\noindent Although the additional stages require 49 more flip-flops, the five-stage layout occupies less than half the area of the two-stage layout.
 \end{minipage}
 \tabspace
-\noindent\textbf{GDSII measurement bounds}\par\medskip
-\noindent The smallest rectangle enclosing all physical layers includes the outermost routing and excludes text labels. Each database unit is 0.0005\,$\mu$m.
+\tabcap{Dimensions and area of the extracted layouts\label{tab:bounds}}
+{\centering\normalsize\renewcommand{\arraystretch}{1.45}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
+Pipeline & Flip-flops & Width ($\mu$m) & Height ($\mu$m) & Area ($\mu$m$^2$)\\\midrule
+Two stages & 43 & 82.60 & 117.78 & 9,728.63\\
+Five stages & 92 & 76.38 & 62.82 & 4,798.19\\\bottomrule
+\end{tabular*}\par}
 \par\medskip
-{\centering\small\renewcommand{\arraystretch}{1.45}\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}\toprule Pipeline & $x_{\min}$ & $x_{\max}$ & $y_{\min}$ & $y_{\max}$ & Width (units) & Height (units)\\
-\midrule Two stages & 0 & 165200 & $-6900$ & 228660 & 165200 & 235560\\
-Five stages & 200 & 152960 & 0 & 125640 & 152760 & 125640\\
-\bottomrule\end{tabular*}\par}
+\noindent The five-stage design combines deeper pipelining with a different placement and routing strategy. The measured area reduction relative to the two-stage layout is
+\[
+ \frac{9{,}728.63-4{,}798.19}{9{,}728.63}\times 100\%=\mathbf{50.68\%}.
+\]

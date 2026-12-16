@@ -1,4 +1,4 @@
-"""Recompute the one-sided setup and hold boundaries in Appendix H."""
+"""Recompute the one-sided setup and hold boundaries from the receiver sweeps."""
 import csv
 from collections import defaultdict
 from pathlib import Path
@@ -10,7 +10,7 @@ def verify_timing():
         for row in csv.DictReader(src):
             tables[row["stages"], row["view"], row["D_pulse"]].append(row)
 
-    # Appendix H1, in ps. Each tuple is reference tCQ, setup, hold.
+    # Each tuple gives reference tCQ, setup and hold in ps.
     expected = {
         ("2", "schematic", "010"): (15.95, 0.00, -4.00),
         ("2", "schematic", "101"): (20.21, 11.00, 9.00),

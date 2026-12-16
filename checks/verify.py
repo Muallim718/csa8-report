@@ -10,7 +10,7 @@ with Path(__file__).with_name("cycles.csv").open() as stream:
 
 if not __debug__:
     raise RuntimeError("Run without -O so checks are enabled.")
-# Table III and Appendices A and C. Each tuple gives wrong words, wrong bits, first error.
+# Table III and Appendix A. Each tuple gives wrong words, wrong bits, first error.
 passing = (0, 0, None)
 targets = {
     (2, "schematic", 4000): passing, (5, "schematic", 4000): passing,
@@ -41,13 +41,13 @@ for (depth, view, mhz), rows in sorted(runs.items()):
         wrong_bits = [i for i in range(9) if diff & (1 << i)]
         for i in wrong_bits:
             bit_counts[i] += 1
-        # Appendix E compares cycle 99 at three frequencies.
+        # Check the two-stage transition in Appendix A and the same inputs at 4 GHz.
         if (depth, view, cycle) == (2, "PEX", 99):
             assert wrong_bits == {3075: [], 3076: [6], 4000: [4, 5, 6]}[mhz]
         if diff:
             errors.append((cycle, diff.bit_count()))
     if (depth, view, mhz) == (2, "PEX", 4000):
-        assert bit_counts[::-1] == [6, 5, 8, 7, 11, 5, 8, 0, 0]  # Appendix B4
+        assert bit_counts[::-1] == [6, 5, 8, 7, 11, 5, 8, 0, 0]  # From carry-out to bit 0.
     outcome = len(errors), sum(n for _, n in errors), errors[0][0] if errors else None
     assert outcome == targets[depth, view, mhz], (depth, view, mhz, outcome)
     print(depth, view, mhz, "MHz | wrong sums", len(errors),

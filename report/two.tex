@@ -4,7 +4,7 @@
 For an input pair sampled at edge $n$, the first stage computes bits 0 and 1 and both versions of bits 4 and 5. At $n+1$, $\rmid$ stores the six sum bits, three carries and the operand bits for positions 2, 3, 6 and 7 (Table~\ref{tab:two}).}{
 Both stages have two carry steps, but the second must also select the upper result before $\ro$ captures the sum at $n+2$. When bits 2 and 3 both propagate a carry, the multiplexers must wait for a change in $C_2$ to reach $C_4$.
 
-The 250\,ps clock period must cover the clock-to-$Q$ delay of $\rmid$, the logic and wiring delay, and the setup time of $\ro$. After layout, the two carry steps and selection alone exceeded 250\,ps on the path to $S_6$ (Appendix E).}
+The 250\,ps clock period must cover the clock-to-$Q$ delay of $\rmid$, the logic and wiring delay, and the setup time of $\ro$. After layout, the two carry steps and selection alone exceeded 250\,ps on the path to $S_6$ (Fig.~\ref{fig:limit2}).}
 \tabspace
 \pic{pipe2}
 \figcap{Two-stage post-layout critical path (red). A change in $C_2$ propagates through bits 2 and 3 before $C_4$ selects the $S_6$ input to $\ro$.\label{fig:two}}
