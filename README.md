@@ -7,9 +7,9 @@ Muallim Cekic and Jefferson Panora · ESE 555 · Stony Brook University
 The report compares two- and five-stage implementations of the same 8-bit carry-select adder at 1.1 V and 25 °C.
 
 - Pages 2–3 show the post-layout limiting paths in red.
-- Pages 4–5 show the flip-flop, full adder and multiplexer.
-- Pages 6–9 compare decimal inputs and sums for all ten assigned times in Cadence ViVA and Synopsys Custom WaveView.
-- Page 10 compares frequency, average power and errors across the 196 additions.
+- Page 4 shows the flip-flop, full adder and multiplexer.
+- Pages 5–8 compare decimal inputs and sums for all ten assigned times in Cadence ViVA and Synopsys Custom WaveView.
+- Page 9 compares frequency, average power and errors across the 196 additions.
 - Appendices A–C document the samples, power integration and frequency sweeps. Appendices D–F trace individual post-layout transitions. Appendix G compares the layouts. Appendix H gives setup, hold and clock-to-Q measurements at the receiving registers.
 
 ## Measurements

@@ -1,8 +1,6 @@
 \subsection{Flip-Flop}
-\cols{Both pipelines use the rising-edge flip-flop in Fig.~\ref{fig:tspc}. We adapted the CMOS true single-phase clock (TSPC) circuit in~\cite[Fig.~2]{tspc} by keeping the asynchronous reset and removing the set path.}{
-With reset inactive and the clock low, $Y$ follows $\overline D$ and $Z$ charges high. At the rising edge, $Y$ determines whether $Z$ discharges. The output inverter restores the sampled value of $D$. Reset pulls $Z$ low, clearing $Q$ independently of the clock.}
-\bigskip
-\pic{tspc}
-\figcap{The 13-transistor TSPC flip-flop during sampling, reset and subsequent changes at $D$.\label{fig:tspc}}
+\cols{With 250\,ps per stage, we chose a true single-phase clock (TSPC) flip-flop to keep setup time and clock-to-$Q$ delay short (Appendix H). We kept the asynchronous reset and removed the set path from the CMOS circuit in~\cite[Fig.~2]{tspc}, leaving the 13 transistors shown in Fig.~\ref{fig:tspc}.}{
+Storing charge on internal nodes saves the transistors a feedback loop would require. Without feedback or a separate refresh circuit, leakage can erase the stored value if the clock stops. We accepted this tradeoff because our 4\,GHz clock runs continuously, with only 125\,ps per phase.}
 \medskip
-\noindent Figure~\ref{fig:tspc} shows why a change at $D$ after the hold interval leaves $Q$ unchanged. If the flip-flop captured a one, $Y$ cannot recharge while the clock is high. If it captured a zero, $Z$ has already discharged and cannot recharge until the clock falls. Appendix H gives the measured timing limits for both transitions.
+\pic[.86]{tspc}
+\figcap{With RST and CLK low, $Y=\overline D$ and $Z$ charges high. On the rising edge, $Z$ discharges only for $D=0$, so $Q$ takes the sampled value of $D$. Neither $Y$ nor $Z$ can recharge until CLK falls. Asserting RST pulls $Z$ low and clears $Q$ at either clock level.\label{fig:tspc}}
