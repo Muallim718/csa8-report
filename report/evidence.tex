@@ -125,7 +125,7 @@ $C_1\to C_2$ & 2891.23 & 2943.85 & 3016.05 & 3141.21 & 72.19 & 125.16\\
 
 \noindent\textbf{Cycle 99 \quad $63+129\ \to\ 189+128$ \quad $S_6$ must fall.}
 \par\medskip
-\noindent The lower two bits change from $3+1$ to $1+0$, so $C_2$ falls. Bits 2 and 3 both have $A_i=1$ and $B_i=0$, which propagates the falling carry to $C_4$. The mux inputs are already stable at $S_{6,0}=0$ and $S_{6,1}=1$. At 3.076\,GHz, cycle 99 returns 381 instead of 317 ($S_6$). At 4\,GHz the same pair returns 333 ($S_4$, Appendix A). The failing bit changes with frequency.
+\noindent The lower two bits change from $3+1$ to $1+0$, so $C_2$ falls. Bits 2 and 3 both have $A_i=1$ and $B_i=0$, which propagates the falling carry to $C_4$. The mux inputs are already stable at $S_{6,0}=0$ and $S_{6,1}=1$. At 3.076\,GHz, cycle 99 returns 381 instead of 317 ($S_6$). At 4\,GHz, the same pair returns 333. Relative to 317, $S_6$ is high and both $S_5$ and $S_4$ are low (Appendix A).
 \bigskip
 \pic[.88]{timing2}
 \figcap{$C_2$ to $S_6$ at 3.076\,GHz (red). Gray shows $S_6$ at 3.075\,GHz. Threshold 0.55\,V.}

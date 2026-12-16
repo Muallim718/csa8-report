@@ -25,6 +25,7 @@ reference = runs[2, "schematic", 4000]
 for (depth, view, mhz), rows in sorted(runs.items()):
     assert len(rows) == 196
     errors = []
+    bit_counts = [0] * 9
     for cycle, (r, ref) in enumerate(zip(rows, reference), 1):
         assert int(r["cycle"]) == cycle
         assert (r["A"], r["B"]) == (ref["A"], ref["B"])
@@ -37,8 +38,16 @@ for (depth, view, mhz), rows in sorted(runs.items()):
         nominal = float(r["launch_ns"]) + (depth + 1)*1000/mhz - 0.001
         assert abs(float(r["read_ns"]) - nominal) < 0.00005, (mhz, cycle)
         diff = (int(r["A"]) + int(r["B"])) ^ int(r["SUM"])
+        wrong_bits = [i for i in range(9) if diff & (1 << i)]
+        for i in wrong_bits:
+            bit_counts[i] += 1
+        # Appendix E compares cycle 99 at three frequencies.
+        if (depth, view, cycle) == (2, "PEX", 99):
+            assert wrong_bits == {3075: [], 3076: [6], 4000: [4, 5, 6]}[mhz]
         if diff:
             errors.append((cycle, diff.bit_count()))
+    if (depth, view, mhz) == (2, "PEX", 4000):
+        assert bit_counts[::-1] == [6, 5, 8, 7, 11, 5, 8, 0, 0]  # Appendix B4
     outcome = len(errors), sum(n for _, n in errors), errors[0][0] if errors else None
     assert outcome == targets[depth, view, mhz], (depth, view, mhz, outcome)
     print(depth, view, mhz, "MHz | wrong sums", len(errors),
