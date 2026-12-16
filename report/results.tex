@@ -1,6 +1,9 @@
 \section{Simulation Results}
 \renewcommand{\tabspace}{\par\vspace{2pt plus 1fill}}
-\subsection{Test Conditions and Average Power}
+\noindent Figures~\ref{fig:wave5}--\ref{fig:wave49} show the ten input pairs in Table~\ref{tab:check}. We sampled $A$ and $B$ on the last rising edge before each assigned time. At 4\,GHz, the output register captures the sum 0.50\,ns later for two stages and 1.25\,ns later for five. We read each sum 1\,ps before the following rising edge.
+
+\input{windows}
+\newpage
 \cols{At 1.1\,V and 25$^\circ$C, the nominal FreePDK45 simulations use a 4\,GHz clock, 25\,ps transitions and 5\,fF per output~\cite{brief}. Reset is active for 1\,ns and $\ci=0$. The operand pattern is given in Appendix C.}{
 Average power covers the first 50\,ns of the 55\,ns transient. Current is positive into the supply terminal.
 \begin{equation}
@@ -8,24 +11,10 @@ Average power covers the first 50\,ns of the 55\,ns transient. Current is positi
 \end{equation}
 }
 \tabspace
-\subsection{Decimal Verification}
-\noindent We converted the HSPICE traces to unsigned decimal at 0.55\,V with $S_0$ as the least significant bit and $\co$ as the most significant bit. Input pairs sampled at edge $n$ correspond to sums captured at $n+2$ and $n+5$.
-\smallskip
-\tabcap{Unsigned decimal inputs and corresponding nine-bit sums at 4\,GHz (Appendix A)\label{tab:check}}
-{\tstart\renewcommand{\arraystretch}{1.13}
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}rrrrrrr@{}}\toprule
-\multicolumn{3}{c}{\textbf{Inputs}}&\multicolumn{2}{c}{\textbf{Two-stage SUM}}&\multicolumn{2}{c}{\textbf{Five-stage SUM}}\\
-\cmidrule(r){1-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
-Time (ns)&$A$&$B$&Schematic&Post-layout&Schematic&Post-layout\\\midrule
-\decimalRows
-\bottomrule
-\end{tabular*}\par}
+\noindent For the frequency sweep, we scaled the input periods, delays and reset duration with the clock to preserve the same 196 additions. Table~\ref{tab:verify} reports the highest tested frequency with no incorrect sums. The power and error counts use the original 4\,GHz stimulus.
 \tabspace
-\subsection{Performance and Functional Verification}
-\noindent The highest passing frequency requires all 196 additions to be correct. Power and error counts are measured at 4\,GHz.
-\smallskip
 \tabcap{Frequency sweep and 4\,GHz checks (Appendices B and C)\label{tab:verify}}
-{\tstart\renewcommand{\arraystretch}{1.13}
+{\tstart\renewcommand{\arraystretch}{1.6}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
 &\multicolumn{2}{c}{\textbf{Two stages}}&\multicolumn{2}{c}{\textbf{Five stages}}\\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}

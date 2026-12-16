@@ -8,7 +8,8 @@ The report compares two- and five-stage implementations of the same 8-bit carry-
 
 - Pages 2–3 show the post-layout limiting paths in red.
 - Pages 4–5 show the flip-flop, full adder and multiplexer.
-- Page 6 compares frequency, power and the decimal sums.
+- Pages 6–9 compare decimal inputs and sums for all ten assigned times in Cadence ViVA and Synopsys Custom WaveView.
+- Page 10 compares frequency, average power and errors across the 196 additions.
 - Appendices A–C document the samples, power integration and frequency sweeps. Appendices D–F trace individual post-layout transitions. Appendix G compares the layouts.
 
 ## Measurements

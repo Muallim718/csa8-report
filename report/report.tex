@@ -35,7 +35,7 @@ ESE 555 --- Advanced VLSI Systems Design, Fall 2026}}
 \thispagestyle{plain}
 \raggedbottom
 \begin{abstract}
-We designed an 8-bit carry-select adder in FreePDK45 for a 4\,GHz clock and a 5\,fF load per output. The two-stage design places two full adders and a multiplexer in one 250\,ps cycle. The five-stage design separates each carry step and reserves the final cycle for selection. The extracted five-stage adder passed all 196 additions at 5.498\,GHz. At 4\,GHz it drew \pexMW\,mW on average over 50\,ns.
+We compared two pipeline depths for an 8-bit carry-select adder in FreePDK45. Both schematics passed all 196 additions at 4\,GHz. After parasitic extraction, the two-stage adder missed 38 sums. The five-stage layout assigned one cycle to each carry step and one to selection. It passed all 196 additions. At 1.1\,V with 5\,fF per output, the five-stage layout drew \pexMW\,mW at 4\,GHz and passed the same input sequence up to 5.498\,GHz.
 \end{abstract}
 \begin{IEEEkeywords}
 Carry-select adder, pipelining, transmission gates, true single-phase clocking.
@@ -44,7 +44,7 @@ Carry-select adder, pipelining, transmission gates, true single-phase clocking.
 \section{Introduction}
 An 8-bit ripple-carry adder can require eight successive carry evaluations. Carry lookahead shortens this path by computing group carries in parallel, at the cost of additional gates and wiring. Carry select duplicates the upper adder so that the lower carry selects between two upper results~\cite{bedrij}.
 
-The design objective is minimum average power at 4\,GHz~\cite{brief}. Adding registers shortens the carry path but increases the clock load. Both pipelines use the same full adder, multiplexer and flip-flop.
+The design objective is minimum average power at 4\,GHz~\cite{brief}. Adding registers shortens the carry path but increases the clock load. We compare two register placements using the same full adder, multiplexer and flip-flop. The first divides the four carry steps evenly between two cycles. The second assigns one cycle to each step and a fifth to selection.
 
 \section{Carry Select Adder Design}
 \subsection{Block Level Architecture}
@@ -52,11 +52,11 @@ The input register samples $A[7{:}0]$, $B[7{:}0]$ and $\ci$ on the rising edge. 
 \begin{equation}
  \{\co,S[7{:}0]\}=A[7{:}0]+B[7{:}0]+\ci.
 \end{equation}
-The two 4-bit blocks use three ripple-carry adders (RCAs). One adds bits 3 through 0. The other two add bits 7 through 4 with the carry into bit 4 fixed at zero and one, respectively.
+The two 4-bit blocks in Fig.~\ref{fig:block} use three ripple-carry adders (RCAs). One adds bits 3 through 0. The other two add bits 7 through 4 with the carry into bit 4 fixed at zero and one, respectively.
 
 In the two-stage design, $C_4$ drives five select inputs directly. In the five-stage design, a register separates this load from the adder. Both designs accept one input pair per cycle.
 
-In the two-stage layout, $C_2$ propagates through two full adders and the $S_6$ selector. The measured logic and wiring delay alone exceeded the 250\,ps target. Four arithmetic stages separate the four successive carry evaluations. A fifth isolates selection. The limiting five-stage path runs from $C_{6,0}$ in $R_2$ through the bit-6 full adder to $S_{6,0}$ in $R_3$ (Appendices D--F).
+In the two-stage layout, $C_2$ propagates through two full adders and the $S_6$ selector. At 3.076\,GHz, logic and wiring took 258.34\,ps, exceeding the 250\,ps target. Four arithmetic stages separate the four successive carry evaluations. A fifth isolates selection. The limiting five-stage path runs from $C_{6,0}$ in $R_2$ through the bit-6 full adder to $S_{6,0}$ in $R_3$ (Appendices D--F).
 \newpage
 \noindent\input{overview}\par
 \figcap{Linear carry-select adder before register placement.\label{fig:block}}
@@ -92,7 +92,8 @@ Latency (ns) &\multicolumn{2}{c}{0.50}&\multicolumn{2}{c}{1.25}\\
 Shortest passing period (ps) & 81.018 & 325.203 & 51.272 & 181.884\\
 \bottomrule
 \end{tabular*}\par}
-\smallskip
+\medskip
+\noindent Figures~\ref{fig:two} and~\ref{fig:five} show the register placements compared in Table~\ref{tab:org}. At 4\,GHz, the additional registers delay the first sum by 750\,ps. Once the pipeline fills, successive sums arrive 250\,ps apart.
 \onecolumn
 \input{two}
 \newpage

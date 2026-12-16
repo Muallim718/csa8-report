@@ -1,10 +1,18 @@
 \tabspace
 \cols{
 \section{Discussion}
-At 4\,GHz the two-stage layout missed 38 sums. Three stages would still leave two carry steps in one cycle. Four arithmetic stages limit each step to one adder. Registering $C_4$ gives the five selectors a separate cycle (Appendices D--F).
+The two-stage schematic drew the least power and met the 4\,GHz target. After extraction, its highest passing frequency fell to 3.075\,GHz. On the failing path, two carry evaluations took 199.39\,ps and selection added 58.95\,ps (Appendix E). That path exceeded one clock period before including either register.
+
+Dividing four carry steps among three stages still pairs two steps in one cycle. Four stages separate them, but the last adder would share a cycle with selection. We placed the selectors after $R_4$ to give them a full cycle. The first observed failure then moved to the bit-6 sum in stage 3 (Appendix F).
+
+The five-stage layout uses 49 more flip-flops yet occupies less area (Appendix G). Its placement and routing were optimized separately, so the area difference cannot be attributed to pipeline depth alone.
 }{
 \section{Conclusion}
-The five-stage layout passed at 4\,GHz and drew \pexMW\,mW. It uses 49 additional flip-flops. Shorter clock routes could reduce the switching power of the added banks. Appendix G compares the two layouts.
+For schematic operation at 4\,GHz, the two-stage design consumed \twoPowerSch\,mW compared with \powerMW\,mW for five stages. Only the five-stage layout passed all 196 additions at that frequency. It delivered one sum per cycle after a 1.25\,ns latency and consumed \pexMW\,mW over the 50\,ns test.
+
+The extracted five-stage design drew 1.8910\,mW more than the two-stage design at 4\,GHz. The lower-power layout produced incorrect results, so the two power values describe different levels of functionality.
+
+A four-stage implementation could reduce clock load by combining the last adder and selection. Its feasibility depends on whether both fit within 250\,ps after clock-to-$Q$, setup and clock skew. The measured frequency limits apply to the assigned pattern at the nominal corner.
 }
 \tabspace
 \input{refs}
