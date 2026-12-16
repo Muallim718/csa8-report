@@ -70,22 +70,23 @@
 % Node values after settling, aligned below the signal path.
 \newcommand{\state}[6]{%
   \node[anchor=base west] at (8,#1) {$#2$};
-  \node[anchor=base] at (186,#1) {$#3$};
-  \node[anchor=base] at (331,#1) {$#4$};
+  \node[anchor=base] at (209,#1) {$#3$};
+  \node[anchor=base] at (346,#1) {$#4$};
   \node[anchor=base] at (507,#1) {$#5$};
   \node[anchor=base] at (625,#1) {$#6$};}
 \newcommand{\groupcaption}[2]{\node[anchor=base west,font=\bfseries\boldmath\fontsize{14.4}{17}\selectfont] at (8,#1) {#2};}
-\groupcaption{301}{$\ck\uparrow$ captures $D$ when $\rst=0$. \enspace $\rst=1$ clears $Q$ at either clock level.}
-\state{326}{\rst=0,\ \ck=0}{Y=\overline D}{Z=1}{\qb\ \text{holds}}{Q\ \text{holds}}
-\state{350}{\rst=0,\ \ck\uparrow}{D=1\;\to\;Y=0}{Z=\overline Y=1}{\qb=\overline Z=0}{Q=\overline{\qb}=1}
-\state{374}{\rst=0,\ \ck\uparrow}{D=0\;\to\;Y=1}{Z=\overline Y=0}{\qb=\overline Z=1}{Q=\overline{\qb}=0}
-\state{398}{\rst=1,\ \text{any }\ck}{\text{any }D}{Z=0}{\qb=1}{Q=0}
-\groupcaption{437}{Input changes after the hold time}
-\state{462}{\rst=0,\ \ck=1}{D:1\to0,\quad \boldsymbol{Y=0}}{Z=1}{\qb=0}{Q=1}
-\state{486}{\rst=0,\ \ck=1}{D:0\to1,\quad Y:1\to0}{\boldsymbol{Z=0}}{\qb=1}{Q=0}
-\node[anchor=base west] at (8,516)
+\tikzset{every node/.style={inner sep=0pt,font=\fontsize{14.4}{17}\selectfont}}
+\groupcaption{323}{$\ck\uparrow$ captures $D$ when $\rst=0$. \enspace $\rst=1$ clears $Q$ at either clock level.}
+\state{361}{\rst=0,\ \ck=0}{Y=\overline D}{Z=1}{\qb\ \text{holds}}{Q\ \text{holds}}
+\state{397}{\rst=0,\ \ck\uparrow}{D=1\;\to\;Y=0}{Z=\overline Y=1}{\qb=\overline Z=0}{Q=\overline{\qb}=1}
+\state{433}{\rst=0,\ \ck\uparrow}{D=0\;\to\;Y=1}{Z=\overline Y=0}{\qb=\overline Z=1}{Q=\overline{\qb}=0}
+\state{469}{\rst=1,\ \text{any }\ck}{\text{any }D}{Z=0}{\qb=1}{Q=0}
+\groupcaption{529}{Input changes after the hold time}
+\state{567}{\rst=0,\ \ck=1}{D:1\to0,\quad \boldsymbol{Y=0}}{Z=1}{\qb=0}{Q=1}
+\state{603}{\rst=0,\ \ck=1}{D:0\to1,\quad Y:1\to0}{\boldsymbol{Z=0}}{\qb=1}{Q=0}
+\node[anchor=base west] at (8,650)
   {While CLK is high, {\bfseries\boldmath $Y$ and $Z$ can discharge}, but neither can recharge.};
-\node[anchor=base west,font=\fontsize{11}{13}\selectfont] at (8,536)
+\node[anchor=base west,font=\fontsize{13}{16}\selectfont] at (8,678)
   {$Q$ holds the value of $D$ sampled at the last rising edge until the next rising edge or until reset clears it.};
 \end{tikzpicture}
 \end{document}

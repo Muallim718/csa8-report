@@ -1,10 +1,6 @@
 \subsection{Flip-Flop}
 \cols{Each register uses a 13-transistor true single-phase clock (TSPC) flip-flop. We retained the asynchronous reset transistors from~\cite[Fig.~2]{tspc} and omitted the set path.}{
 With reset inactive and the clock low, $Z$ precharges high. This disables the pull-up at $\qb$ while the clock disables the pull-down. The stored charge at $\qb$ holds the previous output.}
-\tabspace
-\pic[.985]{tspc}
+\bigskip
+\pic{tspc}
 \figcap{Rising-edge TSPC flip-flop with active-high asynchronous reset.\label{fig:tspc}}
-\tabspace
-\noindent\makebox[\linewidth]{\includegraphics[width=.485\linewidth]{hold1.pdf}\hfill\includegraphics[width=.485\linewidth]{hold0.pdf}}\par
-\noindent\makebox[\linewidth]{\makebox[.485\linewidth]{\small (a) $D\colon 1\to0$}\hfill\makebox[.485\linewidth]{\small (b) $D\colon 0\to1$}}\par
-\figcap{After the hold interval, (a) $Y$ stays low as $D$ falls and (b) $Z$ stays low as $D$ rises.\label{fig:held}}
