@@ -1,6 +1,6 @@
 \section{Simulation Results}
 \renewcommand{\tabspace}{\par\vspace{2pt plus 1fill}}
-\noindent Figures~\ref{fig:wave5}--\ref{fig:wave49} show the ten input pairs in Table~\ref{tab:check}. We sampled $A$ and $B$ on the last rising edge before each assigned time. At 4\,GHz, the output register captures the sum 0.50\,ns later for two stages and 1.25\,ns later for five. We read each sum 1\,ps before the following rising edge.
+\noindent At 4\,GHz, both schematics and the five-stage layout passed all 196 additions. The two-stage layout failed 38. Figures~\ref{fig:wave5}--\ref{fig:wave49} show the ten input pairs in Table~\ref{tab:check}. We sampled $A$ and $B$ on the last rising edge before each assigned time. At 4\,GHz, the output register captures the sum 0.50\,ns later for two stages and 1.25\,ns later for five. We read each sum 1\,ps before the following rising edge.
 
 \input{windows}
 \newpage
@@ -14,7 +14,7 @@ Average power covers the first 50\,ns of the 55\,ns transient. Current is positi
 \noindent For the frequency sweep, we scaled the input periods, delays and reset duration with the clock to preserve the same 196 additions. Table~\ref{tab:verify} reports the highest tested frequency with no incorrect sums. The power and error counts use the original 4\,GHz stimulus.
 \tabspace
 \tabcap{Frequency sweep and 4\,GHz checks (Appendices B and C)\label{tab:verify}}
-{\tstart\renewcommand{\arraystretch}{1.6}
+{\tstart\renewcommand{\arraystretch}{1.22}
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}\toprule
 &\multicolumn{2}{c}{\textbf{Two stages}}&\multicolumn{2}{c}{\textbf{Five stages}}\\
 \cmidrule(lr){2-3}\cmidrule(l){4-5}

@@ -35,7 +35,7 @@ ESE 555 --- Advanced VLSI Systems Design, Fall 2026}}
 \thispagestyle{plain}
 \raggedbottom
 \begin{abstract}
-We compared two pipeline depths for an 8-bit carry-select adder in FreePDK45. Both schematics passed all 196 additions at 4\,GHz. After parasitic extraction, the two-stage adder missed 38 sums. The five-stage layout assigned one cycle to each carry step and one to selection. It passed all 196 additions. At 1.1\,V with 5\,fF per output, the five-stage layout drew \pexMW\,mW at 4\,GHz and passed the same input sequence up to 5.498\,GHz.
+We compared two pipeline depths for an 8-bit carry-select adder in FreePDK45 at 1.1\,V with 5\,fF per output. Both schematics passed 196 additions at 4\,GHz. The two-stage schematic drew the least power at \twoPowerSch\,mW. Its extracted layout missed 38 sums. The optimized five-stage layout passed all 196 additions at 4\,GHz with an average power of \pexMW\,mW. Its highest passing frequency for this sequence was 5.498\,GHz.
 \end{abstract}
 \begin{IEEEkeywords}
 Carry-select adder, pipelining, transmission gates, true single-phase clocking.
