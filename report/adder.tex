@@ -1,6 +1,6 @@
 \tabspace
 \subsection{1-Bit Adder}
-\cols{The full adder in Fig.~\ref{fig:tg} uses transmission gates (TGs) to select the sum and carry~\cite[Fig.~1]{tg}. Each TG connects an NMOS and a PMOS transistor in parallel. The NMOS passes a strong zero and the PMOS passes a strong one, preserving the full voltage swing~\cite{cmos}.}{
+\cols{The full adder in Fig.~\ref{fig:tg} implements the sum and carry equations in~\cite{adders} using transmission gates (TGs). Each TG connects an NMOS and a PMOS transistor in parallel. The NMOS passes a strong zero and the PMOS passes a strong one, preserving the full voltage swing~\cite{cmos}.}{
 Each bit computes $P=A\oplus B$ while it waits for $\ci$. When $A=B$, $S=\ci$ and $\co=A$. When $A\ne B$, $S=\overline{\ci}$ and $\co=\ci$. If $P$ has already settled, a propagating carry passes through just one TG between two inverters, avoiding an XOR delay at each bit.}
 \medskip
 \pic[.94]{tg}
@@ -9,7 +9,7 @@ Each bit computes $P=A\oplus B$ while it waits for $\ci$. When $A=B$, $S=\ci$ an
 \subsection{2-to-1 Multiplexor}
 \cols{\pic[.78]{mux}
 \figcap{$C_4=0$ connects $I_0$ to $Y$, and $C_4=1$ connects $I_1$ to $Y$.\label{fig:mux}}}{
-Each multiplexer uses the same conventional two-TG circuit as the sum selector in Fig.~\ref{fig:tg}. A local inverter generates $\overline{C_4}$ so that only one gate conducts (Fig.~\ref{fig:mux}). Either input can then drive the output register through a single TG at full swing.
+Each multiplexer uses the same two-TG circuit~\cite{gates} as the sum selector in Fig.~\ref{fig:tg}. A local inverter generates $\overline{C_4}$ so that only one gate conducts (Fig.~\ref{fig:mux}). Either input can then drive the output register through a single TG at full swing.
 \begin{align}
  S_i &= \overline{C_4}\,S_{i,0}+C_4 S_{i,1},\qquad i=4,\ldots,7,\\
  \co &= \overline{C_4}\,C_{8,0}+C_4 C_{8,1}.

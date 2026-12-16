@@ -16,7 +16,7 @@ Both layouts ran substantially slower than their schematics predicted. The schem
 \section{Conclusion}
 The schematic estimates of 12.34 and 19.50\,GHz suggested that either adder could meet the 4\,GHz target. Including interconnect resistance and capacitance reduced those estimates to 3.08 and 5.50\,GHz. Only the five-stage layout met the target. After a 1.25\,ns latency, it delivered one correct sum every 250\,ps at an average power of \pexMW\,mW.
 
-The five-stage design has room to trade some of its speed for lower power. At 4\,GHz, reducing $V_{\rm DD}$ would lower switching energy roughly in proportion to $V_{\rm DD}^2$. Because the gates also slow down, the savings depend on how far the supply can fall while the adder still produces every sum on time.
+The five-stage design has room to trade some of its speed for lower power. At 4\,GHz, reducing $V_{\rm DD}$ would lower switching energy roughly in proportion to $V_{\rm DD}^2$~\cite{power}. Because the gates also slow down, the savings depend on how far the supply can fall while the adder still produces every sum on time.
 }
 \tabspace
 \input{refs}
