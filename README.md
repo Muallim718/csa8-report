@@ -1,4 +1,4 @@
-# A Pipelined 8-Bit Carry-Select Adder in FreePDK45
+# A Pipelined Synchronous 8-Bit Carry-Select Adder in FreePDK45
 
 Muallim Cekic and Jefferson Panora · ESE 555 · Stony Brook University
 
@@ -8,7 +8,7 @@ The paper compares two-stage and five-stage register placement. Both diagrams us
 
 ## Update measurements
 
-Edit [measurements.tex](report/measurements.tex) to replace the `[X]` fields. Use GHz for frequency and mW for average power at 4 GHz over 0–50 ns. Keep the ten assigned time marks. Enter unsigned decimal values and pair each output with its input five cycles earlier. Preserve the ninth result bit.
+Edit [measurements.tex](report/measurements.tex) to replace the `[X]` fields. Use GHz for frequency and mW for average power at 4 GHz over 0–50 ns. Keep the ten assigned time marks. Enter unsigned decimal values and pair each output with its input five cycles earlier. Preserve the ninth result bit. Enter delays in ps from the same path, supply, corner and load. The two diagrams and register tables show the launch and capture banks for each interval.
 
 ## Publish changes
 
@@ -17,4 +17,3 @@ Each push to `main` rebuilds the diagrams and PDF and publishes the result to th
 ## Build locally
 
 Run `make` from this directory with GNU Make, Python 3, ReportLab and pdfLaTeX installed. The workflow lists the TeX Live packages. The output is `site/report.pdf`. The source for the two-stage drawing is [art.py](report/art.py), and the five-stage drawing is [pipe5.tex](report/pipe5.tex).
-

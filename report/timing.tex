@@ -1,0 +1,36 @@
+\section{Simulation Results}
+\noindent\input{stages}\par
+\figcap{Carry paths for one addition. Shaded banks mark the clock edges. Each arrow between full adders carries the preceding bit's carry. In both pipelines the lower branch supplies $C_4$ and the two upper branches supply $U_0$ and $U_1$. The same five-bit selector chooses the upper word.\label{fig:partition}}
+\vfill
+\cols{
+\runin{Two stages.}At 4\,GHz, each interval in Fig.~\ref{fig:partition} lasts 250\,ps. Let $t_c$ be the mean carry propagation delay of one full adder, \meanCarry\,ps. Two comparable carry delays leave roughly $250\,\mathrm{ps}-2t_c$ for clock-to-$Q$, wiring, selection and setup in the second interval. The slower of the select and data paths determines when the upper word is valid.
+}{
+\runin{Five stages.}Separating the mux alone would leave two full adders in series. Using one cycle per bit pair would still place the mux after the last full adder in cycle four. We therefore added a fifth cycle for selection. The first four stages each contain one full adder per branch. The fifth contains just the mux on each upper path.
+}
+\vfill
+\noindent For each bank pair, the longest register-to-register path sets the required period. With a positive clock penalty for an early capture edge,
+\begin{equation}
+ T_{\rm req}=t_{\rm CQ}+t_{\rm logic}+t_{\rm wire}+t_{\rm setup}+\Delta t_{\rm clk},
+ \qquad \mathrm{slack}=250\,\mathrm{ps}-T_{\rm req}.
+\end{equation}
+\tabcap{Extracted timing by pipeline depth and register interval at 4\,GHz. All times in ps\label{tab:timing}}
+{\tstart\renewcommand{\arraystretch}{1.35}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccclrrrrrrr@{}}\toprule
+Stages & From & To & Logic & $t_{\rm CQ}$ & $t_{\rm logic}$ & $t_{\rm wire}$ & $t_{\rm setup}$ & $\Delta t_{\rm clk}$ & $T_{\rm req}$ & Slack\\\midrule
+\pathRows
+\bottomrule
+\end{tabular*}\par}
+\vfill
+\cols{
+\tabcap{Extracted cell timing at the applied load\label{tab:delays}}
+{\tstart
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}\toprule
+Timing arc & Rise (ps) & Fall (ps)\\\midrule
+\arcRows
+\bottomrule
+\end{tabular*}\par}
+}{
+\runin{Measurement conditions.}The extracted runs use a supply of \vddV\,V, a temperature of \tempC\,$^{\circ}$C and process corner \cornerName. Propagation delays use the 50\% voltage crossings. Rise and fall refer to the output transition for propagation delay and to the data transition for setup and hold.
+
+\runin{Limiting path.}Table~\ref{tab:timing} uses the delays from the same sensitized path in each row. Wire delay is counted once. Negative slack indicates a missed setup deadline. The limiting path in the five-stage design is \criticalPath. Hold time is checked separately at the same clock edge.
+}

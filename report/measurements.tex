@@ -1,6 +1,22 @@
 % Replace each [X] with a value, without units. The abstract and tables reuse these fields.
+% Two-stage reference. Order within each pair is schematic, extracted.
+\newcommand{\twoFreqSch}{[X]}
+\newcommand{\twoFreqPex}{[X]}
+\newcommand{\twoPowerSch}{[X]}
+\newcommand{\twoPowerPex}{[X]}
+\newcommand{\twoCountSch}{[X]}
+\newcommand{\twoCountPex}{[X]}
+\newcommand{\twoErrorsSch}{[X]}
+\newcommand{\twoErrorsPex}{[X]}
+% Five-stage design
 \newcommand{\frequencyGHz}{[X]}
 \newcommand{\powerMW}{[X]}
+\newcommand{\pexGHz}{[X]}
+\newcommand{\pexMW}{[X]}
+\newcommand{\schCount}{[X]}
+\newcommand{\pexCount}{[X]}
+\newcommand{\schErrors}{[X]}
+\newcommand{\pexErrors}{[X]}
 \newcommand{\criticalPath}{[X]} % launch bank, limiting nodes, capture bank
 \newcommand{\drcResult}{[X]}
 \newcommand{\lvsResult}{[X]}
@@ -17,3 +33,30 @@
 36 & [X] & [X] & [X] & [X] & [X]\\
 42 & [X] & [X] & [X] & [X] & [X]\\
 49 & [X] & [X] & [X] & [X] & [X]\\}
+% Same conditions for both pipelines. Delays and margins in ps.
+\newcommand{\vddV}{[X]}
+\newcommand{\tempC}{[X]}
+\newcommand{\cornerName}{[X]}
+\newcommand{\meanCarry}{[X]}
+\newcommand{\twoRequired}{[X]} % longest interval in the two-stage design
+\newcommand{\fiveRequired}{[X]} % longest interval in the five-stage design
+% Pipeline, launch, capture, combinational logic, tCQ, logic, wire, setup,
+% clock penalty, total required period, slack. Use one limiting path per row.
+\newcommand{\pathRows}{%
+2 & $\ri$ & $\rmid$ & Two FAs & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+2 & $\rmid$ & $\ro$ & Two FAs and MUX & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+\midrule
+5 & $\ri$ & $R_1$ & Bits 0 and 4 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+5 & $R_1$ & $R_2$ & Bits 1 and 5 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+5 & $R_2$ & $R_3$ & Bits 2 and 6 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+5 & $R_3$ & $R_4$ & Bits 3 and 7 & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\
+5 & $R_4$ & $\ro$ & MUX & [X] & [X] & [X] & [X] & [X] & [X] & [X]\\}
+% Cell and timing arc, delay for rising and falling transitions (ps).
+\newcommand{\arcRows}{%
+TSPC clock to $Q$ & [X] & [X]\\
+TSPC setup at $D$ & [X] & [X]\\
+TSPC hold at $D$ & [X] & [X]\\
+FA input to sum & [X] & [X]\\
+FA carry-in to carry-out & [X] & [X]\\
+MUX data to output & [X] & [X]\\
+MUX select to output & [X] & [X]\\}

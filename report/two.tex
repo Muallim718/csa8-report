@@ -1,34 +1,15 @@
 \pic{pipe2}
-\figcap{Two-stage schematic. From left to right, each row contains a lower ripple pair and two upper pairs for assumed carries 0 and 1. The middle register separates the two rows. Each pair passes its carry directly to the adjacent full adder.\label{fig:two}}
+\figcap{Two-stage schematic. Each row has three ripple pairs. The lower pair on the left generates the actual carry. The center and right pairs evaluate the upper bits for assumed carries 0 and 1. In the second row, FA$_3$ drives the common select input.\label{fig:two}}
+\vfill
+\tabcap{Register contents for a single addition through the two-stage pipeline\label{tab:two}}
+{\def\shortpipe{1}\input{registers}\par}
 \vfill
 \cols{
-\runin{Two-stage partition.}The input register stores 17 bits. In Fig.~\ref{fig:two}, the first stage computes lower bits 0 and 1, as well as upper bits 4 and 5 for each carry assumption. The notation $S_{i,b}$ denotes the candidate at bit $i$ under assumption $C_4=b$. The same convention applies to $C_{i,b}$.
+\runin{Two-stage partition.}The input register stores 17 bits. In the first cycle, each pair passes the first full adder's carry directly to the second. The notation $S_{i,b}$ denotes the sum at bit $i$ computed under the assumption $C_4=b$. Both candidates, $b=0$ and $b=1$, occupy the middle bank. The same convention applies to $C_{i,b}$.
 
-The middle register stores six partial sums, three carries and eight unused operand bits. Forwarding only these remaining bits keeps the second pair of each ripple aligned with its first pair. The ninth output bit is $\co$.
-\medskip
-\tabcap{Contents of the two-stage banks\label{tab:two}}
-{\tstart
-\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lcl@{}}\toprule
-Bank & Bits & Data captured\\\midrule
-$\ri$ &17& $A[7{:}0], B[7{:}0], \ci$\\
-$\rmid$ &8& $A[3{:}2], B[3{:}2], A[7{:}6], B[7{:}6]$\\
- &3& $S_0,S_1,C_2$\\
- &6& $S_{4,b}, S_{5,b}, C_{6,b}$ for $b=0,1$\\
-$\ro$ &9& $\{\co,S[7{:}0]\}$\\\bottomrule
-\end{tabular*}\par}
-\medskip
-In stage 2, the lower pair produces $C_4$ while each upper pair finishes its five-bit candidate. The same signal selects all four upper sums and the final carry in parallel.
+The middle register stores six partial sums, three carries and eight unused operand bits. Forwarding the unused pairs keeps the second half of each ripple aligned with its first half. In the second cycle, the lower ripple produces $C_4$ as the upper branches finish $U_0$ and $U_1$. All five selectors operate in parallel.
 }{
-\runin{Timing limit.}For an interval between registers, the clock period must accommodate clock-to-$Q$ delay, logic and interconnect delay, setup time and a margin for adverse clock uncertainty:
-\begin{equation}
-T_{\rm clk}\ge t_{\rm CQ}+t_{\rm logic+wire}+t_{\rm setup}+t_{\rm margin}.
-\end{equation}
-The first stage contains two full adders in series. In the second stage, the lower ripple must also drive the select pins. Two paths compete to determine when an upper output is ready.
-\begin{itemize}
-\item \emph{Select path.} Registered $C_2$ passes through FA$_2$ and FA$_3$. The resulting $C_4$ drives all five selectors.
-\item \emph{Data path.} A registered upper operand or $C_{6,b}$ passes through FA$_{6,b}$ and FA$_{7,b}$. The selected candidate must then reach $\ro$.
-\end{itemize}
-A selector can settle only after the relevant data and control inputs arrive. Splitting each pair reduces the carry depth. Registering $C_4$ and both candidate words removes the selector from the arithmetic stage.
+\runin{Why the second cycle is demanding.}The select path starts at registered $C_2$, traverses FA$_2$ and FA$_3$, and drives the selector through $C_4$. The data path starts with a registered upper operand or $C_{6,b}$ and can traverse both FA$_{6,b}$ and FA$_{7,b}$ before the selector. The later of these paths determines the upper output's arrival.
 
-The setup constraint sets the minimum clock period. Short register-to-register paths, including the forwarded operand bits, also require a hold check.
+Each 250\,ps period must also accommodate the launching register's clock-to-$Q$ delay and the receiving register's setup time. Moving the selector into a separate stage removes its delay from the ripple path. Splitting each ripple pair then limits any arithmetic stage to one full adder.
 }

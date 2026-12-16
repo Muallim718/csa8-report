@@ -3,7 +3,7 @@
 \usepackage{amsmath,amssymb,bm,booktabs,graphicx,microtype,tikz}
 \usetikzlibrary{arrows.meta}
 \usepackage[hidelinks]{hyperref}
-\hypersetup{pdftitle={A Pipelined 8-Bit Carry-Select Adder in FreePDK45},pdfauthor={Muallim Cekic and Jefferson Panora}}
+\hypersetup{pdftitle={A Pipelined Synchronous 8-Bit Carry-Select Adder in FreePDK45},pdfauthor={Muallim Cekic and Jefferson Panora}}
 \pagestyle{plain}
 \newcommand{\ci}{C_{\mathrm{in}}}
 \newcommand{\co}{C_{\mathrm{out}}}
@@ -21,7 +21,7 @@
 \newcommand{\runin}[1]{\par\noindent\emph{#1}\enspace}
 \newcommand{\tstart}{\centering\footnotesize\renewcommand{\arraystretch}{1.22}}
 
-\title{A Pipelined 8-Bit Carry-Select Adder\\in FreePDK45}
+\title{A Pipelined Synchronous 8-Bit Carry-Select Adder\\in FreePDK45}
 \author{\IEEEauthorblockN{Muallim Cekic and Jefferson Panora}
 \IEEEauthorblockA{Department of Electrical and Computer Engineering, Stony Brook University\\
 ESE 555 --- Advanced VLSI Systems Design, Fall 2026}}
@@ -31,7 +31,7 @@ ESE 555 --- Advanced VLSI Systems Design, Fall 2026}}
 \thispagestyle{plain}
 \raggedbottom
 \begin{abstract}
-We designed an unsigned 8-bit carry-select adder for a 4\,GHz clock and a 5\,fF load on each output. We compare a two-stage partition with a five-stage design that limits each arithmetic path to one transmission-gate full adder. The fifth stage selects the upper sum and carry. The pipeline accepts a new word each cycle and returns its result five cycles later. The measured operating frequency is \frequencyGHz\,GHz. Average supply power over the assigned 50\,ns interval at 4\,GHz is \powerMW\,mW.
+We designed an unsigned 8-bit carry-select adder for a 4\,GHz clock and a 5\,fF load on each output. Both the two-stage and five-stage pipelines use the same carry-select logic. The five-stage partition gives each full adder one cycle and reserves a separate cycle for selection. The pipeline accepts a new word each cycle and returns its result five cycles later. The five-stage schematic operates at \frequencyGHz\,GHz and draws \powerMW\,mW on average over 50\,ns at the 4\,GHz test point.
 \end{abstract}
 \begin{IEEEkeywords}
 Carry-select adder, pipelining, transmission gate, true single-phase clock, parasitic extraction.
@@ -41,12 +41,12 @@ A ripple-carry adder connects each bit's carry output to the next bit's carry in
 
 A carry-select adder duplicates part of the arithmetic to start work before the incoming carry is known~\cite{bedrij}. The upper block computes two answers. When the lower carry arrives, a multiplexer selects the correct answer. The tradeoff is extra switching in the unused branch.
 
-The design objective was to minimize average supply power while sustaining 4\,GHz with the prescribed input sequence~\cite{brief}. At this frequency a register, its combinational path and the receiving register must share a 250\,ps timing budget. We use two partitions of the same arithmetic to show how the position of a register changes the longest path. Both diagrams use transmission-gate full adders and the same rising-edge flip-flop with asynchronous reset.
+The design objective was to minimize average supply power while sustaining 4\,GHz with the prescribed input sequence~\cite{brief}. At this frequency a register, its combinational path and the receiving register must share a 250\,ps timing budget. We use two partitions of the same arithmetic to show how the position of a register changes the longest path. Both pipelines use identical transmission-gate full adders, selectors and rising-edge flip-flops with asynchronous reset.
 \section{Carry Select Adder Design}
 \subsection{Block Level Architecture}
 The two 4-bit halves require three ripple-carry adders. Fig.~\ref{fig:block} shows the arithmetic before register placement. The lower branch computes bits 0 through 3 once. The two upper branches process the same high-order operands, one with a zero carry-in and the other with a one.
 
-Each upper branch returns five bits. The branch carry and its four sum bits must travel together. Choosing a carry independently of its sum could change the result by 256 even when all eight sum bits are correct.
+Both pipelines use $C_4$ from the lower four bits to select the same five upper bits. In the two-stage design, $C_4$ feeds the selectors directly. In the five-stage design, $R_4$ captures $C_4$ and both upper words together before selection.
 \newpage
 \noindent\input{overview}\par
 \figcap{Three four-bit ripple-carry adders and one five-bit selector. The lower sum bypasses the selector. Each upper word includes its own carry-out.\label{fig:block}}
@@ -85,6 +85,8 @@ Both designs register the inputs and outputs. Table~\ref{tab:org} counts a stage
 \input{flipflop}
 \newpage
 \input{adder}
+\newpage
+\input{timing}
 \newpage
 \input{results}
 

@@ -1,0 +1,46 @@
+\resizebox{\linewidth}{!}{%
+\begin{tikzpicture}[x=1pt,y=-1pt,>=Latex,font=\small,every node/.style={inner sep=1pt},bank/.style={draw,fill=black!6,minimum height=86pt,minimum width=22pt},cell/.style={draw,minimum height=20pt,minimum width=49pt},w/.style={-Latex,line width=.58pt}]
+% Each column is a register bank or one interval of logic.
+\foreach \y/\i/\name in {0/a/Two stages,123/b/Five stages}{
+\node[anchor=west,font=\bfseries\small] at (-3,\y+7) {\name};
+\foreach \dy/\lab in {33/Lower,61/$C_4{=}0$,89/$C_4{=}1$}{
+\node[anchor=east] at (47,\y+\dy) {\lab};
+\draw[w](49,\y+\dy)--(63,\y+\dy);}
+\node[bank] at (74,\y+61) {$R_{\rm in}$};
+\node[bank] at (522,\y+61) {$R_{\rm out}$};
+\node at (74,\y+7) {$n$};
+\draw[w] (533,\y+61)--(552,\y+61);
+\node[anchor=west] at (554,\y+61) {$R$};
+}
+\node[bank] at (252,61) {\footnotesize$R_{\rm mid}$};
+\node at (252,7) {$n+1$};
+\node at (522,7) {$n+2$};
+\foreach \y/\ia/\ib/\ic/\id in {33/0/1/2/3,61/{4,0}/{5,0}/{6,0}/{7,0},89/{4,1}/{5,1}/{6,1}/{7,1}}{
+\node[cell] at (126,\y) {$\mathrm{FA}_{\ia}$};
+\node[cell] at (199,\y) {$\mathrm{FA}_{\ib}$};
+\draw[w](85,\y)--(101.5,\y);\draw[w](150.5,\y)--(174.5,\y);\draw[w](223.5,\y)--(241,\y);
+\node[cell] at (304,\y) {$\mathrm{FA}_{\ic}$};
+\node[cell] at (377,\y) {$\mathrm{FA}_{\id}$};
+\draw[w](263,\y)--(279.5,\y);\draw[w](328.5,\y)--(352.5,\y);}
+\foreach \x/\i in {163/1,248/2,333/3,418/4}{
+\node[bank] at (\x,184) {$R_{\i}$};
+\node at (\x,130) {$n+\i$};}
+\node at (522,130) {$n+5$};
+\foreach \y/\k in {156/0,184/1,212/2}{
+\foreach \x/\i/\j in {118.5/0/4,205.5/1/5,290.5/2/6,375.5/3/7}{
+\ifnum\k=0 \node[cell] at (\x,\y) {$\mathrm{FA}_{\i}$};\else
+\pgfmathtruncatemacro{\b}{\k-1}\node[cell] at (\x,\y) {$\mathrm{FA}_{\j,\b}$};\fi
+\ifnum\i=0 \draw[w](85,\y)--(94,\y);\draw[w](143,\y)--(152,\y);\else
+\draw[w](\x-31.5,\y)--(\x-24.5,\y);\draw[w](\x+24.5,\y)--(\x+31.5,\y);\fi
+}}
+\foreach \y/\x in {0/401.5,123/429}{
+\draw[w](\x,\y+28)--(511,\y+28) node[pos=.66,above=1pt] {$S[3{:}0]$};
+\draw[w] (\x,\y+39)--(480,\y+39)--(480,\y+53);
+\node[anchor=west] at (462,\y+45) {$C_4$};
+\draw (464,\y+48)--(496,\y+58)--(496,\y+92)--(464,\y+102)--cycle;
+\node[font=\footnotesize] at (480,\y+75) {MUX};
+\foreach \d/\v in {61/0,89/1}{
+\draw[w](\x,\y+\d)--(464,\y+\d);
+\node at (450,\y+\d-6) {$U_\v$};}
+\draw[w](496,\y+75)--(511,\y+75);}
+\end{tikzpicture}}
