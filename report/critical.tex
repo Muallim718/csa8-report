@@ -1,0 +1,31 @@
+\input{pathfig}
+\begingroup
+\setlength{\abovecaptionskip}{3pt}
+\setlength{\belowcaptionskip}{0pt}
+\pdfbookmark[3]{Post-layout critical paths at 1.1 V}{paths}
+\subtopic{1) Two-stage critical path at 1.1\,V}
+\noindent For both $63+129$ and $189+128$, the multiplexer inputs stayed at $S_{6,0}=0$ and $S_{6,1}=1$. Only the select signal $C_4$ changed. The two least significant bits went from adding $3+1$ to $1+0$, so $C_2$ fell. At bits 2 and 3, $A_i=1$ and $B_i=0$ propagated the change through $C_3$ to $C_4$. The selected zero reached $\ro$ just 24.0\,ps before its rising clock edge. The output remained high through the read, consistent with a setup violation at $\ro$.
+\par\vspace{3pt}
+\routemap{2}
+\par\vspace{2pt}
+\nativewindow{2}{3076}{3.076}{700}
+\figcap{At \capturelink{3075}{3.075}, $S_6$ fell 87.1\,ps before the read. At \capturelink{3076}{3.076}, it fell 50.3\,ps after the read, giving \textbf{381} instead of 317.\label{fig:limit2}}
+\tabspace
+\subtopic{2) Five-stage critical path at 1.1\,V}
+\noindent Between $58+147$ and $58+131$, only $B_4$ changed. The lower four bits still gave $10+3=13$, so $C_4=0$ kept $S_{6,0}$ selected. As $B_4$ fell, bit 4 stopped generating a carry and bit 5 propagated the change from $C_{5,0}$ to $C_{6,0}$. With $A_6=B_6=0$, the sum reduced to $S_{6,0}=0\oplus0\oplus C_{6,0}=C_{6,0}$. The input to $R_3$ fell just 16.1\,ps before its rising edge, suggesting a setup violation at $R_3$. The zero reached the input of $R_4$ 48.0\,ps after its sampling edge, so $R_4$ captured the previous one.
+\par\vspace{3pt}
+\routemap{5}
+\par\vspace{2pt}
+\nativewindow{5}{5499}{5.499}{665}
+\figcap{At \capturelink{5498}{5.498}, the output of $R_3$ fell 82.8\,ps before $R_4$ sampled it. At \capturelink{5499}{5.499}, it fell 46.3\,ps late, giving \textbf{253} instead of 189.\label{fig:limit5}}
+\tabspace
+\subtopic{3) Power consumption at 4\,GHz}
+\begingroup
+\setlength{\abovedisplayskip}{4pt}\setlength{\belowdisplayskip}{0pt}
+\cols{The 55\,ns simulation included the last registered sums. Power was averaged over the first 50\,ns, including reset. HSPICE reports current delivered by the source as negative.
+\begin{equation}
+ P_{\rm avg}=-\frac{V_{\rm DD}}{T}\int_0^T I_{\rm VDD}(t)\,dt,\quad T=50\,\mathrm{ns}.
+\end{equation}}{
+At 1.1\,V, the two-stage and five-stage schematics drew \twoPowerSch\ and \powerMW\,mW, respectively. After extraction, average power rose to \twoPowerPex\ and \pexMW\,mW. The five-stage layout drew 88.58\% more power, but its shorter paths allowed a lower supply voltage at 4\,GHz.}
+\endgroup
+\endgroup

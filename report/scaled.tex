@@ -1,4 +1,4 @@
-\subtopic{Five-stage post-layout operation at 0.81\,V}
+\subsection{Supply Voltage Scaling}
 \newcommand{\vddshot}[2]{\href{https://github.com/Muallim718/csa8-report/blob/main/report/waves/v081-#1.png}{#2}}
 \noindent At 1.1\,V, the five-stage layout reached 5.50\,GHz. To find how far the supply could fall at 4\,GHz, the \href{https://github.com/Muallim718/csa8-report/blob/main/checks/pipe5-vdd/sweep.csv}{voltage sweep} reduced $V_{\rm DD}$ and the clock, reset and operand high levels together. At 0.81\,V, all \href{https://github.com/Muallim718/csa8-report/blob/main/checks/pipe5-vdd/cycles4000.csv}{196 sums} were correct using a 0.405\,V threshold. The only error at \vddshot{4005}{4.005\,GHz} occurred on $35+146$. At the read, $S[7{:}0]$ still held 181, but $\co$ was high, giving \textbf{437}.
 \newcommand{\vddrow}[3]{%

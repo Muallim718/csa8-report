@@ -1,4 +1,3 @@
-\input{pathfig}
 \newcounter{reportapp}
 \renewcommand{\thereportapp}{\Alph{reportapp}}
 \newcommand{\apphead}[2]{%
@@ -6,23 +5,5 @@
  \pdfbookmark[1]{Appendix \thereportapp. #2}{annex#1}%
  \noindent\centerline{\scshape Appendix \thereportapp}\vspace{3pt}
  \centerline{\scshape #2}\par\medskip}
-\apphead{paths}{Post-layout critical paths}
-\noindent At 1.1\,V, bit 6 failed first in both post-layout frequency sweeps. Each critical path ends at the first register whose output changed too late. The Custom WaveView traces show HSPICE signals digitized at 0.55\,V.
-\tabspace
-\subtopic{1) Two-stage pipeline}
-\noindent For $189+128$, $C_2$ falls and propagates through two full adders. Once $C_4$ falls, the multiplexer selects $S_{6,0}=0$. At \capturelink{3075}{3.075}, $S_6$ falls 87.1\,ps before the read.
-\par\vspace{12pt}
-\routemap{2}
-\par\vspace{10pt}
-\nativewindow{2}{3076}{3.076}{700}
-\figcap{At \capturelink{3076}{3.076}, $S_6$ falls 50.3\,ps after the read, giving \textbf{381} instead of 317.\label{fig:limit2}}
-\tabspace
-\subtopic{2) Five-stage pipeline}
-\noindent For $58+131$, $C_4=0$ selects the upper sum with no incoming carry. Since $A_6=B_6=0$, $S_{6,0}$ falls with $C_{6,0}$. At \capturelink{5498}{5.498}, $R_3$ switches 82.8\,ps before $R_4$ samples it.
-\par\vspace{12pt}
-\routemap{5}
-\par\vspace{10pt}
-\nativewindow{5}{5499}{5.499}{665}
-\figcap{At \capturelink{5499}{5.499}, $R_3$ switches 46.3\,ps after $R_4$ samples it, giving \textbf{253} instead of 189.\label{fig:limit5}}
 \apphead{layouts}{Physical layouts}
 \input{layouts}

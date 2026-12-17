@@ -1,27 +1,37 @@
 \section{Simulation Results}
 \renewcommand{\tabspace}{\par\vspace{2pt plus 1fill}}
-\cols{HSPICE simulations compared the two pipelines before and after parasitic extraction (PEX). The four baseline runs used a 4\,GHz clock, a 1.1\,V supply, a temperature of 25$^\circ$C and a 5\,fF load on each output.}{
-The assigned input pattern drove $A$ and $B$ while $\ci$ remained low throughout the run. Reset was high for the first 1\,ns. Clock and data signals had 25\,ps rise and fall times. A 0.55\,V threshold defined the logic levels.}
-\tabspace
-\noindent Figures~\ref{fig:wave5}--\ref{fig:wave49} pair the schematic waveforms in Cadence ViVA with the post-layout waveforms in Synopsys Custom WaveView. Both display $A$, $B$ and SUM as unsigned decimal values. In the nine-bit sum, $\co$ is the most significant bit and $S_0$ is the least significant.
+\subsection{Simulation Parameters}
+\cols{Both pipelines were simulated in HSPICE before and after parasitic extraction (PEX). The four baseline simulations used a 4\,GHz clock, a 1.1\,V supply, a temperature of 25$^\circ$C and a 5\,fF capacitive load on each output.}{
+Periodic input signals were applied to $A[7{:}0]$ and $B[7{:}0]$, with $\ci$ grounded and reset asserted for the first 1\,ns. All input signals had rise and fall times of 25\,ps. A logic threshold of $V_{\rm DD}/2$ was used to convert the analog waveforms into digital signals.}
+\subsection{Functional Verification at 4\,GHz}
+\noindent For each of the ten specified times, the schematic waveforms from Cadence ViVA are shown directly above the corresponding post-layout waveforms from Synopsys Custom WaveView (Figs.~\ref{fig:wave5}--\ref{fig:wave49}). The operands and sum are displayed in unsigned decimal format, with $\co$ included as the ninth and most significant bit of the sum.
 
-\tabspace
-\noindent The orange marks identify the operands sampled on the last rising edge before each specified time and the corresponding sum. The output register captures that sum two or five cycles later. In both designs, the read time falls 1\,ps before the next rising edge, allowing 249\,ps for the output to settle.
+\par\smallskip\noindent The orange markers identify the operands sampled on the last rising clock edge preceding each specified time and their corresponding result. Depending on the pipeline architecture, the output register captures the result two or five clock cycles later. The registered output is evaluated just before the next rising edge to allow sufficient time for the signal to settle.
 \input{windows}
 \tabspace
 \noindent Both schematics and the five-stage layout produced the correct sum for every input pair after reset. The two-stage layout missed two of the ten pairs shown in Figs.~\ref{fig:wave5}--\ref{fig:wave49}. For the inputs at \textbf{28\,ns} and \textbf{33\,ns}, $S_5$ was high when it should have been low. Over the full 50\,ns input sequence, the two-stage layout produced 38 incorrect sums.
 \tabspace
-\cols{The last input pair arrived at 49.8875\,ns, so the simulation continued to 55\,ns to capture the remaining sums. The power measurement covers only the first 50\,ns, including reset. HSPICE defines positive current as flowing into the supply's positive terminal. At constant supply voltage $V_{\rm DD}$, the average power drawn by the adder is
+\subsection{Maximum Operating Frequency and Power Consumption}
+\cols{To determine the maximum operating frequency of each implementation, the clock period was progressively reduced until an incorrect sum was observed. Scaling the input periods, delays and reset duration with the clock period preserved the same sequence of additions. The shortest tested period for which every sum was correct defines $T_{\min}$, giving
 \begin{equation}
- P_{\rm avg}=-\frac{V_{\rm DD}}{50\,\mathrm{ns}}\int_0^{50\,\mathrm{ns}} i_{\rm supply}(t)\,dt.
-\end{equation}
-}{
-Scaling the input periods, delays and reset duration with the clock period preserved the operand sequence throughout the frequency sweep. Table~\ref{tab:verify} estimates $f_{\max}$ from the highest frequency at which every sum was correct, rounded to 0.01\,GHz. Some borderline results changed with a smaller simulation time step. Appendix~\ref{app:paths} compares adjacent passing and failing runs from the original post-layout sweep.}
+ f_{\max}=\frac{1}{T_{\min}}.
+\end{equation}}{
+At 1.1\,V, the two-stage and five-stage schematics reached 12.34\,GHz ($T_{\min}=81.02$\,ps) and 19.50\,GHz ($T_{\min}=51.27$\,ps), respectively. After extraction, the two-stage limit fell to 3.08\,GHz ($T_{\min}=325.20$\,ps), missing the 250\,ps target by 75.20\,ps. The five-stage layout reached 5.50\,GHz ($T_{\min}=181.88$\,ps), leaving 68.12\,ps at 4\,GHz.
+These limits depend on the simulation time step. The two-stage layout passed at 3.076\,GHz with a \href{https://github.com/Muallim718/csa8-report/blob/main/checks/step-check.csv}{finer time step}.}
+\tabspace
+\noindent A bitwise XOR of the first incorrect sum and its correct value identified the same bit in both post-layout sweeps, $381\oplus317=253\oplus189=64=2^6$. In each case, $S_6$ remained high. Comparing the failing addition with the preceding one revealed whether the select signal or the selected data input had changed. Figures~\ref{fig:limit2} and~\ref{fig:limit5} show where the transition arrived late.
+\newpage
+\input{critical}
 \newpage
 \input{scaled}
 \newpage
+\enlargethispage{5pt}
+\begingroup
+\setlength{\belowcaptionskip}{1pt}
+\setlength{\aboverulesep}{1.6pt}
+\setlength{\belowrulesep}{1.8pt}
 \tabcap{Performance at 4\,GHz and estimated frequency limits\label{tab:verify}}
-{\centering\normalsize\renewcommand{\arraystretch}{1.29}
+{\centering\small\renewcommand{\arraystretch}{1.11}
 \setlength{\tabcolsep}{0pt}
 \begin{tabular*}{\linewidth}{@{}p{.29\linewidth}*{5}{>{\centering\arraybackslash}p{.142\linewidth}}@{}}\toprule
 &\multicolumn{2}{c}{\textbf{Two stages}}&\multicolumn{3}{c}{\textbf{Five stages}}\\
@@ -33,6 +43,6 @@ Incorrect sums at 4\,GHz &\twoErrorsSch&\twoErrorsPex&\schErrors&\pexErrors&0\\
 Estimated $f_{\max}$ (GHz) & 12.34 & 3.08 & 19.50 & 5.50 & 4.00\\
 Shortest passing period (ps) & 81.02 & 325.20 & 51.27 & 181.88 & 250.00\\\bottomrule
 \end{tabular*}\par}
-\par\vspace{6pt}
+\endgroup
+\par\vspace{4pt}
 \noindent At 1.1\,V, the two-stage layout needed 75.20\,ps more than the available 250\,ps. The five-stage layout had 68.12\,ps to spare. Lowering its supply to 0.81\,V used that margin while preserving one result per cycle at 4\,GHz.
-\tabspace

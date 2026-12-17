@@ -9,12 +9,12 @@ The report compares two- and five-stage implementations of the same 8-bit carry-
 - Pages 2–3 show the post-layout critical paths in red.
 - Page 4 shows the flip-flop, full adder and multiplexer.
 - Pages 5–8 compare decimal inputs and sums for all ten assigned times in Cadence ViVA and Synopsys Custom WaveView.
-- [Page 9](https://muallim718.github.io/csa8-report/report.pdf#page=9) shows the 0.81 V supply and digital signals over 55 ns, followed by the 0–50 ns source current. Each strip opens its original WaveView capture.
-- Page 10 compares frequency, average power and errors across the 196 additions.
-- Appendix A (page 11) shows the first bit error for each post-layout pipeline in the original frequency sweep.
-- Appendix B (page 12) compares the two layouts at the same scale and gives their dimensions and areas.
+- [Page 9](https://muallim718.github.io/csa8-report/report.pdf#page=9) shows the two original post-layout critical paths at 1.1 V in Section III-C.
+- [Page 10](https://muallim718.github.io/csa8-report/report.pdf#page=10) shows the 0.81 V supply and digital signals over 55 ns, followed by the 0–50 ns source current. Each strip opens its original WaveView capture.
+- Page 11 compares frequency, average power and errors across the 196 additions.
+- Appendix A (page 12) compares the two layouts at the same scale and gives their dimensions and areas.
 
-For Figs. 19 and 20, the 0.55 V crossings of the saved HSPICE node voltages were converted to digital events in VCD files. Synopsys Custom WaveView displayed those events. Each frequency links to its [full GUI capture](report/waves). The text links to the passing runs and the captions link to the failing runs. LaTeX crops each window and places the signal labels and timing marker outside the trace area.
+For Figs. 17 and 18, the 0.55 V crossings of the saved HSPICE node voltages were converted to digital events in VCD files and displayed in Synopsys Custom WaveView. The frequencies in each caption link to the [original captures](report/waves). The gold circles mark the signal transitions used to measure each delay. The scale above each waveform gives the intervals in picoseconds, while the WaveView axis gives simulation time in nanoseconds.
 
 ## Measurements
 
