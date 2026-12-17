@@ -2,15 +2,15 @@
 
 Muallim Cekic and Jefferson Panora · ESE 555 · Stony Brook University
 
-[Read the report](https://muallim718.github.io/csa8-report/) · [Open the PDF](https://muallim718.github.io/csa8-report/report.pdf)
+[Read the report](https://muallim718.github.io/csa8-report/) · [Open the PDF](https://muallim718.github.io/csa8-report/ESE555FinalReport.pdf)
 
 The report compares two- and five-stage implementations of the same 8-bit carry-select adder at 1.1 V and 25 °C. The extracted five-stage adder also passed at 0.81 V and 4 GHz, reducing average power from 4.0257 to 1.9113 mW (52.52%).
 
 - Pages 2–3 show the post-layout critical paths in red.
 - Page 4 shows the flip-flop, full adder and multiplexer.
 - Pages 5–8 compare decimal inputs and sums for all ten assigned times in Cadence ViVA and Synopsys Custom WaveView.
-- [Page 9](https://muallim718.github.io/csa8-report/report.pdf#page=9) shows the two original post-layout critical paths at 1.1 V in Section III-C.
-- [Page 10](https://muallim718.github.io/csa8-report/report.pdf#page=10) shows the 0.81 V supply and digital signals over 55 ns, followed by the 0–50 ns source current. Each strip opens its original WaveView capture.
+- [Page 9](https://muallim718.github.io/csa8-report/ESE555FinalReport.pdf#page=9) shows the two original post-layout critical paths at 1.1 V in Section III-C.
+- [Page 10](https://muallim718.github.io/csa8-report/ESE555FinalReport.pdf#page=10) shows the 0.81 V supply and digital signals over 55 ns, followed by the 0–50 ns source current. Each strip opens its original WaveView capture.
 - Page 11 compares frequency, average power and errors across the 196 additions.
 - Appendix A (page 12) compares the two layouts at the same scale and gives their dimensions and areas.
 
@@ -42,4 +42,4 @@ Each push to `main` rebuilds the diagrams and PDF and publishes the result to th
 
 ## Build locally
 
-Run `make` from this directory with GNU Make, Python 3, ReportLab and pdfLaTeX installed. The workflow lists the TeX Live packages. The output is `site/report.pdf`. [art.py](report/art.py) draws both pipelines at their final page width.
+Run `make` from this directory with GNU Make, Python 3, ReportLab and pdfLaTeX installed. The workflow lists the TeX Live packages. The output is `site/ESE555FinalReport.pdf`. [art.py](report/art.py) draws both pipelines at their final page width.
