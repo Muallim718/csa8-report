@@ -7,7 +7,7 @@
  \noindent\centerline{\scshape Appendix \thereportapp}\vspace{3pt}
  \centerline{\scshape #2}\par\medskip}
 \apphead{paths}{Post-layout critical paths}
-\noindent In both post-layout sweeps, bit 6 failed first. Each critical path ends at the first register whose output changed too late. The Custom WaveView traces show HSPICE signals digitized at 0.55\,V.
+\noindent At 1.1\,V, bit 6 failed first in both post-layout frequency sweeps. Each critical path ends at the first register whose output changed too late. The Custom WaveView traces show HSPICE signals digitized at 0.55\,V.
 \tabspace
 \subtopic{1) Two-stage pipeline}
 \noindent For $189+128$, $C_2$ falls and propagates through two full adders. Once $C_4$ falls, the multiplexer selects $S_{6,0}=0$. At \capturelink{3075}{3.075}, $S_6$ falls 87.1\,ps before the read.

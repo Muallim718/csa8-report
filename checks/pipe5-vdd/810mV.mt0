@@ -1,0 +1,4 @@
+$DATA1 SOURCE='PrimeSim HSPICE' VERSION='V-2023.12-2 linux64' PARAM_COUNT=0
+.TITLE '* p5v810_4000'
+ isrc             pmw              temper           alter#
+ -2.3596885e-03      1.91134769      25.00000000    1

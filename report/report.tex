@@ -35,7 +35,7 @@ ESE 555 --- Advanced VLSI Systems Design, Fall 2026}}
 \thispagestyle{plain}
 \raggedbottom
 \begin{abstract}
-We designed an 8-bit pipelined synchronous carry-select adder in FreePDK45 to minimize power consumption at 4\,GHz. Post-layout simulations of the two-stage design showed that propagating the carry through two full adders and selecting the upper sum took longer than the available 250\,ps. Each of the first four stages in the revised design handles one carry step, leaving the fifth stage to select the upper sum and carry-out. At 1.1\,V, the estimated post-layout maximum frequency increased from 3.08\,GHz to 5.50\,GHz, with the five-stage design consuming an average of \pexMW\,mW at 4\,GHz.
+An 8-bit pipelined synchronous carry-select adder in FreePDK45 must complete each stage in 250\,ps to operate at 4\,GHz. In the two-stage layout, two carry steps followed by selection exceeded this limit. Assigning each carry step to a separate stage and reserving a fifth for selection raised the estimated post-layout maximum frequency from 3.08 to 5.50\,GHz at 1.1\,V. This timing margin allowed the five-stage adder to operate at 4\,GHz with a supply of 0.81\,V, reducing average power from \pexMW\ to 1.9113\,mW (52.52\%).
 \end{abstract}
 
 \section{Introduction}

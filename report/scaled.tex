@@ -1,0 +1,38 @@
+\subtopic{Five-stage post-layout operation at 0.81\,V}
+\newcommand{\vddshot}[2]{\href{https://github.com/Muallim718/csa8-report/blob/main/report/waves/v081-#1.png}{#2}}
+\noindent At 1.1\,V, the five-stage layout reached 5.50\,GHz. To find how far the supply could fall at 4\,GHz, the \href{https://github.com/Muallim718/csa8-report/blob/main/checks/pipe5-vdd/sweep.csv}{voltage sweep} reduced $V_{\rm DD}$ and the clock, reset and operand high levels together. At 0.81\,V, all \href{https://github.com/Muallim718/csa8-report/blob/main/checks/pipe5-vdd/cycles4000.csv}{196 sums} were correct using a 0.405\,V threshold. The only error at \vddshot{4005}{4.005\,GHz} occurred on $35+146$. At the read, $S[7{:}0]$ still held 181, but $\co$ was high, giving \textbf{437}.
+\newcommand{\vddrow}[3]{%
+\par\noindent\vddshot{#1}{\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1pt,y=-1pt,inner sep=0pt]
+\clip (273,165) rectangle (1655,373);
+\node[anchor=north west] at (0,0) {\includegraphics[width=1656pt,height=436pt]{waves/v081-#1}};
+\fill[black](273,165) rectangle (388,373);
+\node[text=white,font=\bfseries\fontsize{19}{20}\selectfont] at (331,175) {#2--#3\,ns};
+\fill[black](389,252) rectangle (434,371);
+\node[text=white,font=\fontsize{19}{20}\selectfont] at (331,206) {$V_{\rm DD}$};
+\node[text=white,font=\fontsize{19}{20}\selectfont] at (331,229) {0.81\,V};
+\ifnum#2=11 \draw[orange,line width=4pt] (1627,252)--(1627,259) (1627,276)--(1627,283);\fi
+\ifnum#2=22 \draw[orange,line width=4pt] (587,300)--(587,307);\fi
+\foreach \a/\b in {A/264,B/288,SUM/312,CLK/336,RST/360}
+ \node[text=white,font=\fontsize{19}{20}\selectfont] at (331,\b) {\a};
+\end{tikzpicture}}}\par}
+\tabspace
+\vddrow{strip0}{0}{11}
+\tabspace
+\vddrow{strip1}{11}{22}
+\tabspace
+\vddrow{strip2}{22}{33}
+\tabspace
+\vddrow{strip3}{33}{44}
+\tabspace
+\vddrow{strip4}{44}{55}
+\figcap{Analog supply and digital signals at 4\,GHz. The orange marks identify \vddshot{4000}{$35+146$ at 21.8875\,ns and the correct sum of 181 at the 23.3865\,ns read}. The output register captures the sum five cycles (1.25\,ns) after the inputs.\label{fig:vpass}}
+\tabspace
+\noindent\makebox[\linewidth]{\textbf{Supply current at 4\,GHz}\hfill $V_{\rm DD}=0.81$\,V\hfill $I_{\rm avg}=-2.3597$\,mA\hfill $P_{\rm avg}=\mathbf{1.9113}$\,mW}\par\vspace{3pt}
+\noindent\vddshot{current}{\resizebox{\linewidth}{!}{\begin{tikzpicture}[x=1pt,y=-1pt,inner sep=0pt]
+\clip (273,165) rectangle (1655,391);
+\node[anchor=north west] at (0,0) {\includegraphics[width=1656pt,height=436pt]{waves/v081-current}};
+\fill[black](273,165) rectangle (388,391);
+\node[text=white,font=\bfseries\fontsize{19}{20}\selectfont] at (331,175) {0--50\,ns};
+\node[text=white,font=\fontsize{19}{20}\selectfont] at (331,277) {$I$ (A)};
+\end{tikzpicture}}}\par
+\figcap{HSPICE reports current delivered by the source as negative. Over \href{https://github.com/Muallim718/csa8-report/blob/main/checks/pipe5-vdd/supply.csv}{0--50\,ns}, including reset, average power fell from \pexMW\,mW at 1.1\,V to 1.9113\,mW at 0.81\,V, a \textbf{52.52\%} reduction for the same inputs and loads.\label{fig:current}}
